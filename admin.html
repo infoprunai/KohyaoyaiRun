@@ -83,6 +83,9 @@
                 <button class="btn btn-sm btn-primary" onclick="loadDashboard()" data-i18n="btnRefresh">
                     รีเฟรชข้อมูล
                 </button>
+                <button class="btn btn-sm btn-danger" onclick="logoutAdmin()" data-i18n="btnLogout">
+                    ล็อกหน้าจอ
+                </button>
             </div>
         </div>
 
@@ -275,12 +278,18 @@
             </div>
             <div style="font-size:0.82rem; font-weight:700; color:var(--teal-andaman); letter-spacing:0.06em; text-transform:uppercase;">RESTRICTED ACCESS</div>
             <h3 style="color:var(--navy-marine); font-size:1.4rem; margin:0.4rem 0 0.5rem 0;" data-i18n="pinTitle">เข้าสู่ระบบเจ้าหน้าที่</h3>
-            <p style="font-size:0.85rem; color:var(--ink-muted); margin-bottom:1.75rem;" data-i18n="pinSub">
-                กรุณาระบุรหัสผ่านเพื่อเข้าถึงระบบจัดการ (รหัสเริ่มต้น: <strong>phrunai2570</strong>)
+            <p style="font-size:0.85rem; color:var(--ink-muted); margin-bottom:1.5rem;" data-i18n="pinSub">
+                กรุณาระบุรหัสผ่านเพื่อเข้าถึงระบบจัดการแข่งขัน (เฉพาะเจ้าหน้าที่)
             </p>
             <form onsubmit="event.preventDefault(); verifyAdminPin();">
-                <input type="password" id="adminPinInput" class="form-input-control" placeholder="รหัสผ่านเข้าสู่ระบบ..." style="font-size:1.1rem; text-align:center; letter-spacing:2px; margin-bottom:1.25rem;" autofocus required>
-                <button type="submit" class="btn btn-primary" style="width:100%; font-size:1rem;" data-i18n="pinBtn">
+                <div style="position:relative; margin-bottom:0.75rem;">
+                    <input type="password" id="adminPinInput" class="form-input-control" placeholder="รหัสผ่านเข้าสู่ระบบ..." autocomplete="current-password" style="font-size:1.1rem; text-align:center; letter-spacing:2px; padding-right:4.2rem;" autofocus required>
+                    <button type="button" id="togglePinVisibilityBtn" onclick="togglePinVisibility()" style="position:absolute; right:10px; top:50%; transform:translateY(-50%); background:none; border:none; color:var(--teal-andaman); font-size:0.82rem; font-weight:600; cursor:pointer; padding:4px 6px;">
+                        แสดง
+                    </button>
+                </div>
+                <div id="pinErrorMsg" style="display:none; color:#DC2626; font-size:0.85rem; font-weight:600; margin-bottom:1rem;"></div>
+                <button type="submit" class="btn btn-primary" style="width:100%; font-size:1rem; margin-top:0.5rem;" data-i18n="pinBtn">
                     เข้าสู่ระบบเจ้าหน้าที่ →
                 </button>
             </form>
@@ -293,7 +302,7 @@
     <!-- Scripts -->
     <script src="js/store.js?v=3.6"></script>
     <script>
-        const DEFAULT_PIN = 'phrunai2570';
+        const DEFAULT_PIN = 'adminprunai2570';
         let cachedRunners = [];
         let cachedStats = null;
         let adminLang = 'th';
@@ -322,6 +331,7 @@
                 btnConfigSheets: 'ตั้งค่า Google Sheets',
                 btnResetDb: 'รีเซ็ตข้อมูลทดสอบ',
                 btnRefresh: 'รีเฟรชข้อมูล',
+                btnLogout: 'ล็อกหน้าจอ',
                 kpiTotalLabel: 'ยอดผู้สมัครรวม (โควตา 400)',
                 kpiRatioText: (c5, c10) => `5K: ${c5}/200 คน | 10K: ${c10}/200 คน`,
                 kpiPendingLabel: 'รอตรวจสอบสลิป (คิวตรวจ)',
@@ -387,8 +397,10 @@
                 badgeRejected: 'ปฏิเสธ',
                 btnDetails: 'รายละเอียด',
                 pinTitle: 'เข้าสู่ระบบเจ้าหน้าที่',
-                pinSub: 'กรุณาระบุรหัสผ่านเพื่อเข้าถึงระบบจัดการ (รหัสเริ่มต้น: <strong>phrunai2570</strong>)',
+                pinSub: 'กรุณาระบุรหัสผ่านเพื่อเข้าถึงระบบจัดการแข่งขัน (เฉพาะเจ้าหน้าที่)',
                 pinPlaceholder: 'รหัสผ่านเข้าสู่ระบบ...',
+                pinShow: 'แสดง',
+                pinHide: 'ซ่อน',
                 pinBtn: 'เข้าสู่ระบบเจ้าหน้าที่ →',
                 pinBackHome: '← กลับหน้าแรก',
                 alertWrongPin: 'รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง',
@@ -442,6 +454,7 @@
                 btnConfigSheets: 'Configure Google Sheets',
                 btnResetDb: 'Reset Test Data',
                 btnRefresh: 'Refresh Data',
+                btnLogout: 'Lock Screen',
                 kpiTotalLabel: 'Total Registrations (Quota 400)',
                 kpiRatioText: (c5, c10) => `5K: ${c5}/200 | 10K: ${c10}/200`,
                 kpiPendingLabel: 'Pending Slip Review',
@@ -507,8 +520,10 @@
                 badgeRejected: 'Rejected',
                 btnDetails: 'Details',
                 pinTitle: 'Race Staff Portal Login',
-                pinSub: 'Please enter the staff passcode to access Race Operations (Default PIN: <strong>phrunai2570</strong>)',
+                pinSub: 'Please enter the staff passcode to access Race Operations (Authorized Staff Only)',
                 pinPlaceholder: 'Enter staff passcode...',
+                pinShow: 'Show',
+                pinHide: 'Hide',
                 pinBtn: 'Access Staff Portal →',
                 pinBackHome: '← Back to Home',
                 alertWrongPin: 'Incorrect passcode. Please try again.',
@@ -578,6 +593,11 @@
             const pinInput = document.getElementById('adminPinInput');
             if (pinInput) pinInput.placeholder = dict.pinPlaceholder;
 
+            const toggleBtn = document.getElementById('togglePinVisibilityBtn');
+            if (toggleBtn && pinInput) {
+                toggleBtn.textContent = (pinInput.type === 'password') ? dict.pinShow : dict.pinHide;
+            }
+
             const searchInput = document.getElementById('tableSearch');
             if (searchInput) searchInput.placeholder = dict.searchPlaceholder;
 
@@ -593,6 +613,22 @@
             }
         }
 
+        function togglePinVisibility() {
+            const dict = ADMIN_I18N[adminLang];
+            const pinInput = document.getElementById('adminPinInput');
+            const toggleBtn = document.getElementById('togglePinVisibilityBtn');
+            if (!pinInput || !toggleBtn) return;
+
+            if (pinInput.type === 'password') {
+                pinInput.type = 'text';
+                toggleBtn.textContent = dict.pinHide;
+            } else {
+                pinInput.type = 'password';
+                toggleBtn.textContent = dict.pinShow;
+            }
+            pinInput.focus();
+        }
+
         function checkAdminAuth() {
             const isAuth = sessionStorage.getItem('KOHYAO_ADMIN_AUTH');
             if (isAuth === 'true') {
@@ -605,15 +641,43 @@
 
         function verifyAdminPin() {
             const dict = ADMIN_I18N[adminLang];
-            const pin = document.getElementById('adminPinInput').value.trim();
+            const pinInput = document.getElementById('adminPinInput');
+            const errBox = document.getElementById('pinErrorMsg');
+            const pin = pinInput.value.trim();
+
             if (pin === DEFAULT_PIN) {
                 sessionStorage.setItem('KOHYAO_ADMIN_AUTH', 'true');
+                if (errBox) errBox.style.display = 'none';
+                pinInput.value = '';
+                pinInput.type = 'password';
                 document.getElementById('adminPinModal').style.display = 'none';
                 loadDashboard();
             } else {
-                alert(dict.alertWrongPin);
-                document.getElementById('adminPinInput').value = '';
+                if (errBox) {
+                    errBox.textContent = dict.alertWrongPin;
+                    errBox.style.display = 'block';
+                } else {
+                    alert(dict.alertWrongPin);
+                }
+                pinInput.value = '';
+                pinInput.focus();
             }
+        }
+
+        function logoutAdmin() {
+            const dict = ADMIN_I18N[adminLang];
+            sessionStorage.removeItem('KOHYAO_ADMIN_AUTH');
+            const pinInput = document.getElementById('adminPinInput');
+            const toggleBtn = document.getElementById('togglePinVisibilityBtn');
+            const errBox = document.getElementById('pinErrorMsg');
+            if (pinInput) {
+                pinInput.value = '';
+                pinInput.type = 'password';
+            }
+            if (toggleBtn) toggleBtn.textContent = dict.pinShow;
+            if (errBox) errBox.style.display = 'none';
+            document.getElementById('adminPinModal').style.display = 'flex';
+            if (pinInput) pinInput.focus();
         }
 
         document.addEventListener('DOMContentLoaded', () => {
