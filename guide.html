@@ -16,7 +16,7 @@
         href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800;900&family=Sarabun:wght@400;500;600&display=swap"
         rel="stylesheet">
 
-    <!-- Base Fallback Variables & Layout (ถูกเขียนทับโดย css/style.css เมื่อรันในโปรเจกต์จริง) -->
+    <!-- Base Fallback Variables & Layout -->
     <style>
         :root {
             --deep-abyss: #061A2E;
@@ -115,160 +115,6 @@
             color: var(--ink-muted);
             margin: 0;
             line-height: 1.75;
-        }
-
-        .site-nav {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border-subtle);
-        }
-
-        .nav-inner {
-            max-width: 1240px;
-            margin: 0 auto;
-            padding: 0.75rem 1.25rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .brand-wrapper {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            text-decoration: none;
-            color: var(--navy-marine);
-        }
-
-        .brand-logos-group {
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-        }
-
-        .brand-logo-dual {
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 1.5px solid var(--border-subtle);
-            background: #FFFFFF;
-        }
-
-        .brand-text h1 {
-            font-size: 1.05rem;
-            font-weight: 800;
-            margin: 0;
-            line-height: 1.2;
-            color: var(--navy-marine);
-        }
-
-        .brand-text span {
-            font-size: 0.76rem;
-            color: var(--ink-muted);
-            display: block;
-        }
-
-        .nav-menu {
-            list-style: none;
-            display: flex;
-            align-items: center;
-            gap: 0.35rem;
-            margin: 0;
-            padding: 0;
-            flex-wrap: wrap;
-        }
-
-        .nav-link {
-            font-family: var(--font-heading);
-            font-size: 0.88rem;
-            font-weight: 600;
-            color: var(--ink-secondary);
-            text-decoration: none;
-            padding: 0.45rem 0.8rem;
-            border-radius: 999px;
-            transition: var(--transition);
-        }
-
-        .nav-link:hover,
-        .nav-link.active {
-            color: var(--teal-andaman);
-            background: #ECFEFF;
-        }
-
-        .nav-admin-badge {
-            font-family: var(--font-heading);
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: var(--ink-muted);
-            text-decoration: none;
-            padding: 0.38rem 0.75rem;
-            border-radius: 999px;
-            border: 1px solid var(--border-subtle);
-        }
-
-        .nav-btn-register {
-            font-family: var(--font-heading);
-            font-size: 0.86rem;
-            font-weight: 700;
-            color: #FFFFFF;
-            background: linear-gradient(135deg, var(--teal-andaman), var(--navy-marine));
-            text-decoration: none;
-            padding: 0.5rem 1.05rem;
-            border-radius: 999px;
-        }
-
-        .nav-right-actions {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .lang-switch-group {
-            display: inline-flex;
-            background: #F1F5F9;
-            padding: 3px;
-            border-radius: 999px;
-            border: 1px solid var(--border-subtle);
-        }
-
-        .lang-switch-btn {
-            border: none;
-            background: transparent;
-            font-family: var(--font-heading);
-            font-size: 0.75rem;
-            font-weight: 700;
-            padding: 0.25rem 0.6rem;
-            border-radius: 999px;
-            cursor: pointer;
-            color: var(--ink-muted);
-        }
-
-        .lang-switch-btn.active {
-            background: var(--navy-marine);
-            color: #FFFFFF;
-        }
-
-        .mobile-toggle {
-            display: none;
-            background: transparent;
-            border: 1px solid var(--border-subtle);
-            border-radius: 8px;
-            padding: 0.4rem 0.5rem;
-            cursor: pointer;
-        }
-
-        .mobile-toggle span {
-            display: block;
-            width: 18px;
-            height: 2px;
-            background: var(--navy-marine);
-            margin: 3px 0;
         }
 
         .hero-pill-badge {
@@ -380,22 +226,6 @@
         }
 
         @media (max-width: 900px) {
-            .mobile-toggle {
-                display: block;
-            }
-
-            .nav-menu {
-                display: none;
-                width: 100%;
-                flex-direction: column;
-                align-items: stretch;
-                padding-top: 0.75rem;
-            }
-
-            .nav-menu.open {
-                display: flex;
-            }
-
             .footer-grid {
                 grid-template-columns: 1fr;
             }
@@ -403,101 +233,10 @@
     </style>
 
     <!-- Project Main Stylesheet -->
-    <link rel="stylesheet" href="css/style.css?v=3.4">
+    <link rel="stylesheet" href="css/style.css?v=3.7">
 
+    <!-- Page-Specific Styles -->
     <style>
-        /* Topbar Dropdown (หน้าแรก & คู่มือการเดินทาง) */
-        .nav-dropdown {
-            position: relative;
-        }
-
-        .nav-dropdown-toggle {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.3rem;
-        }
-
-        .nav-caret {
-            font-size: 0.72rem;
-            transition: transform 0.2s ease;
-        }
-
-        .nav-dropdown:hover .nav-caret,
-        .nav-dropdown.open .nav-caret {
-            transform: rotate(180deg);
-        }
-
-        .nav-dropdown-menu {
-            display: none;
-            position: absolute;
-            top: 100%;
-            left: 0;
-            min-width: 230px;
-            background: #FFFFFF;
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-            box-shadow: var(--shadow-card);
-            list-style: none;
-            padding: 0.45rem;
-            margin: 0.35rem 0 0 0;
-            z-index: 120;
-        }
-
-        .nav-dropdown-menu::before {
-            content: '';
-            position: absolute;
-            top: -0.45rem;
-            left: 0;
-            right: 0;
-            height: 0.45rem;
-        }
-
-        .nav-dropdown:hover .nav-dropdown-menu,
-        .nav-dropdown:focus-within .nav-dropdown-menu,
-        .nav-dropdown.open .nav-dropdown-menu {
-            display: block;
-        }
-
-        .nav-dropdown-item {
-            display: block;
-            padding: 0.5rem 0.8rem;
-            font-family: var(--font-heading);
-            font-size: 0.84rem;
-            font-weight: 500;
-            color: var(--ink-secondary);
-            text-decoration: none;
-            border-radius: 8px;
-            transition: var(--transition);
-        }
-
-        .nav-dropdown-item:hover {
-            background: #ECFEFF;
-            color: var(--teal-andaman);
-        }
-
-        @media (max-width: 900px) {
-            .nav-dropdown-toggle {
-                justify-content: space-between;
-                width: 100%;
-            }
-
-            .nav-dropdown-menu {
-                position: static;
-                box-shadow: none;
-                border: none;
-                background: #F8FAFC;
-                margin: 0.25rem 0 0.35rem 0.75rem;
-                padding: 0.35rem;
-            }
-
-            .nav-dropdown:hover .nav-dropdown-menu {
-                display: none;
-            }
-
-            .nav-dropdown.open .nav-dropdown-menu {
-                display: block;
-            }
-        }
 
         .guide-ferry-grid {
             display: grid;
@@ -678,6 +417,286 @@
 
         .ferry-tel-link:hover {
             text-decoration: underline;
+        }
+
+        /* Quick Boat Finder & At-a-Glance Route Matrix */
+        .ferry-finder-box {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F0FDFA 100%);
+            border: 1.5px solid #99F6E4;
+            border-radius: var(--radius-lg);
+            padding: 1.4rem 1.5rem;
+            margin-bottom: 1.35rem;
+            box-shadow: 0 10px 28px rgba(14, 116, 144, 0.08);
+        }
+
+        .ferry-finder-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .ferry-finder-title {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--navy-marine);
+            margin: 0;
+        }
+
+        .ferry-finder-sub {
+            font-size: 0.85rem;
+            color: var(--ink-muted);
+            margin: 0.2rem 0 0 0;
+        }
+
+        .ferry-finder-controls {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 0.9rem;
+            align-items: end;
+            margin-bottom: 1.1rem;
+        }
+
+        .ferry-control-label {
+            display: block;
+            font-family: var(--font-heading);
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--navy-marine);
+            margin-bottom: 0.38rem;
+        }
+
+        .ferry-select {
+            width: 100%;
+            min-height: 44px;
+            padding: 0.55rem 0.85rem;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid #CBD5E1;
+            background: #FFFFFF;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--navy-marine);
+            cursor: pointer;
+        }
+
+        .ferry-select:focus {
+            outline: none;
+            border-color: var(--teal-andaman);
+            box-shadow: 0 0 0 3px rgba(14, 116, 144, 0.14);
+        }
+
+        .ferry-dir-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.45rem;
+            background: #E2E8F0;
+            padding: 4px;
+            border-radius: var(--radius-sm);
+        }
+
+        .ferry-dir-btn {
+            min-height: 36px;
+            border: none;
+            border-radius: 6px;
+            background: transparent;
+            font-family: var(--font-heading);
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--ink-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 0.4rem 0.65rem;
+        }
+
+        .ferry-dir-btn.active {
+            background: var(--navy-marine);
+            color: #FFFFFF;
+            box-shadow: 0 2px 6px rgba(15, 41, 66, 0.25);
+        }
+
+        .ferry-finder-results {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 0.95rem;
+        }
+
+        .ferry-quick-card {
+            background: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            border-left: 4px solid var(--teal-andaman);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .ferry-quick-card.is-best {
+            border-left-color: #D97706;
+            background: #FFFCF5;
+        }
+
+        .ferry-quick-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .ferry-quick-badge {
+            display: inline-block;
+            font-family: var(--font-heading);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0.16rem 0.55rem;
+            border-radius: 999px;
+            background: #ECFEFF;
+            color: #0E7490;
+            white-space: nowrap;
+        }
+
+        .ferry-quick-card.is-best .ferry-quick-badge {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        .ferry-quick-route {
+            font-size: 0.96rem;
+            font-weight: 800;
+            color: var(--navy-marine);
+            margin: 0;
+        }
+
+        .ferry-quick-meta {
+            font-size: 0.8rem;
+            color: var(--ink-muted);
+            line-height: 1.5;
+        }
+
+        .ferry-chip-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+        }
+
+        .ferry-quick-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-family: var(--font-heading);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.22rem 0.55rem;
+            border-radius: 6px;
+            background: #E0F2FE;
+            color: var(--navy-marine);
+        }
+
+        .ferry-quick-chip.is-longtail {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        .ferry-quick-tip {
+            font-size: 0.79rem;
+            line-height: 1.55;
+            color: #0F2942;
+            background: #F1F5F9;
+            padding: 0.5rem 0.7rem;
+            border-radius: 8px;
+        }
+
+        .ferry-quick-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-top: auto;
+            padding-top: 0.35rem;
+            border-top: 1px dashed #E2E8F0;
+            font-size: 0.8rem;
+        }
+
+        .ferry-matrix-wrap {
+            background: #FFFFFF;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 1.15rem 1.25rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+        }
+
+        .ferry-matrix-title {
+            font-size: 0.96rem;
+            font-weight: 800;
+            color: var(--navy-marine);
+            margin: 0 0 0.75rem 0;
+        }
+
+        .ferry-matrix-scroll {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .ferry-matrix-table {
+            width: 100%;
+            min-width: 680px;
+            border-collapse: collapse;
+            font-size: 0.83rem;
+        }
+
+        .ferry-matrix-table th {
+            text-align: left;
+            padding: 0.55rem 0.65rem;
+            background: #F8FAFC;
+            color: var(--navy-marine);
+            font-family: var(--font-heading);
+            font-size: 0.77rem;
+            font-weight: 700;
+            border-bottom: 2px solid var(--border-subtle);
+            white-space: nowrap;
+        }
+
+        .ferry-matrix-table td {
+            padding: 0.58rem 0.65rem;
+            border-bottom: 1px solid #F1F5F9;
+            color: var(--ink-secondary);
+            vertical-align: top;
+            line-height: 1.5;
+        }
+
+        .ferry-matrix-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .ferry-matrix-pill {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0.14rem 0.5rem;
+            border-radius: 999px;
+            background: #ECFEFF;
+            color: #0E7490;
+            white-space: nowrap;
+        }
+
+        .ferry-matrix-pill.warn {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        @media (max-width: 768px) {
+            .ferry-finder-box {
+                padding: 1.1rem 1rem;
+            }
+
+            .ferry-finder-controls {
+                grid-template-columns: 1fr;
+            }
         }
 
         /* Official Sponsor Resort Showcase */
@@ -1359,6 +1378,92 @@
                 <p class="section-desc" data-i18n="ferryDesc">รวบรวมตารางเวลาเดินเรือจากผู้ประกอบการจริง
                     ครอบคลุมเส้นทางจากจังหวัดภูเก็ต กระบี่ (ท่าเลน / อ่าวนาง / ไร่เลย์) เกาะยาวน้อย เกาะพีพี
                     และเกาะลันตา</p>
+            </div>
+
+            <!-- Quick Boat Finder (เลือกต้นทาง & ขาไป/ขากลับ) -->
+            <div class="ferry-finder-box" id="ferryFinderPanel">
+                <div class="ferry-finder-head">
+                    <div>
+                        <h4 class="ferry-finder-title" data-i18n="finderTitle">ตัวช่วยเลือกเที่ยวเรือให้เหมาะกับคุณ (Quick Boat Finder)</h4>
+                        <p class="ferry-finder-sub" data-i18n="finderSub">เลือกจังหวัด/ท่าเรือต้นทาง และทิศทางขาไป–ขากลับ เพื่อดูท่าเรือลงบนเกาะ ระยะห่างจุดปล่อยตัวอ่าวโล๊ะจาก และรอบเรือแนะนำทันที</p>
+                    </div>
+                </div>
+
+                <div class="ferry-finder-controls">
+                    <div>
+                        <label for="finderOriginSelect" class="ferry-control-label" data-i18n="finderOriginLbl">1. คุณเดินทางมาจาก / ไปยังจุดไหน?</label>
+                        <select id="finderOriginSelect" class="ferry-select" onchange="renderQuickBoatFinder()">
+                            <option value="phuket_airport" data-i18n="optPhuketAirport">ภูเก็ต — สนามบิน / ท่าเรือบางโรง (แนะนำสำหรับนักวิ่งต่างจังหวัด)</option>
+                            <option value="phuket_town" data-i18n="optPhuketTown">ภูเก็ต — ในเมือง (แหลมหิน / รัษฎา / เทียนสิน)</option>
+                            <option value="krabi" data-i18n="optKrabi">กระบี่ — ท่าเลน / อ่าวนาง / ไร่เลย์</option>
+                            <option value="islands" data-i18n="optIslands">เกาะใกล้เคียง — เกาะยาวน้อย (มาเนาะ) / เกาะพีพี / เกาะลันตา</option>
+                        </select>
+                    </div>
+                    <div>
+                        <span class="ferry-control-label" data-i18n="finderDirLbl">2. เลือกช่วงเวลาเดินทาง</span>
+                        <div class="ferry-dir-group" role="group" aria-label="Travel direction">
+                            <button type="button" class="ferry-dir-btn active" id="finderDirTo" onclick="setFinderDirection('to')" data-i18n="finderDirTo">ขาไปเกาะยาวใหญ่</button>
+                            <button type="button" class="ferry-dir-btn" id="finderDirFrom" onclick="setFinderDirection('from')" data-i18n="finderDirFrom">ขากลับขึ้นฝั่ง</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ferry-finder-results" id="ferryFinderResults"></div>
+            </div>
+
+            <!-- At-a-Glance Comparison Matrix -->
+            <div class="ferry-matrix-wrap">
+                <h4 class="ferry-matrix-title" data-i18n="matrixTitle">ตารางสรุปเทียบทุกท่าเรือใน 10 วินาที (เปรียบเทียบระยะทางสู่จุดปล่อยตัว อ่าวโล๊ะจาก)</h4>
+                <div class="ferry-matrix-scroll">
+                    <table class="ferry-matrix-table">
+                        <thead>
+                            <tr>
+                                <th data-i18n="mColOrigin">ต้นทาง (ฝั่ง / เกาะ)</th>
+                                <th data-i18n="mColDest">ท่าเรือบนเกาะยาวใหญ่</th>
+                                <th data-i18n="mColDist">ถึงจุดปล่อยตัว อ่าวโล๊ะจาก</th>
+                                <th data-i18n="mColFreq">ความถี่ &amp; ช่วงเวลาเรือ</th>
+                                <th data-i18n="mColNote">เหมาะสำหรับ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong data-i18n="mR1Orig">ภูเก็ต — บางโรง</strong><br><span style="font-size:0.75rem; color:var(--ink-muted);" data-i18n="mR1Sub">Solomon / Joakoh / Suwimol / Green Planet</span></td>
+                                <td data-i18n="mR1Dest">ท่าเรือช่องหลาด / คลองเหีย</td>
+                                <td><span class="ferry-matrix-pill" data-i18n="mDist15">~15–20 นาที (สองแถว ~12 กม.)</span></td>
+                                <td data-i18n="mR1Freq"><strong>วันละ 10 เที่ยว:</strong> ไป 08:30–17:00 น. • กลับ 06:30–16:00 น.</td>
+                                <td data-i18n="mR1Fit">ลงเครื่องสนามบินภูเก็ต (นั่งรถ ~25 นาทีมาท่าเรือบางโรง)</td>
+                            </tr>
+                            <tr>
+                                <td><strong data-i18n="mR2Orig">ภูเก็ต — เทียนสิน</strong></td>
+                                <td><strong style="color:var(--teal-andaman);" data-i18n="mR2Dest">ท่าเรืออ่าวโล๊ะจาก (ติดงานวิ่ง)</strong></td>
+                                <td><span class="ferry-matrix-pill warn" data-i18n="mDist0">0 นาที (ถึงบริเวณจัดงาน)</span></td>
+                                <td data-i18n="mR2Freq"><strong>วันละ 2 เที่ยว:</strong> ออกโล๊ะจาก 07:00 / 09:00 น. • กลับ 11:30 / 15:00 น.</td>
+                                <td data-i18n="mR2Fit">พักโซนในเมืองภูเก็ต / ใกล้จุดปล่อยตัวที่สุด</td>
+                            </tr>
+                            <tr>
+                                <td><strong data-i18n="mR3Orig">ภูเก็ต — แหลมหิน</strong><br><span style="font-size:0.75rem; color:var(--ink-muted);">Green Planet Transport</span></td>
+                                <td data-i18n="mR3Dest">ท่าเรือคลองเหีย</td>
+                                <td><span class="ferry-matrix-pill" data-i18n="mDist15b">~15–20 นาที (สองแถว ~12 กม.)</span></td>
+                                <td data-i18n="mR3Freq"><strong>วันละ 2 เที่ยว:</strong> ออกจากแหลมหิน 13:00 / 14:30 น. • กลับถึง 11:30 / 14:10 น.</td>
+                                <td data-i18n="mR3Fit">เดินทางจากตัวเมืองภูเก็ต (บายพาส/สะปำ) ช่วงบ่ายวันเสาร์</td>
+                            </tr>
+                            <tr>
+                                <td><strong data-i18n="mR4Orig">กระบี่ — ท่าเลน</strong><br><span style="font-size:0.75rem; color:var(--ink-muted);" data-i18n="mR4Sub">ธันย์ชนก สปีดโบ๊ท</span></td>
+                                <td data-i18n="mR4Dest">เกาะยาวใหญ่ (คลองเหีย/ช่องหลาด)</td>
+                                <td><span class="ferry-matrix-pill" data-i18n="mDist15c">~15–20 นาที ต่อรถเข้างาน</span></td>
+                                <td data-i18n="mR4Freq"><strong>วันละ 3 เที่ยว:</strong> จากท่าเลน 09:30 / 13:00* / 16:00 น. • กลับ 06:40 / 08:00* / 14:00 น.</td>
+                                <td data-i18n="mR4Fit">นักวิ่งจากภาคใต้ / ขับรถมาจอดกระบี่ หรือลงสนามบินกระบี่</td>
+                            </tr>
+                            <tr>
+                                <td><strong data-i18n="mR5Orig">อ่าวนาง / ไร่เลย์ / พีพี / ลันตา</strong><br><span style="font-size:0.75rem; color:var(--ink-muted);">Green Planet / Bundhaya / Sun Smile</span></td>
+                                <td data-i18n="mR5Dest">คลองเหีย / ช่องหลาด</td>
+                                <td><span class="ferry-matrix-pill" data-i18n="mDist15d">~15–20 นาที ต่อรถเข้างาน</span></td>
+                                <td data-i18n="mR5Freq"><strong>เช้า–บ่าย:</strong> จากอ่าวนาง–ไร่เลย์ 09:20–12:50 น. • จากเกาะ 09:00–13:00 น.</td>
+                                <td data-i18n="mR5Fit">นักท่องเที่ยวสายเกาะที่เที่ยวต่ออ่าวนาง ไร่เลย์ พีพี หรือลันตา</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
             <!-- Interactive Route Filter Tabs -->
@@ -2297,7 +2402,7 @@
                 </div>
 
                 <!-- Activity 6: Saba Game & Herbal Steam -->
-                <div class="cbt-activity-card emerald-accent" onclick="selectCbtPhoto(2)">
+                <div class="cbt-activity-card emerald-accent" onclick="selectCbtPhoto(8)">
                     <div class="cbt-activity-top">
                         <span class="cbt-activity-icon" data-i18n="act6Tag">HERITAGE &amp; RECOVERY</span>
                         <span style="font-size:0.78rem; color:#059669; font-weight:700;">#06</span>
@@ -2486,7 +2591,7 @@
         </div>
     </footer>
 
-    <script src="js/store.js?v=3.5"></script>
+    <script src="js/store.js?v=3.7"></script>
     <script>
         const GUIDE_I18N = {
             th: {
@@ -2526,6 +2631,49 @@
                 tabFerryPhuket: 'ภูเก็ต ↔ เกาะยาวใหญ่',
                 tabFerryKrabi: 'กระบี่ / อ่าวนาง / ไร่เลย์',
                 tabFerryIslands: 'เกาะยาวน้อย / พีพี / ลันตา',
+                finderTitle: 'ตัวช่วยเลือกเที่ยวเรือให้เหมาะกับคุณ (Quick Boat Finder)',
+                finderSub: 'เลือกจังหวัด/ท่าเรือต้นทาง และทิศทางขาไป–ขากลับ เพื่อดูท่าเรือลงบนเกาะ ระยะห่างจุดปล่อยตัวอ่าวโล๊ะจาก และรอบเรือแนะนำทันที',
+                finderOriginLbl: '1. คุณเดินทางมาจาก / ไปยังจุดไหน?',
+                optPhuketAirport: 'ภูเก็ต — สนามบิน / ท่าเรือบางโรง (แนะนำสำหรับนักวิ่งต่างจังหวัด)',
+                optPhuketTown: 'ภูเก็ต — ในเมือง (แหลมหิน / รัษฎา / เทียนสิน)',
+                optKrabi: 'กระบี่ — ท่าเลน / อ่าวนาง / ไร่เลย์',
+                optIslands: 'เกาะใกล้เคียง — เกาะยาวน้อย (มาเนาะ) / เกาะพีพี / เกาะลันตา',
+                finderDirLbl: '2. เลือกช่วงเวลาเดินทาง',
+                finderDirTo: 'ขาไปเกาะยาวใหญ่',
+                finderDirFrom: 'ขากลับขึ้นฝั่ง',
+                matrixTitle: 'ตารางสรุปเทียบทุกท่าเรือใน 10 วินาที (เปรียบเทียบระยะทางสู่จุดปล่อยตัว อ่าวโล๊ะจาก)',
+                mColOrigin: 'ต้นทาง (ฝั่ง / เกาะ)',
+                mColDest: 'ท่าเรือบนเกาะยาวใหญ่',
+                mColDist: 'ถึงจุดปล่อยตัว อ่าวโล๊ะจาก',
+                mColFreq: 'ความถี่ & ช่วงเวลาเรือ',
+                mColNote: 'เหมาะสำหรับ',
+                mR1Orig: 'ภูเก็ต — บางโรง',
+                mR1Sub: 'Solomon / Joakoh / Suwimol / Green Planet',
+                mR1Dest: 'ท่าเรือช่องหลาด / คลองเหีย',
+                mDist15: '~15–20 นาที (สองแถว ~12 กม.)',
+                mR1Freq: '<strong>วันละ 10 เที่ยว:</strong> ไป 08:30–17:00 น. • กลับ 06:30–16:00 น.',
+                mR1Fit: 'ลงเครื่องสนามบินภูเก็ต (นั่งรถ ~25 นาทีมาท่าเรือบางโรง)',
+                mR2Orig: 'ภูเก็ต — เทียนสิน',
+                mR2Dest: 'ท่าเรืออ่าวโล๊ะจาก (ติดงานวิ่ง)',
+                mDist0: '0 นาที (ถึงบริเวณจัดงาน)',
+                mR2Freq: '<strong>วันละ 2 เที่ยว:</strong> ออกโล๊ะจาก 07:00 / 09:00 น. • กลับ 11:30 / 15:00 น.',
+                mR2Fit: 'พักโซนในเมืองภูเก็ต / ใกล้จุดปล่อยตัวที่สุด',
+                mR3Orig: 'ภูเก็ต — แหลมหิน',
+                mR3Dest: 'ท่าเรือคลองเหีย',
+                mDist15b: '~15–20 นาที (สองแถว ~12 กม.)',
+                mR3Freq: '<strong>วันละ 2 เที่ยว:</strong> ออกจากแหลมหิน 13:00 / 14:30 น. • กลับถึง 11:30 / 14:10 น.',
+                mR3Fit: 'เดินทางจากตัวเมืองภูเก็ต (บายพาส/สะปำ) ช่วงบ่ายวันเสาร์',
+                mR4Orig: 'กระบี่ — ท่าเลน',
+                mR4Sub: 'ธันย์ชนก สปีดโบ๊ท',
+                mR4Dest: 'เกาะยาวใหญ่ (คลองเหีย/ช่องหลาด)',
+                mDist15c: '~15–20 นาที ต่อรถเข้างาน',
+                mR4Freq: '<strong>วันละ 3 เที่ยว:</strong> จากท่าเลน 09:30 / 13:00* / 16:00 น. • กลับ 06:40 / 08:00* / 14:00 น.',
+                mR4Fit: 'นักวิ่งจากภาคใต้ / ขับรถมาจอดกระบี่ หรือลงสนามบินกระบี่',
+                mR5Orig: 'อ่าวนาง / ไร่เลย์ / พีพี / ลันตา',
+                mR5Dest: 'คลองเหีย / ช่องหลาด',
+                mDist15d: '~15–20 นาที ต่อรถเข้างาน',
+                mR5Freq: '<strong>เช้า–บ่าย:</strong> จากอ่าวนาง–ไร่เลย์ 09:20–12:50 น. • จากเกาะ 09:00–13:00 น.',
+                mR5Fit: 'นักท่องเที่ยวสายเกาะที่เที่ยวต่ออ่าวนาง ไร่เลย์ พีพี หรือลันตา',
                 c1Tag: 'ROUTE 1 • จ.ภูเก็ต (ท่าเรือบางโรง) ↔ เกาะยาวใหญ่ (ท่าเรือช่องหลาด)',
                 c1Title: 'ตารางสปีดโบ๊ท บางโรง (ภูเก็ต) ↔ ช่องหลาด (เกาะยาวใหญ่)',
                 c1Badge: 'วันละ 9 เที่ยว • Solomon / เจ้าเกาะ / สุวิมล',
@@ -2745,6 +2893,49 @@
                 tabFerryPhuket: 'Phuket ↔ Koh Yao Yai',
                 tabFerryKrabi: 'Krabi / Ao Nang / Railay',
                 tabFerryIslands: 'Yao Noi / Phi Phi / Lanta',
+                finderTitle: 'Quick Boat Finder — Match Your Origin & Pier',
+                finderSub: 'Select your departure point and trip direction to immediately see arrival pier, transfer time to Ao Loh Jak Start Line, and recommended departures.',
+                finderOriginLbl: '1. Where are you traveling from / to?',
+                optPhuketAirport: 'Phuket — Airport / Bang Rong Pier (Recommended)',
+                optPhuketTown: 'Phuket — Town (Laem Hin / Rassada / Tiansin)',
+                optKrabi: 'Krabi — Tha Len / Ao Nang / Railay',
+                optIslands: 'Nearby Islands — Koh Yao Noi (Manoh) / Phi Phi / Koh Lanta',
+                finderDirLbl: '2. Select trip direction',
+                finderDirTo: 'Outbound (To Koh Yao Yai)',
+                finderDirFrom: 'Return (Back to Mainland)',
+                matrixTitle: '10-Second Route Comparison Matrix (Distance & Transfer to Ao Loh Jak Start Venue)',
+                mColOrigin: 'Origin (Mainland / Island)',
+                mColDest: 'Koh Yao Yai Pier',
+                mColDist: 'Transfer to Ao Loh Jak',
+                mColFreq: 'Frequency & Daily Window',
+                mColNote: 'Best For',
+                mR1Orig: 'Phuket — Bang Rong',
+                mR1Sub: 'Solomon / Joakoh / Suwimol / Green Planet',
+                mR1Dest: 'Chong Lard / Khlong Hia Pier',
+                mDist15: '~15–20 min (Songthaew ~12 km)',
+                mR1Freq: '<strong>10 Trips/Day:</strong> Inbound 08:30–17:00 • Return 06:30–16:00',
+                mR1Fit: 'Flyers landing at Phuket Airport (~25 min drive to Bang Rong Pier)',
+                mR2Orig: 'Phuket — Tiansin',
+                mR2Dest: 'Ao Loh Jak Pier (At Race Venue)',
+                mDist0: '0 min (At Start Venue)',
+                mR2Freq: '<strong>2 Trips/Day:</strong> Depart Lohjark 07:00 / 09:00 • Return 11:30 / 15:00',
+                mR2Fit: 'Phuket Town stays & closest arrival to Start Line',
+                mR3Orig: 'Phuket — Laem Hin',
+                mR3Dest: 'Khlong Hia Pier',
+                mDist15b: '~15–20 min (Songthaew ~12 km)',
+                mR3Freq: '<strong>2 Trips/Day:</strong> Depart Laem Hin 13:00 / 14:30 • Return arr. 11:30 / 14:10',
+                mR3Fit: 'Afternoon departure from central Phuket (Bypass / Sapam)',
+                mR4Orig: 'Krabi — Tha Len',
+                mR4Sub: 'Thanchanok Speedboat',
+                mR4Dest: 'Koh Yao Yai (Khlong Hia/Chong Lard)',
+                mDist15c: '~15–20 min local ride to venue',
+                mR4Freq: '<strong>3 Trips/Day:</strong> From Tha Len 09:30 / 13:00* / 16:00 • Return 06:40 / 08:00* / 14:00',
+                mR4Fit: 'Drivers from Southern provinces or Krabi Airport arrivals',
+                mR5Orig: 'Ao Nang / Railay / Phi Phi / Lanta',
+                mR5Dest: 'Khlong Hia / Chong Lard',
+                mDist15d: '~15–20 min local ride to venue',
+                mR5Freq: '<strong>Morning–Midday:</strong> From Ao Nang–Railay 09:20–12:50 • Ex-Koh Yao 09:00–13:00',
+                mR5Fit: 'Island hoppers combining race weekend with Railay, Phi Phi, or Lanta',
                 c1Tag: 'ROUTE 1 • PHUKET (BANG RONG PIER) ↔ KOH YAO YAI (CHONG LARD PIER)',
                 c1Title: 'Speedboat Schedule: Bang Rong (Phuket) ↔ Chong Lard (Koh Yao Yai)',
                 c1Badge: '9 Daily Trips • Solomon / Joakoh / Suwimol',
@@ -2977,9 +3168,7 @@
         ];
         let currentSanthiyaIdx = 0;
 
-        /*
-         * กลุ่มการท่องเที่ยววิสาหกิจชุมชนตำบลพรุใน (11 รูปภาพประกอบตามที่แนบ)
-         */
+        /* กลุ่มการท่องเที่ยววิสาหกิจชุมชนตำบลพรุใน (11 รูปภาพประกอบ) */
         const CBT_PHOTOS = [
             {
                 candidates: ['Photo/ท่องเที่ยว (2).jpg', 'Photo/ท่องเที่ยว (2).jpeg', 'Photo/ท่องเที่ยว (2).png', 'ท่องเที่ยว (2).jpg'],
@@ -3126,6 +3315,256 @@
             });
         }
 
+        let currentFinderDir = 'to';
+        const FERRY_FINDER_DATA = {
+            phuket_airport: {
+                tabGroup: 'phuket',
+                cards: [
+                    {
+                        best: true,
+                        badge: { th: 'แนะนำอันดับ 1 จากสนามบินภูเก็ต', en: '#1 From Phuket Airport' },
+                        route: { th: 'ท่าเรือบางโรง (ภูเก็ต) ↔ ช่องหลาด (เกาะยาวใหญ่)', en: 'Bang Rong Pier (Phuket) ↔ Chong Lard (Koh Yao Yai)' },
+                        pier: { th: 'ใช้เวลาบนเรือ ~30 นาที • ห่างจุดปล่อยตัว อ่าวโล๊ะจาก ~12 กม. (สองแถว 15–20 นาที)', en: '~30 min by speedboat • ~12 km to Ao Loh Jak Start Line (15–20 min Songthaew)' },
+                        to: [
+                            { time: '08:30 น.', label: 'Solomon' },
+                            { time: '09:30 น.', label: 'Joakoh' },
+                            { time: '10:30 น.', label: 'Solomon' },
+                            { time: '11:00 น.', label: 'Joakoh' },
+                            { time: '12:30 น.', label: 'Suwimol' },
+                            { time: '13:30 น.', label: 'Joakoh' },
+                            { time: '14:30 น.', label: 'Solomon' },
+                            { time: '16:00 น.', label: 'Suwimol' },
+                            { time: '17:00 น.', label: 'Joakoh' }
+                        ],
+                        from: [
+                            { time: '06:30 น.', label: 'Joakoh' },
+                            { time: '07:30 / 07:50 น.', label: 'Suwimol' },
+                            { time: '09:30 น.', label: 'Solomon' },
+                            { time: '10:30 น.', label: 'Joakoh' },
+                            { time: '11:30 น.', label: 'Solomon' },
+                            { time: '13:00 น.', label: 'Joakoh' },
+                            { time: '14:00 น.', label: 'Suwimol' },
+                            { time: '15:00 น.', label: 'Joakoh' },
+                            { time: '16:00 น.', label: 'Solomon' }
+                        ],
+                        tip: {
+                            to: { th: 'เหมาะสำหรับวันเสาร์ 30 ม.ค.: แนะนำเที่ยวบินถึงภูเก็ตก่อน 14:00 น. เพื่อมารอบเรือ 14:30 / 16:00 น. ทันรับบิบที่อ่าวโล๊ะจากก่อน 18:00 น.', en: 'Ideal for Sat Jan 30: Land before 2:00 PM to catch the 14:30 / 16:00 boats and collect your BIB before 6:00 PM.' },
+                            from: { th: 'หลังวิ่งจบวันอาทิตย์: รอบ 10:30 / 11:30 / 13:00 น. จากช่องหลาด กลับสบายๆ ไม่ต้องรีบ มีรถสองแถวรับจากที่พัก', en: 'Sunday post-race return: The 10:30 / 11:30 / 13:00 boats give plenty of time after finishing and checking out.' }
+                        },
+                        telDisplay: '085-788-4034 (Solomon)',
+                        telHref: 'tel:0857884034'
+                    },
+                    {
+                        best: false,
+                        badge: { th: 'ทางเลือกบ่ายลงคลองเหีย', en: 'Afternoon Direct to Khlong Hia' },
+                        route: { th: 'ท่าเรือบางโรง (ภูเก็ต) ↔ คลองเหีย (เกาะยาวใหญ่)', en: 'Bang Rong Pier (Phuket) ↔ Khlong Hia Pier (Koh Yao Yai)' },
+                        pier: { th: 'Green Planet Speed Boat • ถึงท่าเรือคลองเหีย ~30 นาที', en: 'Green Planet Speedboat • ~30 min to Khlong Hia Pier' },
+                        to: [{ time: '15:00 น. (ถึง 15:30 น.)', label: 'Green Planet' }],
+                        from: [{ time: '12:00 น. (ถึง 12:40 น.)', label: 'Green Planet' }],
+                        tip: {
+                            to: { th: 'รอบ 15:00 น. ถึงคลองเหีย 15:30 น. ต่อรถ ~15 นาทีถึงจุดรับบิบอ่าวโล๊ะจากทันเวลาสบาย', en: '15:00 boat lands at Khlong Hia at 15:30—arrive at Ao Loh Jak BIB tent before 4:00 PM.' },
+                            from: { th: 'รอบเที่ยง 12:00 น. ออกจากคลองเหีย แวะพักผ่อนอาบน้ำหลังวิ่งได้เต็มที่', en: '12:00 PM departure from Khlong Hia leaves ample time for shower and lunch after the race.' }
+                        },
+                        telDisplay: '080-526-1001 (Green Planet)',
+                        telHref: 'tel:0805261001'
+                    }
+                ]
+            },
+            phuket_town: {
+                tabGroup: 'phuket',
+                cards: [
+                    {
+                        best: true,
+                        badge: { th: 'ลงถึงจุดปล่อยตัว 0 นาที', en: 'Direct at Race Venue Pier' },
+                        route: { th: 'อ่าวโล๊ะจาก (จุดปล่อยตัว) ↔ ท่าเรือเทียนสิน (ภูเก็ต)', en: 'Ao Loh Jak Pier (Start Venue) ↔ Tiansin Pier (Phuket)' },
+                        pier: { th: 'ขึ้น–ลงเรือที่อ่าวโล๊ะจากโดยตรง ไม่ต้องต่อรถเข้าจุดปล่อยตัว', en: 'Direct arrival/departure at Ao Loh Jak—zero transfer needed to Start Line' },
+                        to: [{ time: 'รอบกลับ 11:30 น. / 15:00 น.', label: 'ตามตารางท่าเรือ' }],
+                        from: [{ time: '07:00 น.', label: 'ถึง 11:30 น.' }, { time: '09:00 น.', label: 'ถึง 15:00 น.' }],
+                        tip: {
+                            to: { th: 'หมายเหตุ: ตารางหลักระบุเวลาออกจากโล๊ะจาก 07:00 / 09:00 น. ควรโทรเช็กเวลารอบขากลับเข้าเกาะกับท่าเรือก่อนเดินทาง', en: 'Note: Posted departure times start from Lohjark at 07:00 / 09:00 AM. Confirm inbound return boarding at the pier.' },
+                            from: { th: 'เหมาะสำหรับคนจบระยะ 5 กม. / 10 กม. เช้าแล้วเดินขึ้นเรือรอบ 09:00 น. ที่อ่าวโล๊ะจากกลับภูเก็ตได้เลย', en: 'Super convenient if you finish early and board the 09:00 AM departure directly at Ao Loh Jak Pier.' }
+                        },
+                        telDisplay: '',
+                        telHref: ''
+                    },
+                    {
+                        best: false,
+                        badge: { th: 'สะดวกจากในเมือง / บายพาส', en: 'Easy from Phuket Town' },
+                        route: { th: 'ท่าเรือแหลมหิน / รัษฎา (ภูเก็ต) ↔ คลองเหีย', en: 'Laem Hin / Rassada Pier (Phuket) ↔ Khlong Hia' },
+                        pier: { th: 'Green Planet (แหลมหิน ↔ คลองเหีย) / Bundhaya (เกาะยาว → รัษฎา)', en: 'Green Planet (Laem Hin ↔ Khlong Hia) / Bundhaya (Koh Yao → Rassada)' },
+                        to: [{ time: '13:00 น.', label: 'แหลมหิน (Green Planet)' }, { time: '14:30 น.', label: 'แหลมหิน (Green Planet)' }],
+                        from: [{ time: '10:50 น. / 13:30 น.', label: 'ถึงแหลมหิน (Green Planet)' }, { time: '15:00 น.', label: 'ตรงไปรัษฎา (Bundhaya)' }],
+                        tip: {
+                            to: { th: 'จากท่าเรือแหลมหินใช้เวลา ~40 นาที ถึงคลองเหีย 13:40 และ 15:10 น.', en: '~40-minute crossing from Laem Hin arriving Khlong Hia at 13:40 or 15:10.' },
+                            from: { th: 'ขากลับช่วงบ่ายเลือกได้ทั้งเข้าแหลมหิน (13:30 น.) หรือเข้าท่าเรือรัษฎา (15:00 น. Bundhaya)', en: 'Choose 13:30 to Laem Hin (Green Planet) or 15:00 direct to Rassada Pier (Bundhaya).' }
+                        },
+                        telDisplay: '080-526-1001 (Green Planet)',
+                        telHref: 'tel:0805261001'
+                    }
+                ]
+            },
+            krabi: {
+                tabGroup: 'krabi',
+                cards: [
+                    {
+                        best: true,
+                        badge: { th: 'เส้นทางตรงฝั่งกระบี่', en: 'Direct Mainland Krabi Route' },
+                        route: { th: 'ท่าเรือท่าเลน (กระบี่) ↔ เกาะยาวใหญ่', en: 'Tha Len Pier (Krabi) ↔ Koh Yao Yai' },
+                        pier: { th: 'ธันย์ชนก สปีดโบ๊ท & หางยาว • มีให้เลือกทั้งสปีดโบ๊ทและเรือหางยาวทุกวัน', en: 'Thanchanok Speedboat & Long-tail • 3 daily departures' },
+                        to: [
+                            { time: '09:30 น.', label: 'สปีดโบ๊ท' },
+                            { time: '13:00 น.', label: 'หางยาว', longtail: true },
+                            { time: '16:00 น.', label: 'สปีดโบ๊ท' }
+                        ],
+                        from: [
+                            { time: '06:40 น.', label: 'สปีดโบ๊ท' },
+                            { time: '08:00 น.', label: 'หางยาว', longtail: true },
+                            { time: '14:00 น.', label: 'สปีดโบ๊ท' }
+                        ],
+                        tip: {
+                            to: { th: 'รอบแนะนำวันเสาร์: ออกท่าเลน 13:00 น. (หางยาว) หรือ 16:00 น. (สปีดโบ๊ท) แนะนำโทรแจ้งรับบิบล่วงหน้าหากมาถึงเย็น', en: 'Saturday arrivals: Catch the 13:00 long-tail or 16:00 speedboat (call race desk ahead if arriving late).' },
+                            from: { th: 'หลังจบงานแข่งสามารถกลับเรือสปีดโบ๊ทรอบ 14:00 น. จากเกาะยาวใหญ่ไปท่าเลนได้สบาย', en: 'For Sunday return after the race, the 14:00 speedboat from Koh Yao Yai takes you smoothly back to Tha Len.' }
+                        },
+                        telDisplay: '080-893-8954 (ธันย์ชนก)',
+                        telHref: 'tel:0808938954'
+                    },
+                    {
+                        best: false,
+                        badge: { th: 'เชื่อมโซนทะเลกระบี่', en: 'Ao Nang / Railay Hub' },
+                        route: { th: 'อ่าวนาง / ไร่เลย์ ↔ ช่องหลาด / คลองเหีย', en: 'Ao Nang / Railay ↔ Chong Lard / Khlong Hia' },
+                        pier: { th: 'Green Planet / Sun Smile / Bundhaya High Season', en: 'Green Planet / Sun Smile / Bundhaya High Season' },
+                        to: [
+                            { time: '09:20 / 10:00 น.', label: 'ไร่เลย์/อ่าวนาง (ถึง 10:50)' },
+                            { time: '10:40 / 11:20 น.', label: 'ไร่เลย์/อ่าวนาง (ถึง 12:00)' },
+                            { time: '12:30 / 12:50 น.', label: 'อ่าวนาง/ไร่เลย์ (ถึง 13:30)' }
+                        ],
+                        from: [
+                            { time: '09:00 / 11:00 / 11:30 / 13:00 น.', label: 'ช่องหลาด → อ่าวนาง (Sun Smile)' },
+                            { time: '09:20 น.', label: 'อ่าวนาง–ไร่เลย์–ลันตา (Bundhaya)' }
+                        ],
+                        tip: {
+                            to: { th: 'เรือจากอ่าวนาง (นพรัตน์ธารา) และไร่เลย์มาลงคลองเหียช่วงสาย–เที่ยง ถึงก่อนงานรับบิบช่วงบ่ายพอดี', en: 'Morning/midday boats from Ao Nang & Railay arrive at Khlong Hia in time for afternoon BIB collection.' },
+                            from: { th: 'ขากลับไปเที่ยวต่ออ่าวนางมีรอบ Sun Smile 11:00 / 11:30 / 13:00 น. จากท่าเรือช่องหลาด', en: 'Continue your holiday cleanly with 11:00 / 11:30 / 13:00 boats from Chong Lard to Ao Nang.' }
+                        },
+                        telDisplay: '080-526-1001 / 090-599-7445',
+                        telHref: 'tel:0805261001'
+                    }
+                ]
+            },
+            islands: {
+                tabGroup: 'islands',
+                cards: [
+                    {
+                        best: true,
+                        badge: { th: 'ข้ามเกาะ 10 นาที', en: '10-Min Crossing' },
+                        route: { th: 'เกาะยาวน้อย (มาเนาะ) ↔ ช่องหลาด / คลองเหีย (เกาะยาวใหญ่)', en: 'Koh Yao Noi (Manoh) ↔ Chong Lard / Khlong Hia (Koh Yao Yai)' },
+                        pier: { th: 'เรือหางยาวรับ–ส่งข้ามเกาะระหว่างท่าเรือมาเนาะ – ช่องหลาด (~10 นาที, ~50 บ.) + สปีดโบ๊ท Green Planet', en: 'Long-tail shuttle Manoh ↔ Chong Lard (~10 min, ~50 THB) + Green Planet stops' },
+                        to: [
+                            { time: '10:40 / 11:50 / 13:20 น.', label: 'มาเนาะ → คลองเหีย (Green Planet)' },
+                            { time: 'ตลอดวัน ~10 นาที', label: 'หางยาวข้ามฟากมาเนาะ→ช่องหลาด', longtail: true }
+                        ],
+                        from: [
+                            { time: '13:40 / 15:10 / 15:30 น.', label: 'คลองเหีย → มาเนาะ (Green Planet)' },
+                            { time: 'ตลอดวัน ~10 นาที', label: 'หางยาวช่องหลาด→มาเนาะ (~50 บ.)', longtail: true }
+                        ],
+                        tip: {
+                            to: { th: 'หากพักฝั่งเกาะยาวน้อย สามารถนั่งเรือหางยาวข้ามมาช่องหลาด (หรือมาถึงเช้า 05:30–06:00 น. กรณีเหมาลำพิเศษ) แล้วต่อสองแถวได้', en: 'Staying on Koh Yao Noi? Cross via Manoh–Chong Lard long-tail shuttle (~10 mins) or arrange a private early charter.' },
+                            from: { th: 'หลังวิ่งเสร็จสามารถแวะกินข้าวกลางวันแล้วนั่งหางยาวจากช่องหลาดข้ามกลับเกาะยาวน้อยได้ตลอดวัน', en: 'Enjoy lunch after the race and cross back to Koh Yao Noi from Chong Lard Pier anytime.' }
+                        },
+                        telDisplay: '080-526-1001 (Green Planet)',
+                        telHref: 'tel:0805261001'
+                    },
+                    {
+                        best: false,
+                        badge: { th: 'เชื่อมเกาะท่องเที่ยวอันดามัน', en: 'Phi Phi & Lanta Link' },
+                        route: { th: 'เกาะยาวใหญ่ ↔ เกาะพีพี / เกาะจัม / เกาะลันตา', en: 'Koh Yao Yai ↔ Phi Phi / Koh Jum / Koh Lanta' },
+                        pier: { th: 'Sun Smile / A.Rida (ช่องหลาด → พีพี) • Bundhaya Speed Boat', en: 'Sun Smile / A.Rida (Chong Lard → Phi Phi) • Bundhaya Speed Boat' },
+                        to: [
+                            { time: 'แนะนำลงภูเก็ต/อ่าวนาง', label: 'เช็กตารางขาเข้ากับ Bundhaya' }
+                        ],
+                        from: [
+                            { time: '09:00 / 11:00 / 13:00 น.', label: 'ไปพีพี (Sun Smile)' },
+                            { time: '09:50 น.', label: 'ไปพีพีตรง (Bundhaya)' },
+                            { time: '11:40 น.', label: 'ไปพีพี (A.Rida)' },
+                            { time: '09:20 น.', label: 'ไปอ่าวนาง–ไร่เลย์–เกาะจัม–ลันตา (Bundhaya)' }
+                        ],
+                        tip: {
+                            to: { th: 'หากเดินทางจากเกาะพีพี/ลันตา โปรดสำรองที่นั่งและเช็กเวลารอบ High Season กับ Bundhaya ล่วงหน้า', en: 'Confirm exact inbound High Season pickup schedule from Phi Phi or Lanta directly with Bundhaya ahead of travel.' },
+                            from: { th: 'จบงานวิ่งระยะสั้นตอนเช้า มีเรือ Sun Smile รอบ 11:00 / 13:00 น. และ A.Rida 11:40 น. ไปเที่ยวเกาะพีพีต่อได้ทันที', en: 'Finish your race in the morning and hop straight onto the 11:00 / 11:40 / 13:00 boats to Phi Phi Island!' }
+                        },
+                        telDisplay: '090-599-7445 (Bundhaya)',
+                        telHref: 'tel:0905997445'
+                    }
+                ]
+            }
+        };
+
+        function setFinderDirection(dir) {
+            currentFinderDir = (dir === 'from') ? 'from' : 'to';
+            const btnTo = document.getElementById('finderDirTo');
+            const btnFrom = document.getElementById('finderDirFrom');
+            if (btnTo) btnTo.classList.toggle('active', currentFinderDir === 'to');
+            if (btnFrom) btnFrom.classList.toggle('active', currentFinderDir === 'from');
+            renderQuickBoatFinder();
+        }
+
+        function jumpToFerryGroup(groupKey) {
+            const btns = document.querySelectorAll('.ferry-filter-btn');
+            let targetBtn = btns[0] || null;
+            btns.forEach((b) => {
+                if ((b.getAttribute('onclick') || '').includes("'" + groupKey + "'")) {
+                    targetBtn = b;
+                }
+            });
+            filterFerryRoutes(groupKey, targetBtn);
+            const gridEl = document.querySelector('.guide-ferry-grid');
+            if (gridEl) {
+                gridEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function renderQuickBoatFinder() {
+            const selectEl = document.getElementById('finderOriginSelect');
+            const resultsEl = document.getElementById('ferryFinderResults');
+            if (!selectEl || !resultsEl) return;
+
+            const originKey = selectEl.value || 'phuket_airport';
+            const data = FERRY_FINDER_DATA[originKey] || FERRY_FINDER_DATA.phuket_airport;
+            const lang = (document.documentElement.lang === 'en') ? 'en' : 'th';
+            const jumpText = (lang === 'en') ? 'View full timetable below ↓' : 'ดูตารางฉบับเต็มด้านล่าง ↓';
+            const dirLabel = (currentFinderDir === 'to')
+                ? ((lang === 'en') ? 'Inbound Boats:' : 'รอบเรือขาเข้าเกาะ:')
+                : ((lang === 'en') ? 'Return Boats:' : 'รอบเรือขากลับ:');
+            const callLabel = (lang === 'en') ? 'Call:' : 'โทร:';
+
+            resultsEl.innerHTML = data.cards.map((card) => {
+                const slots = card[currentFinderDir] || [];
+                const chipsHtml = slots.map((s) => (
+                    `<span class="ferry-quick-chip ${s.longtail ? 'is-longtail' : ''}">${s.time} · ${s.label}</span>`
+                )).join('');
+                const telHtml = card.telDisplay
+                    ? `<a href="${card.telHref}" class="ferry-tel-link">${callLabel} ${card.telDisplay}</a>`
+                    : `<span style="color:var(--ink-muted);">${(lang === 'en') ? 'Check pier counter on site' : 'สอบถามเจ้าหน้าที่ท่าเรือหน้างาน'}</span>`;
+
+                return `
+                    <div class="ferry-quick-card ${card.best ? 'is-best' : ''}">
+                        <div class="ferry-quick-top">
+                            <span class="ferry-quick-badge">${card.badge[lang]}</span>
+                        </div>
+                        <h5 class="ferry-quick-route">${card.route[lang]}</h5>
+                        <div class="ferry-quick-meta">${card.pier[lang]}</div>
+                        <div style="font-size:0.77rem; font-weight:700; color:var(--navy-marine);">${dirLabel}</div>
+                        <div class="ferry-chip-wrap">${chipsHtml}</div>
+                        <div class="ferry-quick-tip">${card.tip[currentFinderDir][lang]}</div>
+                        <div class="ferry-quick-actions">
+                            ${telHtml}
+                            <button type="button" onclick="jumpToFerryGroup('${data.tabGroup}')" style="border:none; background:none; color:var(--teal-andaman); font-family:var(--font-heading); font-weight:700; font-size:0.8rem; cursor:pointer; padding:0;">${jumpText}</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
         function setGuideLang(lang) {
             const selected = (lang === 'en') ? 'en' : 'th';
             const dict = GUIDE_I18N[selected];
@@ -3149,43 +3588,26 @@
 
             selectSanthiyaPhoto(currentSanthiyaIdx);
             selectCbtPhoto(currentCbtIdx);
+            if (typeof renderQuickBoatFinder === 'function') {
+                renderQuickBoatFinder();
+            }
         }
 
-        document.addEventListener('DOMContentLoaded', () => {
+        function initGuidePage() {
             const params = new URLSearchParams(window.location.search);
             const urlLang = params.get('lang');
             const savedLang = urlLang || localStorage.getItem('KOHYAO_LANG') || localStorage.getItem('KOHYAO_SITE_LANG') || 'th';
             setGuideLang(savedLang);
-
-            const mobileToggle = document.getElementById('mobileToggle');
-            const navMenu = document.getElementById('navMenu');
-            if (mobileToggle && navMenu && !mobileToggle.dataset.boundGuide) {
-                mobileToggle.dataset.boundGuide = '1';
-                mobileToggle.addEventListener('click', () => {
-                    const isOpen = navMenu.classList.toggle('open');
-                    mobileToggle.setAttribute('aria-expanded', String(isOpen));
-                });
+            if (typeof renderQuickBoatFinder === 'function') {
+                renderQuickBoatFinder();
             }
+        }
 
-            document.querySelectorAll('.nav-dropdown-toggle').forEach(toggle => {
-                toggle.addEventListener('click', (e) => {
-                    if (window.innerWidth <= 900) {
-                        e.preventDefault();
-                        const parent = toggle.closest('.nav-dropdown');
-                        const isOpen = parent.classList.toggle('open');
-                        toggle.setAttribute('aria-expanded', String(isOpen));
-                    }
-                });
-            });
-
-            document.querySelectorAll('.nav-dropdown-item').forEach(item => {
-                item.addEventListener('click', () => {
-                    if (navMenu) navMenu.classList.remove('open');
-                    if (mobileToggle) mobileToggle.setAttribute('aria-expanded', 'false');
-                    document.querySelectorAll('.nav-dropdown.open').forEach(d => d.classList.remove('open'));
-                });
-            });
-        });
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initGuidePage);
+        } else {
+            initGuidePage();
+        }
     </script>
 </body>
 

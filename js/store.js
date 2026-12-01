@@ -760,10 +760,13 @@ window.KohYaoStore = KohYaoStore;
 /* ==========================================================================
    GLOBAL UI ENHANCEMENTS:
    1. STICKY TOPBAR AUTO-COMPACT & SCROLL PROGRESS BAR
-   2. UNIFIED TOPBAR DROPDOWN & MOBILE MENU CONTROLLER
+   2. UNIFIED TOPBAR DROPDOWN & MOBILE MENU CONTROLLER (DELEGATED)
    3. MOBILE BOTTOM QUICK-ACTION BAR (<= 768px)
    ========================================================================== */
-document.addEventListener('DOMContentLoaded', () => {
+function initGlobalTopbarAndMobileBar() {
+    if (window.__KOHYAO_TOPBAR_INIT__) return;
+    window.__KOHYAO_TOPBAR_INIT__ = true;
+
     const siteNav = document.querySelector('.site-nav');
     if (siteNav) {
         if (!siteNav.querySelector('.nav-scroll-progress')) {
@@ -789,76 +792,92 @@ document.addEventListener('DOMContentLoaded', () => {
             onScrollUpdateNav();
         }
 
-        const mobileToggleBtn = document.getElementById('mobileToggle');
-        const navMenuEl = document.getElementById('navMenu');
+        const getNavElements = () => ({
+            toggleBtn: document.getElementById('mobileToggle'),
+            menuEl: document.getElementById('navMenu')
+        });
 
-        if (navMenuEl && navMenuEl.dataset.topbarInit !== '1') {
-            navMenuEl.dataset.topbarInit = '1';
+        const closeAllDropdowns = (menuEl) => {
+            if (!menuEl) return;
+            menuEl.querySelectorAll('.nav-dropdown.open').forEach((dd) => {
+                dd.classList.remove('open');
+                const toggleBtn = dd.querySelector('.nav-dropdown-toggle');
+                if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+            });
+        };
 
-            const closeAllDropdowns = () => {
-                navMenuEl.querySelectorAll('.nav-dropdown.open').forEach((dd) => {
-                    dd.classList.remove('open');
-                    const toggleBtn = dd.querySelector('.nav-dropdown-toggle');
-                    if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
-                });
-            };
+        const setMobileMenuState = (open) => {
+            const { toggleBtn, menuEl } = getNavElements();
+            if (!menuEl) return;
+            menuEl.classList.toggle('open', open);
+            menuEl.classList.toggle('active', open);
+            if (toggleBtn) {
+                toggleBtn.classList.toggle('active', open);
+                toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            }
+            if (!open) closeAllDropdowns(menuEl);
+        };
 
-            const closeMobileMenu = () => {
-                navMenuEl.classList.remove('open');
-                if (mobileToggleBtn) mobileToggleBtn.setAttribute('aria-expanded', 'false');
-                closeAllDropdowns();
-            };
+        document.addEventListener('click', (e) => {
+            const { toggleBtn, menuEl } = getNavElements();
+            if (!menuEl) return;
 
-            if (mobileToggleBtn && mobileToggleBtn.dataset.toggleInit !== '1') {
-                mobileToggleBtn.dataset.toggleInit = '1';
-                mobileToggleBtn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    const isOpen = navMenuEl.classList.toggle('open');
-                    mobileToggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-                    if (!isOpen) closeAllDropdowns();
-                });
+            const clickedToggle = e.target.closest('#mobileToggle');
+            if (clickedToggle) {
+                e.preventDefault();
+                e.stopPropagation();
+                const isOpen = !(menuEl.classList.contains('open') || menuEl.classList.contains('active'));
+                setMobileMenuState(isOpen);
+                return;
             }
 
-            navMenuEl.querySelectorAll('.nav-dropdown-toggle').forEach((btn) => {
-                btn.addEventListener('click', (e) => {
-                    const isLink = btn.tagName === 'A' && btn.getAttribute('href');
-                    const isTouchOrMobile = window.matchMedia('(max-width: 1080px), (hover: none)').matches;
+            const dropdownBtn = e.target.closest('.nav-dropdown-toggle');
+            if (dropdownBtn && menuEl.contains(dropdownBtn)) {
+                const isLink = dropdownBtn.tagName === 'A' && dropdownBtn.getAttribute('href');
+                const isTouchOrMobile = window.matchMedia('(max-width: 1080px), (hover: none)').matches;
 
-                    if (!isLink || isTouchOrMobile) {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        const parentDd = btn.closest('.nav-dropdown');
-                        if (!parentDd) return;
-                        const willOpen = !parentDd.classList.contains('open');
-                        closeAllDropdowns();
-                        if (willOpen) {
-                            parentDd.classList.add('open');
-                            btn.setAttribute('aria-expanded', 'true');
-                        }
-                    } else {
-                        closeAllDropdowns();
+                if (!isLink || isTouchOrMobile) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const parentDd = dropdownBtn.closest('.nav-dropdown');
+                    if (!parentDd) return;
+                    const willOpen = !parentDd.classList.contains('open');
+                    closeAllDropdowns(menuEl);
+                    if (willOpen) {
+                        parentDd.classList.add('open');
+                        dropdownBtn.setAttribute('aria-expanded', 'true');
                     }
-                });
-            });
-
-            navMenuEl.querySelectorAll('a:not(.nav-dropdown-toggle)').forEach((link) => {
-                link.addEventListener('click', () => {
-                    closeMobileMenu();
-                });
-            });
-
-            document.addEventListener('click', (e) => {
-                if (!siteNav.contains(e.target)) {
-                    closeMobileMenu();
+                } else {
+                    closeAllDropdowns(menuEl);
                 }
-            });
+                return;
+            }
 
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape') {
-                    closeMobileMenu();
-                }
-            });
-        }
+            const clickedMenuLink = e.target.closest('#navMenu a:not(.nav-dropdown-toggle)');
+            if (clickedMenuLink) {
+                setMobileMenuState(false);
+                return;
+            }
+
+            const currentSiteNav = document.querySelector('.site-nav');
+            if (currentSiteNav && !currentSiteNav.contains(e.target)) {
+                setMobileMenuState(false);
+            } else if (toggleBtn && !menuEl.contains(e.target) && !toggleBtn.contains(e.target)) {
+                closeAllDropdowns(menuEl);
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                setMobileMenuState(false);
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 1080) {
+                setMobileMenuState(false);
+            }
+        }, { passive: true });
     }
 
     if (!document.querySelector('.mobile-bottom-bar')) {
@@ -905,4 +924,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         document.body.appendChild(bottomBar);
     }
-});
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initGlobalTopbarAndMobileBar);
+} else {
+    initGlobalTopbarAndMobileBar();
+}

@@ -16,7 +16,7 @@
     <!-- Google Model Viewer for 3D .glb Shirts -->
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 
-    <link rel="stylesheet" href="css/style.css?v=3.4">
+    <link rel="stylesheet" href="css/style.css?v=3.7">
 
     <style>
         .shirt-3d-preview-card {
@@ -297,11 +297,12 @@
             <ul class="nav-menu" id="navMenu">
                 <li><a href="index.html" class="nav-link" data-i18n="navHome">หน้าแรก</a></li>
                 <li class="nav-dropdown">
-                    <button type="button" class="nav-link nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">
-                        <span data-i18n="navInfo">ข้อมูลการแข่งขัน</span>
+                    <a href="index.html" class="nav-link nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">
+                        <span data-i18n="navHome">หน้าแรก</span>
                         <span class="nav-caret" aria-hidden="true">▾</span>
-                    </button>
+                    </a>
                     <ul class="nav-dropdown-menu">
+                        <li><a href="index.html" class="nav-dropdown-item" data-i18n="navHomeMain">ภาพรวมหน้าแรก</a></li>
                         <li><a href="index.html#schedule" class="nav-dropdown-item" data-i18n="navSchedule">กำหนดการ</a></li>
                         <li><a href="index.html#about" class="nav-dropdown-item" data-i18n="navCategories">ประเภท & ค่าสมัคร</a></li>
                         <li><a href="index.html#prizes" class="nav-dropdown-item" data-i18n="navPrizes">เงินรางวัล & เหรียญ</a></li>
@@ -682,14 +683,14 @@
         </div>
     </section>
 
-    <script src="js/store.js?v=3.4"></script>
+    <script src="js/store.js?v=3.7"></script>
     <script>
         const I18N_REG = {
             th: {
                 brandTitle: 'เปิดโลกทะเล 2570',
                 brandSub: 'เทศบาลตำบลพรุใน • เกาะยาวใหญ่',
                 navHome: 'หน้าแรก',
-                navInfo: 'ข้อมูลการแข่งขัน',
+                navHomeMain: 'ภาพรวมหน้าแรก',
                 navSchedule: 'กำหนดการ',
                 navCategories: 'ประเภท & ค่าสมัคร',
                 navPrizes: 'เงินรางวัล & เหรียญ',
@@ -759,7 +760,7 @@
                 brandTitle: 'Open Sea Run 2027',
                 brandSub: 'Phru Nai Municipality • Koh Yao Yai',
                 navHome: 'Home',
-                navInfo: 'Race Info',
+                navHomeMain: 'Home Overview',
                 navSchedule: 'Schedule',
                 navCategories: 'Categories & Fees',
                 navPrizes: 'Prizes & Medals',
