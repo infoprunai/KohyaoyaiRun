@@ -25,7 +25,50 @@
 
     <!-- Stylesheet -->
     <link rel="stylesheet" href="css/style.css?v=3.4">
+    <script>
+        window.CBT_FALLBACK_CARDS = [
+            { title: 'ชมรมการท่องเที่ยวเกาะยาว', sub: 'กลุ่มวิสาหกิจชุมชนตำบลพรุใน', c1: '#0F2942', c2: '#0E7490' },
+            { title: 'พายเรือคายัคป่าชายเลน', sub: 'Sea & Mangrove Kayaking', c1: '#0E7490', c2: '#0D9488' },
+            { title: 'การละเล่นลูกสะบ้าโบราณ', sub: 'Traditional Saba Heritage', c1: '#92400E', c2: '#D97706' },
+            { title: 'เวิร์กชอปผ้ามัดย้อมธรรมชาติ', sub: 'Natural Mangrove Tie-Dye', c1: '#065F46', c2: '#059669' },
+            { title: 'Cooking Class อาหารพื้นบ้าน', sub: 'Koh Yao Local Gastronomy', c1: '#B45309', c2: '#F59E0B' },
+            { title: 'เรียนรู้วิถีกรีดยางพารา', sub: 'Rubber Tapping Experience', c1: '#1E3A5F', c2: '#0E7490' },
+            { title: 'เตาอบสมุนไพรพื้นบ้าน', sub: 'Herbal Steam Sauna Recovery', c1: '#047857', c2: '#10B981' },
+            { title: 'วิถีประมงและชมรมชาวบ้าน', sub: 'Phru Nai Community Life', c1: '#0F2942', c2: '#0284C7' },
+            { title: 'ฐานเรียนรู้หมู่ 5 บ้านแหลมล้าน', sub: 'Ban Laem Lan Learning Station', c1: '#0E7490', c2: '#0284C7' },
+            { title: 'ทริปล่องเรือชมหมู่เกาะไข่', sub: 'Koh Khai Island Boat Trip', c1: '#0369A1', c2: '#06B6D4' },
+            { title: 'โฮมสเตย์และวิถีชีวิตชาวเกาะ', sub: 'Koh Yao Yai Homestay Experience', c1: '#065F46', c2: '#0D9488' }
+        ];
 
+        window.handleCbtImgError = function (img, idx) {
+            if (!img) return;
+            const num = (typeof idx === 'number' ? idx : 0) + 2;
+            const altExts = [`Photo/ท่องเที่ยว (${num}).jpeg`, `Photo/ท่องเที่ยว (${num}).png`, `ท่องเที่ยว (${num}).jpg`];
+            const step = parseInt(img.dataset.fallbackStep || '0', 10);
+            if (step < altExts.length) {
+                img.dataset.fallbackStep = String(step + 1);
+                img.src = altExts[step];
+                return;
+            }
+            img.onerror = null;
+            const item = window.CBT_FALLBACK_CARDS[idx] || window.CBT_FALLBACK_CARDS[0];
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+                <defs>
+                    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="${item.c1}"/>
+                        <stop offset="100%" stop-color="${item.c2}"/>
+                    </linearGradient>
+                </defs>
+                <rect width="800" height="500" fill="url(#g)"/>
+                <circle cx="690" cy="95" r="130" fill="rgba(255,255,255,0.08)"/>
+                <circle cx="110" cy="430" r="160" fill="rgba(255,255,255,0.06)"/>
+                <text x="400" y="210" text-anchor="middle" fill="#FDE68A" font-family="Prompt, sans-serif" font-size="20" font-weight="700">UNSEEN PHRU NAI • KOH YAO YAI</text>
+                <text x="400" y="262" text-anchor="middle" fill="#FFFFFF" font-family="Prompt, sans-serif" font-size="34" font-weight="800">${item.title}</text>
+                <text x="400" y="306" text-anchor="middle" fill="#E0F2FE" font-family="Prompt, sans-serif" font-size="20" font-weight="500">${item.sub}</text>
+            </svg>`;
+            img.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        };
+    </script>
     <style>
         .pass-specs-list li {
             display: flex !important;
@@ -37,14 +80,128 @@
             padding: 0.75rem 0 !important;
         }
 
-        .pass-specs-list li > span {
+        .pass-specs-list li>span {
             display: block;
             flex: 1;
             min-width: 0;
             word-break: normal;
             overflow-wrap: break-word;
         }
+        .sponsor-gallery-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
 
+        .sponsor-main-stage {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+            background: #E2E8F0;
+        }
+
+        .sponsor-main-stage img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: opacity 0.25s ease;
+        }
+
+        .sponsor-stage-caption {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 1.75rem 1rem 0.75rem 1rem;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.86) 0%, rgba(15, 23, 42, 0) 100%);
+            color: #FFFFFF;
+            font-size: 0.82rem;
+            line-height: 1.5;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 0.75rem;
+        }
+
+        .sponsor-photo-counter {
+            font-family: var(--font-heading);
+            font-size: 0.74rem;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(4px);
+            padding: 0.18rem 0.6rem;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .sponsor-resort-title {
+            font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+            font-weight: 800;
+            color: var(--navy-marine);
+            line-height: 1.3;
+            margin: 0 0 0.35rem 0;
+        }
+
+        .sponsor-resort-title a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .sponsor-resort-title a:hover {
+            color: var(--teal-andaman);
+        }
+
+        .sponsor-resort-sub {
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 0.9rem;
+        }
+
+        .sponsor-resort-desc {
+            font-size: 0.92rem;
+            color: var(--ink-secondary);
+            line-height: 1.78;
+            margin-bottom: 1.15rem;
+        }
+
+        .sponsor-highlights-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.7rem;
+            margin-bottom: 1.35rem;
+        }
+
+        .sponsor-highlight-item {
+            background: #F8FAFC;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            padding: 0.7rem 0.85rem;
+            font-size: 0.83rem;
+            line-height: 1.55;
+        }
+
+        .sponsor-highlight-label {
+            display: block;
+            font-weight: 700;
+            color: var(--navy-marine);
+            margin-bottom: 2px;
+        }
+
+        .sponsor-highlight-val {
+            color: var(--ink-secondary);
+        }
+
+        .sponsor-cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
+        }    
         @media (max-width: 768px) {
             .category-grid {
                 grid-template-columns: 1fr !important;
@@ -460,9 +617,332 @@
             .kit-3d-stage {
                 height: 330px;
             }
+
             .kit-3d-tab {
                 font-size: 0.78rem;
                 padding: 0.5rem 0.5rem;
+            }
+        }
+
+        /* ================= COMMUNITY-BASED TOURISM (CBT PHRU NAI) SHOWCASE ================= */
+        .cbt-section-bg {
+            background: linear-gradient(180deg, #F0FDFA 0%, #FFFFFF 55%, #F8FAFC 100%);
+            border-top: 1px solid #CCFBF1;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .cbt-showcase-card {
+            background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+            border: 1px solid #BAE6FD;
+            border-top: 4px solid var(--teal-andaman);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 14px 36px rgba(14, 116, 144, 0.09);
+            padding: 2.15rem;
+            margin-bottom: 2rem;
+            display: grid;
+            grid-template-columns: 1.18fr 1fr;
+            gap: 2.15rem;
+            align-items: start;
+        }
+
+        .cbt-partner-header {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            margin-bottom: 0.85rem;
+            flex-wrap: wrap;
+        }
+
+        .cbt-partner-logos {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: #F8FAFC;
+            padding: 0.35rem 0.65rem;
+            border-radius: 999px;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .cbt-partner-logos img {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #FFFFFF;
+            border: 1.5px solid #CBD5E1;
+        }
+
+        .cbt-badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: #ECFEFF;
+            color: #0E7490;
+            border: 1px solid #67E8F9;
+            font-family: var(--font-heading);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            padding: 0.3rem 0.85rem;
+            border-radius: 999px;
+        }
+
+        .cbt-badge-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #0D9488;
+        }
+
+        .cbt-unseen-tag {
+            display: inline-block;
+            font-family: var(--font-heading);
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #92400E;
+            background: #FEF3C7;
+            border: 1px solid #FDE68A;
+            padding: 0.22rem 0.75rem;
+            border-radius: 999px;
+            margin-bottom: 0.55rem;
+        }
+
+        .cbt-thumb-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 0.5rem;
+        }
+
+        .cbt-thumb-btn {
+            padding: 0;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            overflow: hidden;
+            aspect-ratio: 16 / 10;
+            cursor: pointer;
+            background: #E2E8F0;
+            opacity: 0.74;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .cbt-thumb-btn:hover {
+            opacity: 1;
+            transform: translateY(-1px);
+        }
+
+        .cbt-thumb-btn.active {
+            opacity: 1;
+            border-color: var(--teal-andaman);
+            box-shadow: 0 3px 10px rgba(14, 116, 144, 0.28);
+        }
+
+        .cbt-thumb-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .cbt-stage-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(15, 23, 42, 0.58);
+            color: #FFFFFF;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            z-index: 3;
+        }
+
+        .cbt-stage-nav:hover {
+            background: rgba(14, 116, 144, 0.92);
+        }
+
+        .cbt-stage-nav.prev {
+            left: 0.75rem;
+        }
+
+        .cbt-stage-nav.next {
+            right: 0.75rem;
+        }
+
+        .cbt-activities-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.15rem;
+            margin-top: 0.5rem;
+        }
+
+        .cbt-activity-card {
+            background: #FFFFFF;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 1.2rem 1.25rem;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+            transition: var(--transition);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            border-left: 4px solid var(--teal-andaman);
+        }
+
+        .cbt-activity-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--cyan-horizon);
+            box-shadow: 0 10px 24px rgba(14, 116, 144, 0.12);
+        }
+
+        .cbt-activity-card.gold-accent {
+            border-left-color: var(--gold-sand);
+        }
+
+        .cbt-activity-card.emerald-accent {
+            border-left-color: #059669;
+        }
+
+        .cbt-activity-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .cbt-activity-icon {
+            font-size: 0.73rem;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--teal-andaman);
+            background: #ECFEFF;
+            padding: 0.18rem 0.6rem;
+            border-radius: 999px;
+        }
+
+        .cbt-activity-card.gold-accent .cbt-activity-icon {
+            color: #92400E;
+            background: #FEF3C7;
+        }
+
+        .cbt-activity-card.emerald-accent .cbt-activity-icon {
+            color: #065F46;
+            background: #D1FAE5;
+        }
+
+        .cbt-activity-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--navy-marine);
+            margin: 0.15rem 0 0 0;
+        }
+
+        .cbt-activity-desc {
+            font-size: 0.86rem;
+            color: var(--ink-muted);
+            line-height: 1.65;
+            margin: 0;
+        }
+
+        .btn-cbt-web {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, #0E7490 0%, #0F2942 100%);
+            color: #FFFFFF;
+            font-family: var(--font-heading);
+            font-size: 0.92rem;
+            font-weight: 700;
+            padding: 0.85rem 1.45rem;
+            border-radius: 999px;
+            text-decoration: none;
+            box-shadow: 0 4px 14px rgba(14, 116, 144, 0.28);
+            transition: var(--transition);
+        }
+
+        .btn-cbt-web:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(14, 116, 144, 0.38);
+            color: #FFFFFF;
+        }
+
+        .btn-cbt-fb {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: #1877F2;
+            color: #FFFFFF;
+            font-family: var(--font-heading);
+            font-size: 0.9rem;
+            font-weight: 700;
+            padding: 0.82rem 1.35rem;
+            border-radius: 999px;
+            text-decoration: none;
+            box-shadow: 0 4px 14px rgba(24, 119, 242, 0.24);
+            transition: var(--transition);
+        }
+
+        .btn-cbt-fb:hover {
+            transform: translateY(-1px);
+            background: #166FE5;
+            box-shadow: 0 6px 18px rgba(24, 119, 242, 0.34);
+            color: #FFFFFF;
+        }
+
+        .cbt-more-banner {
+            margin-top: 1.25rem;
+            padding: 1.15rem 1.4rem;
+            background: linear-gradient(135deg, #0F2942 0%, #0E7490 100%);
+            color: #FFFFFF;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 960px) {
+
+            .sponsor-resort-card,
+            .cbt-showcase-card {
+                grid-template-columns: 1fr;
+                padding: 1.4rem;
+                gap: 1.35rem;
+            }
+
+            .sponsor-thumb-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .cbt-thumb-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .sponsor-highlights-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cbt-activities-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .guide-ferry-grid,
+            .guide-stay-grid,
+            .ferry-subgrid-2 {
+                grid-template-columns: 1fr;
             }
         }
     </style>
@@ -475,7 +955,9 @@
             <a href="index.html" class="brand-wrapper">
                 <div class="brand-logos-group">
                     <img src="Photo/logo.jpeg" alt="ตราเทศบาลตำบลพรุใน" class="brand-logo-dual">
-                    <img src="Photo/visahakitLOGO.jpg" onerror="this.src='file:///D:/Run%20Open%20Sea%20Kohyao/Photo/visahakitLOGO.jpg'" alt="ตรากลุ่มวิสาหกิจชุมชนด้านการท่องเที่ยว" class="brand-logo-dual community-logo">
+                    <img src="Photo/visahakitLOGO.jpg"
+                        onerror="this.src='Photo/visahakitLOGO.jpeg'"
+                        alt="ตรากลุ่มวิสาหกิจชุมชนด้านการท่องเที่ยว" class="brand-logo-dual community-logo">
                 </div>
                 <div class="brand-text">
                     <h1 data-i18n="brandTitle">เปิดโลกทะเล 2570</h1>
@@ -485,28 +967,36 @@
 
             <div class="nav-right-actions">
                 <div class="lang-switch-group" role="group" aria-label="Language Switcher">
-                    <button type="button" class="lang-switch-btn active" id="btnLangTH" onclick="setSiteLanguage('th')">TH</button>
-                    <button type="button" class="lang-switch-btn" id="btnLangEN" onclick="setSiteLanguage('en')">EN</button>
+                    <button type="button" class="lang-switch-btn active" id="btnLangTH"
+                        onclick="setSiteLanguage('th')">TH</button>
+                    <button type="button" class="lang-switch-btn" id="btnLangEN"
+                        onclick="setSiteLanguage('en')">EN</button>
                 </div>
 
-                <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="เปิดเมนูนำทาง" aria-expanded="false" aria-controls="navMenu">
+                <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="เปิดเมนูนำทาง"
+                    aria-expanded="false" aria-controls="navMenu">
                     <span></span><span></span><span></span>
                 </button>
             </div>
 
             <ul class="nav-menu" id="navMenu">
                 <li class="nav-dropdown">
-                    <a href="index.html" class="nav-link nav-dropdown-toggle active" aria-expanded="false" aria-haspopup="true">
+                    <a href="index.html" class="nav-link nav-dropdown-toggle active" aria-expanded="false"
+                        aria-haspopup="true">
                         <span data-i18n="navHome">หน้าแรก</span>
                         <span class="nav-caret" aria-hidden="true">▾</span>
                     </a>
                     <ul class="nav-dropdown-menu">
-                        <li><a href="index.html" class="nav-dropdown-item active" data-i18n="navHomeMain">ภาพรวมหน้าแรก</a></li>
+                        <li><a href="index.html" class="nav-dropdown-item active"
+                                data-i18n="navHomeMain">ภาพรวมหน้าแรก</a></li>
                         <li><a href="#schedule" class="nav-dropdown-item" data-i18n="navSchedule">กำหนดการ</a></li>
-                        <li><a href="#about" class="nav-dropdown-item" data-i18n="navCategories">ประเภท & ค่าสมัคร</a></li>
-                        <li><a href="#prizes" class="nav-dropdown-item" data-i18n="navPrizes">เงินรางวัล & เหรียญ</a></li>
+                        <li><a href="#about" class="nav-dropdown-item" data-i18n="navCategories">ประเภท & ค่าสมัคร</a>
+                        </li>
+                        <li><a href="#prizes" class="nav-dropdown-item" data-i18n="navPrizes">เงินรางวัล & เหรียญ</a>
+                        </li>
                         <li><a href="#routes" class="nav-dropdown-item" data-i18n="navRoutes">เส้นทางวิ่ง</a></li>
                         <li><a href="#kit" class="nav-dropdown-item" data-i18n="navKit">เสื้อแข่งขัน</a></li>
+                        <li><a href="#community-tourism" class="nav-dropdown-item" data-i18n="navCbt">ท่องเที่ยววิสาหกิจชุมชน</a></li>
                     </ul>
                 </li>
                 <li><a href="guide.html" class="nav-link" data-i18n="navGuide">คู่มือเดินทาง</a></li>
@@ -530,7 +1020,10 @@
                         <span class="accent-gold">เทศบาลตำบลพรุใน อำเภอเกาะยาว จังหวัดพังงา</span>
                     </h2>
                     <p class="hero-lead" data-i18n="heroLeadHtml">
-                        ร่วมสัมผัสเสน่ห์เส้นทางวิ่งเลียบทะเลอันดามันและวิถีชุมชนเกาะยาวใหญ่ จัดโดย <strong>เทศบาลตำบลพรุใน อำเภอเกาะยาว จังหวัดพังงา</strong> ร่วมกับ <strong>กลุ่มการท่องเที่ยววิสาหกิจชุมชน</strong> ณ จุดปล่อยตัวและเส้นชัย <strong>อ่าวโละจาก ตำบลพรุใน อำเภอเกาะยาว จังหวัดพังงา</strong> วันอาทิตย์ที่ <strong>31 มกราคม 2570</strong>
+                        ร่วมสัมผัสเสน่ห์เส้นทางวิ่งเลียบทะเลอันดามันและวิถีชุมชนเกาะยาวใหญ่ จัดโดย
+                        <strong>เทศบาลตำบลพรุใน อำเภอเกาะยาว จังหวัดพังงา</strong> ร่วมกับ
+                        <strong>กลุ่มการท่องเที่ยววิสาหกิจชุมชน</strong> ณ จุดปล่อยตัวและเส้นชัย <strong>อ่าวโละจาก
+                            ตำบลพรุใน อำเภอเกาะยาว จังหวัดพังงา</strong> วันอาทิตย์ที่ <strong>31 มกราคม 2570</strong>
                     </p>
 
                     <div class="hero-actions">
@@ -546,7 +1039,8 @@
                 <div class="countdown-box-card">
                     <div class="countdown-header-tag">
                         <span style="display:inline-flex; align-items:center; gap:6px;">
-                            <span style="width:7px; height:7px; border-radius:50%; background:#10B981; display:inline-block;"></span>
+                            <span
+                                style="width:7px; height:7px; border-radius:50%; background:#10B981; display:inline-block;"></span>
                             COUNTDOWN TO RACE DAY
                         </span>
                         <span data-i18n="raceDateShort">31 มกราคม 2570</span>
@@ -591,7 +1085,8 @@
                         <div
                             style="margin-top:0.75rem; padding-top:0.65rem; border-top:1px solid rgba(255,255,255,0.12); font-size:0.78rem; color:#CBD5E1; display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px;">
                             <span data-i18n="regWindowShort">เปิดรับสมัคร: 1 ธ.ค. 2569 – 10 ม.ค. 2570</span>
-                            <span style="color:#FCD34D; font-weight:600;" data-i18n="quotaEach200">โควตาประเภทละ 200 คน</span>
+                            <span style="color:#FCD34D; font-weight:600;" data-i18n="quotaEach200">โควตาประเภทละ 200
+                                คน</span>
                         </div>
                     </div>
                 </div>
@@ -604,34 +1099,45 @@
             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:1.25rem;">
                 <div
                     style="padding:1.1rem 1.25rem; background:var(--canvas-subtle); border-radius:var(--radius-md); border-left:4px solid var(--teal-andaman);">
-                    <div style="font-size:0.78rem; font-weight:700; color:var(--teal-andaman); text-transform:uppercase;" data-i18n="sch1Title">
+                    <div style="font-size:0.78rem; font-weight:700; color:var(--teal-andaman); text-transform:uppercase;"
+                        data-i18n="sch1Title">
                         ช่วงเวลาเปิดรับสมัคร</div>
-                    <div style="font-size:1.05rem; font-weight:800; color:var(--navy-marine); margin-top:2px;" data-i18n="sch1Val">1 ธ.ค. 69 – 10 ม.ค. 70</div>
+                    <div style="font-size:1.05rem; font-weight:800; color:var(--navy-marine); margin-top:2px;"
+                        data-i18n="sch1Val">1 ธ.ค. 69 – 10 ม.ค. 70</div>
                     <div style="font-size:0.82rem; color:var(--ink-muted);" data-i18n="sch1Sub">รับประเภทละ 200 คน</div>
                 </div>
 
                 <div
                     style="padding:1.1rem 1.25rem; background:var(--canvas-subtle); border-radius:var(--radius-md); border-left:4px solid var(--cyan-horizon);">
-                    <div style="font-size:0.78rem; font-weight:700; color:#0E7490; text-transform:uppercase;" data-i18n="sch2Title">
+                    <div style="font-size:0.78rem; font-weight:700; color:#0E7490; text-transform:uppercase;"
+                        data-i18n="sch2Title">
                         นัดรับเสื้อ & บิบ (RACE PACK)</div>
-                    <div style="font-size:1.08rem; font-weight:800; color:var(--navy-marine); margin-top:2px;" data-i18n="sch2Val">30 มกราคม 2570</div>
-                    <div style="font-size:0.82rem; color:var(--ink-muted);" data-i18n="sch2Sub">เวลา 10.00–18.00 น. ณ เต็นท์อำนวยการงานเปิดโลกทะเล</div>
+                    <div style="font-size:1.08rem; font-weight:800; color:var(--navy-marine); margin-top:2px;"
+                        data-i18n="sch2Val">30 มกราคม 2570</div>
+                    <div style="font-size:0.82rem; color:var(--ink-muted);" data-i18n="sch2Sub">เวลา 10.00–18.00 น. ณ
+                        เต็นท์อำนวยการงานเปิดโลกทะเล</div>
                 </div>
 
                 <div
                     style="padding:1.1rem 1.25rem; background:var(--canvas-subtle); border-radius:var(--radius-md); border-left:4px solid var(--gold-sand);">
-                    <div style="font-size:0.78rem; font-weight:700; color:var(--gold-dark); text-transform:uppercase;" data-i18n="sch3Title">
+                    <div style="font-size:0.78rem; font-weight:700; color:var(--gold-dark); text-transform:uppercase;"
+                        data-i18n="sch3Title">
                         วันแข่งขัน & เช็คบิบ</div>
-                    <div style="font-size:1.08rem; font-weight:800; color:var(--navy-marine); margin-top:2px;" data-i18n="sch3Val">31 มกราคม 2570</div>
-                    <div style="font-size:0.82rem; color:var(--ink-muted);" data-i18n="sch3Sub">เช็คบิบก่อนปล่อยตัว 30 นาที (05.00 น.) ณ อ่าวโละจาก</div>
+                    <div style="font-size:1.08rem; font-weight:800; color:var(--navy-marine); margin-top:2px;"
+                        data-i18n="sch3Val">31 มกราคม 2570</div>
+                    <div style="font-size:0.82rem; color:var(--ink-muted);" data-i18n="sch3Sub">เช็คบิบก่อนปล่อยตัว 30
+                        นาที (05.00 น.) ณ อ่าวโละจาก</div>
                 </div>
 
                 <div
                     style="padding:1.1rem 1.25rem; background:var(--canvas-subtle); border-radius:var(--radius-md); border-left:4px solid var(--navy-marine);">
-                    <div style="font-size:0.78rem; font-weight:700; color:var(--navy-marine); text-transform:uppercase;" data-i18n="sch4Title">
+                    <div style="font-size:0.78rem; font-weight:700; color:var(--navy-marine); text-transform:uppercase;"
+                        data-i18n="sch4Title">
                         เวลาปล่อยตัวนักกีฬา</div>
-                    <div style="font-size:1.05rem; font-weight:800; color:var(--navy-marine); margin-top:2px;" data-i18n="sch4Val">5 กม. 06.00 น. | 10 กม. 05.30 น.</div>
-                    <div style="font-size:0.82rem; color:var(--ink-muted);" data-i18n="sch4Sub">เหรียญรางวัล 100 คนแรกของแต่ละประเภท</div>
+                    <div style="font-size:1.05rem; font-weight:800; color:var(--navy-marine); margin-top:2px;"
+                        data-i18n="sch4Val">5 กม. 06.00 น. | 10 กม. 05.30 น.</div>
+                    <div style="font-size:0.82rem; color:var(--ink-muted);" data-i18n="sch4Sub">เหรียญรางวัล 100
+                        คนแรกของแต่ละประเภท</div>
                 </div>
             </div>
         </div>
@@ -640,9 +1146,11 @@
     <section class="section" id="about">
         <div class="container">
             <div class="section-header">
-                <div class="badge-tag"><span class="dot"></span> <span data-i18n="aboutBadge">ประเภทการวิ่งและอัตราค่าสมัคร</span></div>
+                <div class="badge-tag"><span class="dot"></span> <span
+                        data-i18n="aboutBadge">ประเภทการวิ่งและอัตราค่าสมัคร</span></div>
                 <h3 class="section-title" data-i18n="aboutTitle">เลือกประเภทระยะทางที่ท้าทายคุณ</h3>
-                <p class="section-desc" data-i18n="aboutDesc">เปิดรับสมัครตั้งแต่วันที่ 1 ธันวาคม 2569 ถึง 10 มกราคม 2570 จำนวนจำกัดประเภทละ 200 คน</p>
+                <p class="section-desc" data-i18n="aboutDesc">เปิดรับสมัครตั้งแต่วันที่ 1 ธันวาคม 2569 ถึง 10 มกราคม
+                    2570 จำนวนจำกัดประเภทละ 200 คน</p>
             </div>
 
             <div class="category-grid">
@@ -660,22 +1168,31 @@
                     <div class="pass-body">
                         <div class="pass-price-bar">
                             <div>
-                                <span style="font-size:0.9rem; color:var(--ink-muted); display:block;" data-i18n="feeLabel">อัตราค่าสมัคร</span>
-                                <small style="font-size:0.78rem; color:var(--teal-andaman);" data-i18n="longSleeve5kNote">* เลือกเสื้อแขนยาว +80 บ. (รวม ฿430)</small>
+                                <span style="font-size:0.9rem; color:var(--ink-muted); display:block;"
+                                    data-i18n="feeLabel">อัตราค่าสมัคร</span>
+                                <small style="font-size:0.78rem; color:var(--teal-andaman);"
+                                    data-i18n="longSleeve5kNote">* เลือกเสื้อแขนยาว +80 บ. (รวม ฿430)</small>
                             </div>
                             <span class="pass-price-val">฿350</span>
                         </div>
 
                         <ul class="pass-specs-list">
-                            <li><span data-i18n="spec5k_1"><strong>รับจำนวนจำกัด 200 คน</strong> (เปิดรับสมัคร 1 ธ.ค. 2569 – 10 ม.ค. 2570)</span></li>
-                            <li><span data-i18n="spec5k_2">เสื้อแข่งขันเนื้อผ้า Dry-Fit <strong>ลายเกาะไข่ (สีเขียวมรกต)</strong> เลือกได้ทั้งแขนสั้นและแขนยาว +80 บ.</span></li>
-                            <li><span data-i18n="spec5k_3"><strong>เหรียญรางวัล 100 เหรียญ</strong> สำหรับผู้เข้าเส้นชัย 100 คนแรก (ไม่แยกชาย-หญิง)</span></li>
-                            <li><span data-i18n="spec5k_4"><strong>ชิงเงินรางวัลอันดับ 1–3 (ไม่แยกชาย-หญิง)</strong> (2,000 / 1,500 / 800 บาท)</span></li>
-                            <li><span data-i18n="spec5k_5">หมายเลขประจำตัวนักวิ่ง (ระบบ Sequence BIB 5K-0001 ถึง 5K-0200)</span></li>
-                            <li><span data-i18n="spec5k_6">เช็คบิบเวลาได้ตั้งแต่เวลา <strong>05.30 น.</strong> • ปล่อยตัวเวลา <strong>06.00 น.</strong> • จุดบริการน้ำ 2 จุด</span></li>
+                            <li><span data-i18n="spec5k_1"><strong>รับจำนวนจำกัด 200 คน</strong> (เปิดรับสมัคร 1 ธ.ค.
+                                    2569 – 10 ม.ค. 2570)</span></li>
+                            <li><span data-i18n="spec5k_2">เสื้อแข่งขันเนื้อผ้า Dry-Fit <strong>ลายเกาะไข่
+                                        (สีเขียวมรกต)</strong> เลือกได้ทั้งแขนสั้นและแขนยาว +80 บ.</span></li>
+                            <li><span data-i18n="spec5k_3"><strong>เหรียญรางวัล 100 เหรียญ</strong> สำหรับผู้เข้าเส้นชัย
+                                    100 คนแรก (ไม่แยกชาย-หญิง)</span></li>
+                            <li><span data-i18n="spec5k_4"><strong>ชิงเงินรางวัลอันดับ 1–3 (แยกชาย-หญิง)</strong>
+                                    (2,000 / 1,500 / 800 บาท)</span></li>
+                            <li><span data-i18n="spec5k_5">หมายเลขประจำตัวนักวิ่ง (ระบบ Sequence BIB 5K-0001 ถึง
+                                    5K-0200)</span></li>
+                            <li><span data-i18n="spec5k_6">เช็คบิบเวลาได้ตั้งแต่เวลา <strong>05.30 น.</strong> •
+                                    ปล่อยตัวเวลา <strong>06.00 น.</strong> • จุดบริการน้ำ 2 จุด</span></li>
                         </ul>
 
-                        <a href="register.html?category=5K" class="btn btn-primary" style="width:100%;" data-i18n="btnReg5k">
+                        <a href="register.html?category=5K" class="btn btn-primary" style="width:100%;"
+                            data-i18n="btnReg5k">
                             สมัครวิ่งระยะ 5 กม.
                         </a>
                     </div>
@@ -695,22 +1212,31 @@
                     <div class="pass-body">
                         <div class="pass-price-bar">
                             <div>
-                                <span style="font-size:0.9rem; color:var(--ink-muted); display:block;" data-i18n="feeLabel">อัตราค่าสมัคร</span>
-                                <small style="font-size:0.78rem; color:var(--gold-dark);" data-i18n="longSleeve10kNote">* เลือกเสื้อแขนยาว +80 บ. (รวม ฿530)</small>
+                                <span style="font-size:0.9rem; color:var(--ink-muted); display:block;"
+                                    data-i18n="feeLabel">อัตราค่าสมัคร</span>
+                                <small style="font-size:0.78rem; color:var(--gold-dark);"
+                                    data-i18n="longSleeve10kNote">* เลือกเสื้อแขนยาว +80 บ. (รวม ฿530)</small>
                             </div>
                             <span class="pass-price-val" style="color:var(--gold-dark);">฿450</span>
                         </div>
 
                         <ul class="pass-specs-list">
-                            <li><span data-i18n="spec10k_1"><strong>รับจำนวนจำกัด 200 คน</strong> (เปิดรับสมัคร 1 ธ.ค. 2569 – 10 ม.ค. 2570)</span></li>
-                            <li><span data-i18n="spec10k_2">เสื้อแข่งขันเนื้อผ้า Dry-Fit <strong>ลายสะพานท่าเรือโล๊ะจาก (สีส้ม-กรมท่า)</strong> เลือกได้ทั้งแขนสั้นและแขนยาว +80 บ.</span></li>
-                            <li><span data-i18n="spec10k_3"><strong>เหรียญรางวัล 100 เหรียญ</strong> สำหรับผู้เข้าเส้นชัย 100 คนแรก (ไม่แยกชาย-หญิง)</span></li>
-                            <li><span data-i18n="spec10k_4"><strong>ชิงเงินรางวัลอันดับ 1–3 (ไม่แยกชาย-หญิง)</strong> (3,000 / 2,000 / 1,000 บาท)</span></li>
-                            <li><span data-i18n="spec10k_5">หมายเลขประจำตัวนักวิ่ง (ระบบ Sequence BIB 10K-0001 ถึง 10K-0200)</span></li>
-                            <li><span data-i18n="spec10k_6">เช็คบิบเวลาได้ตั้งแต่เวลา <strong>05.00 น.</strong> • ปล่อยตัวเวลา <strong>05.30 น.</strong> • จุดบริการน้ำ 4 จุด</span></li>
+                            <li><span data-i18n="spec10k_1"><strong>รับจำนวนจำกัด 200 คน</strong> (เปิดรับสมัคร 1 ธ.ค.
+                                    2569 – 10 ม.ค. 2570)</span></li>
+                            <li><span data-i18n="spec10k_2">เสื้อแข่งขันเนื้อผ้า Dry-Fit <strong>ลายสะพานท่าเรือโล๊ะจาก
+                                        (สีส้ม-กรมท่า)</strong> เลือกได้ทั้งแขนสั้นและแขนยาว +80 บ.</span></li>
+                            <li><span data-i18n="spec10k_3"><strong>เหรียญรางวัล 100 เหรียญ</strong>
+                                    สำหรับผู้เข้าเส้นชัย 100 คนแรก (ไม่แยกชาย-หญิง)</span></li>
+                            <li><span data-i18n="spec10k_4"><strong>ชิงเงินรางวัลอันดับ 1–3 (แยกชาย-หญิง)</strong>
+                                    (3,000 / 2,000 / 1,000 บาท)</span></li>
+                            <li><span data-i18n="spec10k_5">หมายเลขประจำตัวนักวิ่ง (ระบบ Sequence BIB 10K-0001 ถึง
+                                    10K-0200)</span></li>
+                            <li><span data-i18n="spec10k_6">เช็คบิบเวลาได้ตั้งแต่เวลา <strong>05.00 น.</strong> •
+                                    ปล่อยตัวเวลา <strong>05.30 น.</strong> • จุดบริการน้ำ 4 จุด</span></li>
                         </ul>
 
-                        <a href="register.html?category=10K" class="btn btn-accent" style="width:100%;" data-i18n="btnReg10k">
+                        <a href="register.html?category=10K" class="btn btn-accent" style="width:100%;"
+                            data-i18n="btnReg10k">
                             สมัครวิ่งระยะ 10 กม.
                         </a>
                     </div>
@@ -723,26 +1249,31 @@
         style="background:#FFFFFF; border-top:1px solid var(--border-subtle); border-bottom:1px solid var(--border-subtle);">
         <div class="container">
             <div class="section-header">
-                <div class="badge-tag"><span class="dot"></span> <span data-i18n="prizeBadge">รางวัลการแข่งขัน</span></div>
+                <div class="badge-tag"><span class="dot"></span> <span data-i18n="prizeBadge">รางวัลการแข่งขัน</span>
+                </div>
                 <h3 class="section-title" data-i18n="prizeTitle">เงินรางวัลและเหรียญรางวัลผู้เข้าเส้นชัย</h3>
-                <p class="section-desc" data-i18n="prizeDesc">มอบเงินรางวัลสำหรับผู้ชนะอันดับ 1–3 (ไม่แยกชาย-หญิง) ทั้ง 2 ระยะทาง พร้อมเหรียญรางวัลที่ระลึกสำหรับนักวิ่ง 100 คนแรกของแต่ละประเภท</p>
+                <p class="section-desc" data-i18n="prizeDesc">มอบเงินรางวัลสำหรับผู้ชนะอันดับ 1–3 (แยกชาย-หญิง) ทั้ง
+                    2 ระยะทาง พร้อมเหรียญรางวัลที่ระลึกสำหรับนักวิ่ง 100 คนแรกของแต่ละประเภท</p>
             </div>
 
             <div
                 style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:2rem; margin-bottom:2rem;">
                 <div class="form-envelope-card"
                     style="padding:2rem; max-width:100%; margin:0; border-top:4px solid var(--teal-andaman);">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; gap:0.5rem; flex-wrap:wrap;">
+                    <div
+                        style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; gap:0.5rem; flex-wrap:wrap;">
                         <div>
                             <span
                                 style="font-size:0.78rem; font-weight:700; color:var(--teal-andaman); letter-spacing:0.05em; text-transform:uppercase;">PRIZE
                                 MONEY • 5 KM</span>
-                            <h4 style="font-size:1.35rem; color:var(--navy-marine); margin:2px 0 0 0;" data-i18n="prize5kHeading">เงินรางวัลประเภท 5 กม.</h4>
+                            <h4 style="font-size:1.35rem; color:var(--navy-marine); margin:2px 0 0 0;"
+                                data-i18n="prize5kHeading">เงินรางวัลประเภท 5 กม.</h4>
                         </div>
-                        <span class="status-pill approved" data-i18n="openGender">ไม่แยกชาย-หญิง</span>
+                        <span class="status-pill approved" data-i18n="openGender">แยกชาย-หญิง</span>
                     </div>
-                    <p style="font-size:0.86rem; color:var(--ink-muted); margin-bottom:1.25rem;" data-i18n="prizeSubNote">
-                        มอบรางวัลผู้เข้าเส้นชัยอันดับ 1–3 จำนวน 3 รางวัล (ไม่แยกชาย-หญิง)
+                    <p style="font-size:0.86rem; color:var(--ink-muted); margin-bottom:1.25rem;"
+                        data-i18n="prizeSubNote">
+                        มอบรางวัลผู้เข้าเส้นชัยอันดับ 1–3 จำนวน 3 รางวัล (แยกชาย-หญิง)
                     </p>
 
                     <table class="size-matrix-table" style="text-align:left;">
@@ -755,15 +1286,21 @@
                         <tbody>
                             <tr>
                                 <td><strong data-i18n="rank1">ชนะเลิศ (อันดับ 1)</strong></td>
-                                <td style="text-align:right;"><strong style="color:var(--teal-andaman); font-size:1.08rem;" data-i18n="p5k1">2,000 บาท</strong></td>
+                                <td style="text-align:right;"><strong
+                                        style="color:var(--teal-andaman); font-size:1.08rem;" data-i18n="p5k1">2,000
+                                        บาท</strong></td>
                             </tr>
                             <tr>
                                 <td><strong data-i18n="rank2">รองชนะเลิศอันดับ 1</strong></td>
-                                <td style="text-align:right;"><strong style="color:var(--teal-andaman); font-size:1.08rem;" data-i18n="p5k2">1,500 บาท</strong></td>
+                                <td style="text-align:right;"><strong
+                                        style="color:var(--teal-andaman); font-size:1.08rem;" data-i18n="p5k2">1,500
+                                        บาท</strong></td>
                             </tr>
                             <tr>
                                 <td><strong data-i18n="rank3">รองชนะเลิศอันดับ 2</strong></td>
-                                <td style="text-align:right;"><strong style="color:var(--teal-andaman); font-size:1.08rem;" data-i18n="p5k3">800 บาท</strong></td>
+                                <td style="text-align:right;"><strong
+                                        style="color:var(--teal-andaman); font-size:1.08rem;" data-i18n="p5k3">800
+                                        บาท</strong></td>
                             </tr>
                         </tbody>
                     </table>
@@ -771,17 +1308,20 @@
 
                 <div class="form-envelope-card"
                     style="padding:2rem; max-width:100%; margin:0; border-top:4px solid var(--gold-sand);">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; gap:0.5rem; flex-wrap:wrap;">
+                    <div
+                        style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; gap:0.5rem; flex-wrap:wrap;">
                         <div>
                             <span
                                 style="font-size:0.78rem; font-weight:700; color:var(--gold-dark); letter-spacing:0.05em; text-transform:uppercase;">PRIZE
                                 MONEY • 10 KM</span>
-                            <h4 style="font-size:1.35rem; color:var(--navy-marine); margin:2px 0 0 0;" data-i18n="prize10kHeading">เงินรางวัลประเภท 10 กม.</h4>
+                            <h4 style="font-size:1.35rem; color:var(--navy-marine); margin:2px 0 0 0;"
+                                data-i18n="prize10kHeading">เงินรางวัลประเภท 10 กม.</h4>
                         </div>
-                        <span class="status-pill pending" data-i18n="openGender">ไม่แยกชาย-หญิง</span>
+                        <span class="status-pill pending" data-i18n="openGender">แยกชาย-หญิง</span>
                     </div>
-                    <p style="font-size:0.86rem; color:var(--ink-muted); margin-bottom:1.25rem;" data-i18n="prizeSubNote">
-                        มอบรางวัลผู้เข้าเส้นชัยอันดับ 1–3 จำนวน 3 รางวัล (ไม่แยกชาย-หญิง)
+                    <p style="font-size:0.86rem; color:var(--ink-muted); margin-bottom:1.25rem;"
+                        data-i18n="prizeSubNote">
+                        มอบรางวัลผู้เข้าเส้นชัยอันดับ 1–3 จำนวน 3 รางวัล (แยกชาย-หญิง)
                     </p>
 
                     <table class="size-matrix-table" style="text-align:left;">
@@ -794,15 +1334,18 @@
                         <tbody>
                             <tr>
                                 <td><strong data-i18n="rank1">ชนะเลิศ (อันดับ 1)</strong></td>
-                                <td style="text-align:right;"><strong style="color:var(--gold-dark); font-size:1.08rem;" data-i18n="p10k1">3,000 บาท</strong></td>
+                                <td style="text-align:right;"><strong style="color:var(--gold-dark); font-size:1.08rem;"
+                                        data-i18n="p10k1">3,000 บาท</strong></td>
                             </tr>
                             <tr>
                                 <td><strong data-i18n="rank2">รองชนะเลิศอันดับ 1</strong></td>
-                                <td style="text-align:right;"><strong style="color:var(--gold-dark); font-size:1.08rem;" data-i18n="p10k2">2,000 บาท</strong></td>
+                                <td style="text-align:right;"><strong style="color:var(--gold-dark); font-size:1.08rem;"
+                                        data-i18n="p10k2">2,000 บาท</strong></td>
                             </tr>
                             <tr>
                                 <td><strong data-i18n="rank3">รองชนะเลิศอันดับ 2</strong></td>
-                                <td style="text-align:right;"><strong style="color:var(--gold-dark); font-size:1.08rem;" data-i18n="p10k3">1,000 บาท</strong></td>
+                                <td style="text-align:right;"><strong style="color:var(--gold-dark); font-size:1.08rem;"
+                                        data-i18n="p10k3">1,000 บาท</strong></td>
                             </tr>
                         </tbody>
                     </table>
@@ -813,14 +1356,18 @@
                 style="background:linear-gradient(135deg, #072B38, #0E7490); color:#FFFFFF; border-radius:var(--radius-lg); padding:1.75rem 2rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.25rem; box-shadow:var(--shadow-card);">
                 <div style="max-width:720px;">
                     <span
-                        style="display:inline-block; background:rgba(245,158,11,0.22); color:#FDE68A; font-size:0.78rem; font-weight:700; padding:0.25rem 0.75rem; border-radius:999px; margin-bottom:0.5rem;" data-i18n="medalBadge">
+                        style="display:inline-block; background:rgba(245,158,11,0.22); color:#FDE68A; font-size:0.78rem; font-weight:700; padding:0.25rem 0.75rem; border-radius:999px; margin-bottom:0.5rem;"
+                        data-i18n="medalBadge">
                         กติกาการรับเหรียญรางวัล (FINISHER MEDALS)
                     </span>
-                    <h4 style="font-size:1.35rem; font-weight:800; margin:0 0 0.35rem 0; color:#FFFFFF;" data-i18n="medalTitle">
+                    <h4 style="font-size:1.35rem; font-weight:800; margin:0 0 0.35rem 0; color:#FFFFFF;"
+                        data-i18n="medalTitle">
                         เหรียญรางวัลประเภทละ 100 เหรียญ (รวม 200 เหรียญ)
                     </h4>
                     <p style="font-size:0.95rem; color:#E0F2FE; margin:0; line-height:1.7;" data-i18n="medalDescHtml">
-                        มอบเหรียญรางวัลให้แก่ผู้ที่วิ่งเข้าเส้นชัย <strong>100 คนแรกของแต่ละประเภท (ไม่แยกชาย-หญิง)</strong> โดยแบ่งเป็นระยะ 5 กม. จำนวน 100 เหรียญแรก และระยะ 10 กม. จำนวน 100 เหรียญแรก
+                        มอบเหรียญรางวัลให้แก่ผู้ที่วิ่งเข้าเส้นชัย <strong>100 คนแรกของแต่ละประเภท
+                            (ไม่แยกชาย-หญิง)</strong> โดยแบ่งเป็นระยะ 5 กม. จำนวน 100 เหรียญแรก และระยะ 10 กม. จำนวน 100
+                        เหรียญแรก
                     </p>
                 </div>
                 <div style="display:flex; gap:1rem; flex-wrap:wrap;">
@@ -842,9 +1389,12 @@
     <section class="section" id="routes">
         <div class="container">
             <div class="section-header">
-                <div class="badge-tag"><span class="dot"></span> <span data-i18n="routeBadge">เส้นทางวิ่งและจุดบริการน้ำ</span></div>
+                <div class="badge-tag"><span class="dot"></span> <span
+                        data-i18n="routeBadge">เส้นทางวิ่งและจุดบริการน้ำ</span></div>
                 <h3 class="section-title" data-i18n="routeTitle">เส้นทางการแข่งขันจริง อำเภอเกาะยาว จังหวัดพังงา</h3>
-                <p class="section-desc" data-i18n="routeDescHtml">ปล่อยตัวและเข้าเส้นชัย ณ <strong>อ่าวโละจาก ตำบลพรุใน อำเภอเกาะยาว จังหวัดพังงา</strong> แสดงแนวเส้นทางการวิ่งจริงบนแผนที่แยกทั้ง 2 ระยะทาง พร้อมจุดบริการน้ำดื่มและจุดประทับตราครบถ้วน</p>
+                <p class="section-desc" data-i18n="routeDescHtml">ปล่อยตัวและเข้าเส้นชัย ณ <strong>อ่าวโละจาก ตำบลพรุใน
+                        อำเภอเกาะยาว จังหวัดพังงา</strong> แสดงแนวเส้นทางการวิ่งจริงบนแผนที่แยกทั้ง 2 ระยะทาง
+                    พร้อมจุดบริการน้ำดื่มและจุดประทับตราครบถ้วน</p>
             </div>
 
             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap:2rem;">
@@ -855,9 +1405,11 @@
                         style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-subtle); padding-bottom:1rem; margin-bottom:1.25rem; gap:0.5rem; flex-wrap:wrap;">
                         <div>
                             <span
-                                style="font-size:0.78rem; font-weight:700; color:var(--teal-andaman); text-transform:uppercase;" data-i18n="route5kSub">ROUTE
+                                style="font-size:0.78rem; font-weight:700; color:var(--teal-andaman); text-transform:uppercase;"
+                                data-i18n="route5kSub">ROUTE
                                 MAP 1 • ปล่อยตัว 06.00 น.</span>
-                            <h4 style="font-size:1.35rem; color:var(--navy-marine); margin:2px 0 0 0;" data-i18n="route5kTitle">เส้นทางวิ่งระยะ 5 กม.</h4>
+                            <h4 style="font-size:1.35rem; color:var(--navy-marine); margin:2px 0 0 0;"
+                                data-i18n="route5kTitle">เส้นทางวิ่งระยะ 5 กม.</h4>
                         </div>
                         <span class="status-pill approved" data-i18n="water2Badge">จุดบริการน้ำ 2 จุด</span>
                     </div>
@@ -868,29 +1420,37 @@
                                 <span class="map-dot-5k"></span> <span data-i18n="map5kLabel">แผนที่เส้นทาง 5 กม.</span>
                             </span>
                             <div class="map-bar-controls">
-                                <button type="button" class="btn-map-mode" onclick="resetRouteView('5k')" data-i18n="btnCenter">จัดกึ่งกลาง</button>
-                                <button type="button" class="btn-map-mode" id="editBtn5k" onclick="toggleEditRoute('5k')" data-i18n="btnAdjust">ปรับจุด</button>
-                                <button type="button" class="btn-map-mode" id="satBtn5k" onclick="toggleLeafletLayer('5k')" data-i18n="btnSat">ภาพถ่ายดาวเทียม</button>
+                                <button type="button" class="btn-map-mode" onclick="resetRouteView('5k')"
+                                    data-i18n="btnCenter">จัดกึ่งกลาง</button>
+                                <button type="button" class="btn-map-mode" id="editBtn5k"
+                                    onclick="toggleEditRoute('5k')" data-i18n="btnAdjust">ปรับจุด</button>
+                                <button type="button" class="btn-map-mode" id="satBtn5k"
+                                    onclick="toggleLeafletLayer('5k')" data-i18n="btnSat">ภาพถ่ายดาวเทียม</button>
                             </div>
                         </div>
 
                         <div id="routeMap5k" class="route-leaflet-canvas"></div>
 
                         <div class="route-map-legend">
-                            <span class="legend-item"><span class="legend-line-5k"></span> <span data-i18n="leg5k">เส้นทาง 5 กม.</span></span>
-                            <span class="legend-item"><span class="legend-pin-start"></span> <span data-i18n="legStart">ปล่อยตัว/เส้นชัย</span></span>
-                            <span class="legend-item"><span class="legend-pin-water"></span> <span data-i18n="legWater2">จุดบริการน้ำ (2)</span></span>
-                            <span class="legend-item"><span class="legend-pin-stamp"></span> <span data-i18n="legStamp">จุดประทับตรา</span></span>
+                            <span class="legend-item"><span class="legend-line-5k"></span> <span
+                                    data-i18n="leg5k">เส้นทาง 5 กม.</span></span>
+                            <span class="legend-item"><span class="legend-pin-start"></span> <span
+                                    data-i18n="legStart">ปล่อยตัว/เส้นชัย</span></span>
+                            <span class="legend-item"><span class="legend-pin-water"></span> <span
+                                    data-i18n="legWater2">จุดบริการน้ำ (2)</span></span>
+                            <span class="legend-item"><span class="legend-pin-stamp"></span> <span
+                                    data-i18n="legStamp">จุดประทับตรา</span></span>
                         </div>
 
                         <div class="route-edit-helper" id="editHelper5k">
                             <span data-i18n="dragHint">ลากหมุดบนแผนที่เพื่อขยับแนวเส้นทางให้ตรงซอย</span>
-                            <button type="button" class="btn-map-mode active" onclick="copyRouteCoords('5k')" data-i18n="copy5k">คัดลอกพิกัด 5 กม.</button>
+                            <button type="button" class="btn-map-mode active" onclick="copyRouteCoords('5k')"
+                                data-i18n="copy5k">คัดลอกพิกัด 5 กม.</button>
                         </div>
 
                         <div class="route-card-map-footer">
-                            <a href="https://maps.app.goo.gl/djFaqJXwZXhDzr2g6"
-                                target="_blank" rel="noopener noreferrer" class="btn-open-gmap theme-5k" data-i18n="gmap5k">
+                            <a href="https://maps.app.goo.gl/djFaqJXwZXhDzr2g6" target="_blank"
+                                rel="noopener noreferrer" class="btn-open-gmap theme-5k" data-i18n="gmap5k">
                                 เปิดนำทางระยะ 5 กม. ใน Google Maps ↗
                             </a>
                         </div>
@@ -899,7 +1459,8 @@
                     <ol
                         style="padding-left:1.25rem; margin:0; color:var(--ink-secondary); font-size:0.93rem; line-height:1.85;">
                         <li class="route-step-clickable" onclick="focusRoutePoint('5k', 0)" data-i18n="r5_s1">
-                            <strong>จุดปล่อยตัว (Start 06.00 น.):</strong> ออกวิ่งจาก <strong>สะพานโล๊ะจาก</strong> วิ่งตามถนนเส้นหลักจนถึง <strong>สามแยกโล๊ะจากเลี้ยวซ้าย</strong>
+                            <strong>จุดปล่อยตัว (Start 06.00 น.):</strong> ออกวิ่งจาก <strong>สะพานโล๊ะจาก</strong>
+                            วิ่งตามถนนเส้นหลักจนถึง <strong>สามแยกโล๊ะจากเลี้ยวซ้าย</strong>
                         </li>
                         <li class="route-step-clickable" onclick="focusRoutePoint('5k', 1)" data-i18n="r5_s2">
                             วิ่งตรงไปจนถึงสามแยกบ้านออก <strong>เลี้ยวซ้าย</strong>
@@ -908,27 +1469,31 @@
                             วิ่งตรงไปจนถึง <strong>สามแยกชำเลาะห์ เลี้ยวขวา</strong>
                         </li>
                         <li class="route-step-clickable" onclick="focusRoutePoint('5k', 3)">
-                            <span data-i18n="r5_s4">เลี้ยวขวาเข้าสู่ <strong>ซอยอิสาน</strong> วิ่งตรงไปถึง <strong>สามแยกคลองดินเหนียว เลี้ยวขวา</strong></span>
-                            <div
-                                style="margin:4px 0 6px 0; padding:0.4rem 0.75rem; background:#FFFBEB; border-left:3px solid var(--gold-sand); color:#92400E; font-size:0.84rem; border-radius:0 6px 6px 0;" data-i18n="r5_w1">
+                            <span data-i18n="r5_s4">เลี้ยวขวาเข้าสู่ <strong>ซอยอิสาน</strong> วิ่งตรงไปถึง
+                                <strong>สามแยกคลองดินเหนียว เลี้ยวขวา</strong></span>
+                            <div style="margin:4px 0 6px 0; padding:0.4rem 0.75rem; background:#FFFBEB; border-left:3px solid var(--gold-sand); color:#92400E; font-size:0.84rem; border-radius:0 6px 6px 0;"
+                                data-i18n="r5_w1">
                                 <strong>จุดบริการน้ำที่ 1 + จุดประทับตรา</strong> (สามแยกคลองดินเหนียว)
                             </div>
                         </li>
                         <li class="route-step-clickable" onclick="focusRoutePoint('5k', 4)">
                             <span data-i18n="r5_s5">วิ่งตรงต่อไปถึง <strong>สามแยกบ้านออก</strong></span>
-                            <div
-                                style="margin:4px 0 6px 0; padding:0.4rem 0.75rem; background:#ECFEFF; border-left:3px solid var(--teal-andaman); color:#155E75; font-size:0.84rem; border-radius:0 6px 6px 0;" data-i18n="r5_w2">
+                            <div style="margin:4px 0 6px 0; padding:0.4rem 0.75rem; background:#ECFEFF; border-left:3px solid var(--teal-andaman); color:#155E75; font-size:0.84rem; border-radius:0 6px 6px 0;"
+                                data-i18n="r5_w2">
                                 <strong>จุดบริการน้ำที่ 2</strong> (สามแยกบ้านออก)
                             </div>
                         </li>
                         <li class="route-step-clickable" onclick="focusRoutePoint('5k', 5)" data-i18n="r5_s6">
-                            วิ่งตรงต่อไปผ่านมัสยิดอัสลามียะฮ์ถึง <strong>สามแยกอนันต์มินิมาร์ทเลี้ยวขวา</strong> มุ่งหน้าเข้าสู่ <strong>โรงเรียนอ่าวกะพ้อ</strong>
+                            วิ่งตรงต่อไปผ่านมัสยิดอัสลามียะฮ์ถึง <strong>สามแยกอนันต์มินิมาร์ทเลี้ยวขวา</strong>
+                            มุ่งหน้าเข้าสู่ <strong>โรงเรียนอ่าวกะพ้อ</strong>
                         </li>
                         <li class="route-step-clickable" onclick="focusRoutePoint('5k', 5)" data-i18n="r5_s7">
-                            เลี้ยวซ้ายที่ <strong>สามแยกโรงเรียนอ่าวกะพ้อ</strong> มุ่งหน้าเข้าสู่ <strong>กุโบร์โล๊ะจาก</strong>
+                            เลี้ยวซ้ายที่ <strong>สามแยกโรงเรียนอ่าวกะพ้อ</strong> มุ่งหน้าเข้าสู่
+                            <strong>กุโบร์โล๊ะจาก</strong>
                         </li>
                         <li class="route-step-clickable" onclick="focusRoutePoint('5k', 6)" data-i18n="r5_s8">
-                            ถึงหน้าโรงเรียนอ่าวกะพ้อ <strong>วิ่งตรงไปตามถนนทางไปกุโบร์โล๊ะจาก</strong> ถึงกุโบร์โล๊ะจากเลี้ยวขวาก่อนถึงกุโบร์โล๊ะจาก
+                            ถึงหน้าโรงเรียนอ่าวกะพ้อ <strong>วิ่งตรงไปตามถนนทางไปกุโบร์โล๊ะจาก</strong>
+                            ถึงกุโบร์โล๊ะจากเลี้ยวขวาก่อนถึงกุโบร์โล๊ะจาก
                         </li>
                         <li class="route-step-clickable" onclick="focusRoutePoint('5k', 7)" data-i18n="r5_s9">
                             เข้าสู่ชายหาดโล๊ะจาก มุ่งหน้าสู่ <strong>เส้นชัย (Finish) ณ อ่าวโละจาก</strong>
@@ -943,9 +1508,11 @@
                         style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-subtle); padding-bottom:1rem; margin-bottom:1.25rem; gap:0.5rem; flex-wrap:wrap;">
                         <div>
                             <span
-                                style="font-size:0.78rem; font-weight:700; color:var(--gold-dark); text-transform:uppercase;" data-i18n="route10kSub">ROUTE
+                                style="font-size:0.78rem; font-weight:700; color:var(--gold-dark); text-transform:uppercase;"
+                                data-i18n="route10kSub">ROUTE
                                 MAP 2 • ปล่อยตัว 05.30 น.</span>
-                            <h4 style="font-size:1.35rem; color:var(--navy-marine); margin:2px 0 0 0;" data-i18n="route10kTitle">เส้นทางวิ่งระยะ 10 กม.</h4>
+                            <h4 style="font-size:1.35rem; color:var(--navy-marine); margin:2px 0 0 0;"
+                                data-i18n="route10kTitle">เส้นทางวิ่งระยะ 10 กม.</h4>
                         </div>
                         <span class="status-pill pending" data-i18n="water4Badge">จุดบริการน้ำ 4 จุด</span>
                     </div>
@@ -953,32 +1520,41 @@
                     <div class="route-card-map-box">
                         <div class="route-card-map-bar">
                             <span class="route-card-map-label">
-                                <span class="map-dot-10k"></span> <span data-i18n="map10kLabel">แผนที่เส้นทาง 10 กม.</span>
+                                <span class="map-dot-10k"></span> <span data-i18n="map10kLabel">แผนที่เส้นทาง 10
+                                    กม.</span>
                             </span>
                             <div class="map-bar-controls">
-                                <button type="button" class="btn-map-mode" onclick="resetRouteView('10k')" data-i18n="btnCenter">จัดกึ่งกลาง</button>
-                                <button type="button" class="btn-map-mode" id="editBtn10k" onclick="toggleEditRoute('10k')" data-i18n="btnAdjust">ปรับจุด</button>
-                                <button type="button" class="btn-map-mode" id="satBtn10k" onclick="toggleLeafletLayer('10k')" data-i18n="btnSat">ภาพถ่ายดาวเทียม</button>
+                                <button type="button" class="btn-map-mode" onclick="resetRouteView('10k')"
+                                    data-i18n="btnCenter">จัดกึ่งกลาง</button>
+                                <button type="button" class="btn-map-mode" id="editBtn10k"
+                                    onclick="toggleEditRoute('10k')" data-i18n="btnAdjust">ปรับจุด</button>
+                                <button type="button" class="btn-map-mode" id="satBtn10k"
+                                    onclick="toggleLeafletLayer('10k')" data-i18n="btnSat">ภาพถ่ายดาวเทียม</button>
                             </div>
                         </div>
 
                         <div id="routeMap10k" class="route-leaflet-canvas"></div>
 
                         <div class="route-map-legend">
-                            <span class="legend-item"><span class="legend-line-10k"></span> <span data-i18n="leg10k">เส้นทาง 10 กม.</span></span>
-                            <span class="legend-item"><span class="legend-pin-start"></span> <span data-i18n="legStart">ปล่อยตัว/เส้นชัย</span></span>
-                            <span class="legend-item"><span class="legend-pin-water"></span> <span data-i18n="legWater4">จุดบริการน้ำ (4)</span></span>
-                            <span class="legend-item"><span class="legend-pin-stamp"></span> <span data-i18n="legStamp">จุดประทับตรา</span></span>
+                            <span class="legend-item"><span class="legend-line-10k"></span> <span
+                                    data-i18n="leg10k">เส้นทาง 10 กม.</span></span>
+                            <span class="legend-item"><span class="legend-pin-start"></span> <span
+                                    data-i18n="legStart">ปล่อยตัว/เส้นชัย</span></span>
+                            <span class="legend-item"><span class="legend-pin-water"></span> <span
+                                    data-i18n="legWater4">จุดบริการน้ำ (4)</span></span>
+                            <span class="legend-item"><span class="legend-pin-stamp"></span> <span
+                                    data-i18n="legStamp">จุดประทับตรา</span></span>
                         </div>
 
                         <div class="route-edit-helper" id="editHelper10k">
                             <span data-i18n="dragHint">ลากหมุดบนแผนที่เพื่อขยับแนวเส้นทางให้ตรงซอย</span>
-                            <button type="button" class="btn-map-mode active" onclick="copyRouteCoords('10k')" data-i18n="copy10k">คัดลอกพิกัด 10 กม.</button>
+                            <button type="button" class="btn-map-mode active" onclick="copyRouteCoords('10k')"
+                                data-i18n="copy10k">คัดลอกพิกัด 10 กม.</button>
                         </div>
 
                         <div class="route-card-map-footer">
-                            <a href="https://maps.app.goo.gl/Xh1XXGwqtU87wQeg9"
-                                target="_blank" rel="noopener noreferrer" class="btn-open-gmap theme-10k" data-i18n="gmap10k">
+                            <a href="https://maps.app.goo.gl/Xh1XXGwqtU87wQeg9" target="_blank"
+                                rel="noopener noreferrer" class="btn-open-gmap theme-10k" data-i18n="gmap10k">
                                 เปิดนำทางระยะ 10 กม. ใน Google Maps ↗
                             </a>
                         </div>
@@ -987,12 +1563,13 @@
                     <ol
                         style="padding-left:1.25rem; margin:0; color:var(--ink-secondary); font-size:0.93rem; line-height:1.85;">
                         <li class="route-step-clickable" onclick="focusRoutePoint('10k', 0)" data-i18n="r10_s1">
-                            <strong>จุดปล่อยตัว (Start 05.30 น.):</strong> ออกวิ่งจาก <strong>สะพานโล๊ะจาก</strong> วิ่งตามถนนเส้นหลักจนถึง <strong>สามแยกโล๊ะจากเลี้ยวซ้าย</strong>
+                            <strong>จุดปล่อยตัว (Start 05.30 น.):</strong> ออกวิ่งจาก <strong>สะพานโล๊ะจาก</strong>
+                            วิ่งตามถนนเส้นหลักจนถึง <strong>สามแยกโล๊ะจากเลี้ยวซ้าย</strong>
                         </li>
                         <li class="route-step-clickable" onclick="focusRoutePoint('10k', 1)">
                             <span data-i18n="r10_s2">วิ่งตรงไปจนถึงสามแยกบ้านออก <strong>เลี้ยวซ้าย</strong></span>
-                            <div
-                                style="margin:4px 0 6px 0; padding:0.4rem 0.75rem; background:#FFFBEB; border-left:3px solid var(--gold-sand); color:#92400E; font-size:0.84rem; border-radius:0 6px 6px 0;" data-i18n="r10_w1">
+                            <div style="margin:4px 0 6px 0; padding:0.4rem 0.75rem; background:#FFFBEB; border-left:3px solid var(--gold-sand); color:#92400E; font-size:0.84rem; border-radius:0 6px 6px 0;"
+                                data-i18n="r10_w1">
                                 <strong>จุดบริการน้ำที่ 1</strong> (สามแยกบ้านออก)
                             </div>
                         </li>
@@ -1001,15 +1578,16 @@
                         </li>
                         <li class="route-step-clickable" onclick="focusRoutePoint('10k', 3)">
                             <span data-i18n="r10_s4">วิ่งตรงไป<strong>ผ่านหน้าเทศบาลตำบลพรุใน</strong></span>
-                            <div
-                                style="margin:4px 0 6px 0; padding:0.4rem 0.75rem; background:#ECFEFF; border-left:3px solid var(--teal-andaman); color:#155E75; font-size:0.84rem; border-radius:0 6px 6px 0;" data-i18n="r10_w2">
+                            <div style="margin:4px 0 6px 0; padding:0.4rem 0.75rem; background:#ECFEFF; border-left:3px solid var(--teal-andaman); color:#155E75; font-size:0.84rem; border-radius:0 6px 6px 0;"
+                                data-i18n="r10_w2">
                                 <strong>จุดบริการน้ำที่ 2</strong> (หน้าเทศบาลตำบลพรุใน)
                             </div>
                         </li>
                         <li class="route-step-clickable" onclick="focusRoutePoint('10k', 4)">
-                            <span data-i18n="r10_s5">วิ่งต่อไปจนถึง<strong>เลี้ยวซ้ายตรงสามแยกต้นท้อน</strong> มุ่งหน้าตรงถึง <strong>สามแยกบ่อหลวง (สามแยกศาลานาบน)</strong></span>
-                            <div
-                                style="margin:4px 0 6px 0; padding:0.4rem 0.75rem; background:#FFFBEB; border-left:3px solid var(--gold-sand); color:#92400E; font-size:0.84rem; border-radius:0 6px 6px 0;" data-i18n="r10_w3">
+                            <span data-i18n="r10_s5">วิ่งต่อไปจนถึง<strong>เลี้ยวซ้ายตรงสามแยกต้นท้อน</strong>
+                                มุ่งหน้าตรงถึง <strong>สามแยกบ่อหลวง (สามแยกศาลานาบน)</strong></span>
+                            <div style="margin:4px 0 6px 0; padding:0.4rem 0.75rem; background:#FFFBEB; border-left:3px solid var(--gold-sand); color:#92400E; font-size:0.84rem; border-radius:0 6px 6px 0;"
+                                data-i18n="r10_w3">
                                 <strong>จุดบริการน้ำที่ 3 + จุดประทับตรา</strong> สามแยกบ่อหลวง ม.4 (สามแยกศาลานาบน)
                             </div>
                         </li>
@@ -1017,17 +1595,19 @@
                             วิ่งตรงต่อตามถนนซอยนาบน ผ่าน <strong>หน้ามัสยิดนาบน (มัสยิดดารุนพียะ)</strong>
                         </li>
                         <li class="route-step-clickable" onclick="focusRoutePoint('10k', 6)" data-i18n="r10_s7">
-                            วิ่งตรงต่อตามถนนซอยนาบนเส้นทางไปแหลมใต้ <strong>เลี้ยวซ้ายสามแยกแหลมใต้</strong> <strong>มุ่งหน้าสู่ถนนนาถ้ำไปโรงเรียนอ่าวกะพ้อ</strong>
+                            วิ่งตรงต่อตามถนนซอยนาบนเส้นทางไปแหลมใต้ <strong>เลี้ยวซ้ายสามแยกแหลมใต้</strong>
+                            <strong>มุ่งหน้าสู่ถนนนาถ้ำไปโรงเรียนอ่าวกะพ้อ</strong>
                         </li>
                         <li class="route-step-clickable" onclick="focusRoutePoint('10k', 3)">
                             <span data-i18n="r10_s8">วิ่งตรงไป<strong>ผ่านถนนนาถ้ำ</strong></span>
-                            <div
-                                style="margin:4px 0 6px 0; padding:0.4rem 0.75rem; background:#ECFEFF; border-left:3px solid var(--teal-andaman); color:#155E75; font-size:0.84rem; border-radius:0 6px 6px 0;" data-i18n="r10_w4">
+                            <div style="margin:4px 0 6px 0; padding:0.4rem 0.75rem; background:#ECFEFF; border-left:3px solid var(--teal-andaman); color:#155E75; font-size:0.84rem; border-radius:0 6px 6px 0;"
+                                data-i18n="r10_w4">
                                 <strong>จุดบริการน้ำที่ 4</strong> (สามแยกโรงน้ำ)
                             </div>
                         </li>
                         <li class="route-step-clickable" onclick="focusRoutePoint('10k', 8)" data-i18n="r10_s9">
-                            ถึงหน้าโรงเรียนอ่าวกะพ้อ <strong>วิ่งตรงไปตามถนนทางไปกุโบร์โล๊ะจาก</strong> ถึงกุโบร์โล๊ะจากเลี้ยวขวาก่อนถึงกุโบร์โล๊ะจาก
+                            ถึงหน้าโรงเรียนอ่าวกะพ้อ <strong>วิ่งตรงไปตามถนนทางไปกุโบร์โล๊ะจาก</strong>
+                            ถึงกุโบร์โล๊ะจากเลี้ยวขวาก่อนถึงกุโบร์โล๊ะจาก
                         </li>
                         <li class="route-step-clickable" onclick="focusRoutePoint('10k', 9)" data-i18n="r10_s10">
                             เข้าสู่ชายหาดโล๊ะจาก มุ่งหน้าสู่ <strong>เส้นชัย (Finish) ณ อ่าวโละจาก</strong>
@@ -1041,18 +1621,22 @@
     <section class="section" id="kit" style="background:#FFFFFF;">
         <div class="container">
             <div class="section-header">
-                <div class="badge-tag"><span class="dot"></span> <span data-i18n="kitBadge">ชุดแข่งขันที่ระลึก 3D</span></div>
+                <div class="badge-tag"><span class="dot"></span> <span data-i18n="kitBadge">ชุดแข่งขันที่ระลึก 3D</span>
+                </div>
                 <h3 class="section-title" data-i18n="kitTitle">ดีไซน์สะท้อนธรรมชาติอันดามัน (หมุนดูรอบตัว 360°)</h3>
-                <p class="section-desc" data-i18n="kitDesc">ออกแบบลวดลายเฉพาะตามระยะทาง "ผืนน้ำมรกตเกาะไข่ (5 กม.) และ สะพานท่าเรือโล๊ะจาก (10 กม.)" สวมใส่สบายด้วยเทคโนโลยีผ้า QuickDry (เลือกแขนยาวเพิ่ม 80 บาท)</p>
+                <p class="section-desc" data-i18n="kitDesc">ออกแบบลวดลายเฉพาะตามระยะทาง "ผืนน้ำมรกตเกาะไข่ (5 กม.) และ
+                    สะพานท่าเรือโล๊ะจาก (10 กม.)" สวมใส่สบายด้วยเทคโนโลยีผ้า QuickDry (เลือกแขนยาวเพิ่ม 80 บาท)</p>
             </div>
 
             <div class="editorial-kit-showcase">
                 <div class="kit-3d-showcase-panel">
                     <div class="kit-3d-tabs">
-                        <button type="button" class="kit-3d-tab active-5k" id="tabHomeShirt5k" onclick="switchHomeShirt3D('5K')" data-i18n="tabShirt5k">
+                        <button type="button" class="kit-3d-tab active-5k" id="tabHomeShirt5k"
+                            onclick="switchHomeShirt3D('5K')" data-i18n="tabShirt5k">
                             เสื้อระยะ 5 กม. (ลายเกาะไข่)
                         </button>
-                        <button type="button" class="kit-3d-tab" id="tabHomeShirt10k" onclick="switchHomeShirt3D('10K')" data-i18n="tabShirt10k">
+                        <button type="button" class="kit-3d-tab" id="tabHomeShirt10k" onclick="switchHomeShirt3D('10K')"
+                            data-i18n="tabShirt10k">
                             เสื้อระยะ 10 กม. (ลายสะพานท่าเรือโล๊ะจาก)
                         </button>
                     </div>
@@ -1062,27 +1646,22 @@
                             แบบเสื้อ 5 กม. • ลายเกาะไข่ (สีเขียวมรกต)
                         </span>
 
-                        <model-viewer
-                            id="homeShirtViewer"
-                            src="Photo/modelshirt2.glb"
-                            alt="โมเดล 3 มิติ เสื้อวิ่งเปิดโลกทะเล ประจำปี 2570"
-                            camera-controls
-                            auto-rotate
-                            rotation-per-second="18deg"
-                            camera-orbit="0deg 82deg auto"
-                            shadow-intensity="0.7"
-                            exposure="1.05"
-                            interaction-prompt="none"
-                            loading="eager">
+                        <model-viewer id="homeShirtViewer" src="Photo/modelshirt2.glb"
+                            alt="โมเดล 3 มิติ เสื้อวิ่งเปิดโลกทะเล ประจำปี 2570" camera-controls auto-rotate
+                            rotation-per-second="18deg" camera-orbit="0deg 82deg auto" shadow-intensity="0.7"
+                            exposure="1.05" interaction-prompt="none" loading="eager">
                         </model-viewer>
                     </div>
 
                     <div class="kit-3d-toolbar">
                         <span data-i18n="viewerHint">ลากเมาส์หรือใช้นิ้วหมุนดู 360° • ซูมดูลวดลายได้</span>
                         <div class="kit-3d-actions">
-                            <button type="button" class="btn-map-mode" onclick="setHomeShirtView('0deg 82deg auto')" data-i18n="btnFront">ด้านหน้า</button>
-                            <button type="button" class="btn-map-mode" onclick="setHomeShirtView('180deg 82deg auto')" data-i18n="btnBack">ด้านหลัง</button>
-                            <button type="button" class="btn-map-mode active" id="btnHomeAutoRotate" onclick="toggleHomeAutoRotate()" data-i18n="btnAutoRotate">หมุนอัตโนมัติ</button>
+                            <button type="button" class="btn-map-mode" onclick="setHomeShirtView('0deg 82deg auto')"
+                                data-i18n="btnFront">ด้านหน้า</button>
+                            <button type="button" class="btn-map-mode" onclick="setHomeShirtView('180deg 82deg auto')"
+                                data-i18n="btnBack">ด้านหลัง</button>
+                            <button type="button" class="btn-map-mode active" id="btnHomeAutoRotate"
+                                onclick="toggleHomeAutoRotate()" data-i18n="btnAutoRotate">หมุนอัตโนมัติ</button>
                         </div>
                     </div>
                 </div>
@@ -1091,24 +1670,35 @@
                     <span
                         style="font-size:0.8rem; font-weight:700; color:var(--teal-andaman); letter-spacing:0.08em; text-transform:uppercase;">OFFICIAL
                         RACE APPAREL • SHORT & LONG SLEEVE</span>
-                    <h4 style="font-size:1.6rem; color:var(--navy-marine); margin:0.35rem 0 1rem 0;" data-i18n="fabricHeading">
+                    <h4 style="font-size:1.6rem; color:var(--navy-marine); margin:0.35rem 0 1rem 0;"
+                        data-i18n="fabricHeading">
                         เนื้อผ้า Micro-Polyester 100% เกรดการแข่งขัน
                     </h4>
-                    <p style="color:var(--ink-muted); font-size:0.95rem; margin-bottom:1.5rem;" data-i18n="fabricDescHtml">
-                        โครงสร้างผ้ารังผึ้งขนาดเล็ก ช่วยเร่งการระเหยของเหงื่อและระบายความร้อนได้อย่างรวดเร็ว <strong>นักวิ่งสามารถเลือกรุ่นแขนยาวได้โดยเพิ่มค่าบริการ 80 บาท</strong> (นัดรับเสื้อวันที่ 30 ม.ค. 2570 เวลา 10.00–18.00 น. ณ เต็นท์อำนวยการงานเปิดโลกทะเล)
+                    <p style="color:var(--ink-muted); font-size:0.95rem; margin-bottom:1.5rem;"
+                        data-i18n="fabricDescHtml">
+                        โครงสร้างผ้ารังผึ้งขนาดเล็ก ช่วยเร่งการระเหยของเหงื่อและระบายความร้อนได้อย่างรวดเร็ว
+                        <strong>นักวิ่งสามารถเลือกรุ่นแขนยาวได้โดยเพิ่มค่าบริการ 80 บาท</strong> (นัดรับเสื้อวันที่ 30
+                        ม.ค. 2570 เวลา 10.00–18.00 น. ณ เต็นท์อำนวยการงานเปิดโลกทะเล)
                     </p>
 
                     <div class="kit-feature-pill emerald" onclick="switchHomeShirt3D('5K')">
                         <div>
-                            <strong style="color:#155E75; display:block; font-size:0.95rem;" data-i18n="pill5kTitle">แบบเสื้อระยะ 5 กม. — ลายเกาะไข่ (฿350 / แขนยาว ฿430)</strong>
-                            <span style="font-size:0.85rem; color:#0E7490;" data-i18n="pill5kDesc">สื่อถึงความบริสุทธิ์ของผืนน้ำทะเลมรกตและหาดทรายขาวละเอียดของเกาะไข่ ปกป้องแดดและลมทะเลได้ดีเยี่ยม (คลิกดูโมเดล 3D)</span>
+                            <strong style="color:#155E75; display:block; font-size:0.95rem;"
+                                data-i18n="pill5kTitle">แบบเสื้อระยะ 5 กม. — ลายเกาะไข่ (฿350 / แขนยาว ฿430)</strong>
+                            <span style="font-size:0.85rem; color:#0E7490;"
+                                data-i18n="pill5kDesc">สื่อถึงความบริสุทธิ์ของผืนน้ำทะเลมรกตและหาดทรายขาวละเอียดของเกาะไข่
+                                ปกป้องแดดและลมทะเลได้ดีเยี่ยม (คลิกดูโมเดล 3D)</span>
                         </div>
                     </div>
 
                     <div class="kit-feature-pill sunset" onclick="switchHomeShirt3D('10K')">
                         <div>
-                            <strong style="color:#92400E; display:block; font-size:0.95rem;" data-i18n="pill10kTitle">แบบเสื้อระยะ 10 กม. — ลายสะพานท่าเรือโล๊ะจาก (฿450 / แขนยาว ฿530)</strong>
-                            <span style="font-size:0.85rem; color:#B45309;" data-i18n="pill10kDesc">แรงบันดาลใจจากแสงอาทิตย์อัสดงสาดส่องสะพานท่าเรือเกาะยาวใหญ่ สัญลักษณ์แห่งมิตรภาพและพลัง (คลิกดูโมเดล 3D)</span>
+                            <strong style="color:#92400E; display:block; font-size:0.95rem;"
+                                data-i18n="pill10kTitle">แบบเสื้อระยะ 10 กม. — ลายสะพานท่าเรือโล๊ะจาก (฿450 / แขนยาว
+                                ฿530)</strong>
+                            <span style="font-size:0.85rem; color:#B45309;"
+                                data-i18n="pill10kDesc">แรงบันดาลใจจากแสงอาทิตย์อัสดงสาดส่องสะพานท่าเรือเกาะยาวใหญ่
+                                สัญลักษณ์แห่งมิตรภาพและพลัง (คลิกดูโมเดล 3D)</span>
                         </div>
                     </div>
 
@@ -1124,13 +1714,312 @@
             </div>
         </div>
     </section>
+    <!-- ================= COMMUNITY-BASED TOURISM (CBT PHRU NAI) PROMOTION ================= -->
+    <section class="section cbt-section-bg" id="community-tourism">
+        <div class="container">
+            <div class="section-header">
+                <div class="badge-tag">
+                    <span class="dot"></span>
+                    <span data-i18n="cbtSecBadge">OFFICIAL CO-ORGANIZER • การท่องเที่ยววิสาหกิจชุมชนตำบลพรุใน</span>
+                </div>
+                <h3 class="section-title" data-i18n="cbtSecTitle">
+                    Unseen พรุใน: เกาะยาวไม่ได้มีแค่แหลมหาด <br> เปิดประสบการณ์ท่องเที่ยววิถีชุมชนเกาะยาวใหญ่
+                </h3>
+                <p class="section-desc" data-i18n="cbtSecDesc">
+                    ขับเคลื่อนและร่วมจัดงานโดย <strong>กลุ่มการท่องเที่ยววิสาหกิจชุมชน ตำบลพรุใน อำเภอเกาะยาว
+                        จังหวัดพังงา
+                        (ชมรมการท่องเที่ยวเกาะยาว)</strong> ร่วมกับ <strong>เทศบาลตำบลพรุใน</strong>
+                    ชวนนักวิ่งและนักท่องเที่ยวสัมผัสภูมิปัญญาชาวเกาะผ่านกิจกรรมชมรมของชาวบ้านแท้ ๆ
+                    กระจายรายได้สู่ชุมชนโดยตรง
+                </p>
+            </div>
+
+            <!-- MAIN CBT SHOWCASE CARD WITH 11-PHOTO INTERACTIVE GALLERY -->
+            <div class="cbt-showcase-card"
+                aria-label="กลุ่มการท่องเที่ยววิสาหกิจชุมชนตำบลพรุใน อำเภอเกาะยาว จังหวัดพังงา">
+                <!-- Left: Interactive 11-Photo Gallery -->
+                <div class="sponsor-gallery-wrap">
+                    <div class="sponsor-main-stage">
+                        <button type="button" class="cbt-stage-nav prev" onclick="stepCbtPhoto(-1)"
+                            aria-label="ภาพก่อนหน้า">‹</button>
+                        <img id="cbtMainImg" src="Photo/ท่องเที่ยว (2).jpg" onerror="handleCbtImgError(this, 0)"
+                            alt="กลุ่มการท่องเที่ยววิสาหกิจชุมชน ตำบลพรุใน อำเภอเกาะยาว จังหวัดพังงา">
+                        <button type="button" class="cbt-stage-nav next" onclick="stepCbtPhoto(1)"
+                            aria-label="ภาพถัดไป">›</button>
+                        <div class="sponsor-stage-caption">
+                            <span id="cbtMainCaption">การท่องเที่ยวเกาะยาว
+                                โดยชมรมการท่องเที่ยวเกาะยาวและกลุ่มวิสาหกิจชุมชนตำบลพรุใน ร่วมกับเทศบาลตำบลพรุใน</span>
+                            <span class="sponsor-photo-counter" id="cbtPhotoCounter">1 / 11</span>
+                        </div>
+                    </div>
+
+                    <!-- 11 Attached Photos Thumbnails -->
+                    <div class="cbt-thumb-grid" role="group"
+                        aria-label="แกลเลอรีภาพกิจกรรมกลุ่มการท่องเที่ยววิสาหกิจชุมชนตำบลพรุใน 11 ภาพ">
+                        <button type="button" class="cbt-thumb-btn active" onclick="selectCbtPhoto(0)"
+                            aria-label="ภาพกิจกรรมที่ 1 - ชมรมการท่องเที่ยวเกาะยาว">
+                            <img src="Photo/ท่องเที่ยว (2).jpg" onerror="handleCbtImgError(this, 0)"
+                                alt="ชมรมการท่องเที่ยวเกาะยาว ตำบลพรุใน">
+                        </button>
+                        <button type="button" class="cbt-thumb-btn" onclick="selectCbtPhoto(1)"
+                            aria-label="ภาพกิจกรรมที่ 2 - การพายเรือคายัค">
+                            <img src="Photo/ท่องเที่ยว (3).jpg" onerror="handleCbtImgError(this, 1)"
+                                alt="การพายเรือคายัค ป่าชายเลนและชายฝั่งเกาะยาว">
+                        </button>
+                        <button type="button" class="cbt-thumb-btn" onclick="selectCbtPhoto(2)"
+                            aria-label="ภาพกิจกรรมที่ 3 - การเล่นลูกสะบ้า">
+                            <img src="Photo/ท่องเที่ยว (4).jpg" onerror="handleCbtImgError(this, 2)"
+                                alt="การเล่นลูกสะบ้า ภูมิปัญญาพื้นบ้านเกาะยาว">
+                        </button>
+                        <button type="button" class="cbt-thumb-btn" onclick="selectCbtPhoto(3)"
+                            aria-label="ภาพกิจกรรมที่ 4 - ผ้ามัดย้อมและผ้าพิมพ์ใบไม้ธรรมชาติ">
+                            <img src="Photo/ท่องเที่ยว (5).jpg" onerror="handleCbtImgError(this, 3)"
+                                alt="เวิร์กชอปผ้ามัดย้อมสีธรรมชาติ ชุมชนพรุใน">
+                        </button>
+                        <button type="button" class="cbt-thumb-btn" onclick="selectCbtPhoto(4)"
+                            aria-label="ภาพกิจกรรมที่ 5 - Cooking Class อาหารพื้นบ้าน">
+                            <img src="Photo/ท่องเที่ยว (6).jpg" onerror="handleCbtImgError(this, 4)"
+                                alt="Cooking Class สอนทำอาหารและขนมพื้นบ้านเกาะยาว">
+                        </button>
+                        <button type="button" class="cbt-thumb-btn" onclick="selectCbtPhoto(5)"
+                            aria-label="ภาพกิจกรรมที่ 6 - กรีดยางพารา">
+                            <img src="Photo/ท่องเที่ยว (7).jpg" onerror="handleCbtImgError(this, 5)"
+                                alt="เรียนรู้วิถีกรีดยางพารา ชาวสวนเกาะยาว">
+                        </button>
+                        <button type="button" class="cbt-thumb-btn" onclick="selectCbtPhoto(6)"
+                            aria-label="ภาพกิจกรรมที่ 7 - เตาอบสมุนไพรพื้นบ้าน">
+                            <img src="Photo/ท่องเที่ยว (8).jpg" onerror="handleCbtImgError(this, 6)"
+                                alt="เตาอบสมุนไพรพื้นบ้าน ฟื้นฟูร่างกาย">
+                        </button>
+                        <button type="button" class="cbt-thumb-btn" onclick="selectCbtPhoto(7)"
+                            aria-label="ภาพกิจกรรมที่ 8 - วิถีประมงและชมรมชาวบ้าน">
+                            <img src="Photo/ท่องเที่ยว (9).jpg" onerror="handleCbtImgError(this, 7)"
+                                alt="วิถีชุมชนและชมรมชาวบ้านตำบลพรุใน">
+                        </button>
+                        <button type="button" class="cbt-thumb-btn" onclick="selectCbtPhoto(8)"
+                            aria-label="ภาพกิจกรรมที่ 9 - ฐานเรียนรู้หมู่ 5 บ้านแหลมล้าน">
+                            <img src="Photo/ท่องเที่ยว (10).jpg" onerror="handleCbtImgError(this, 8)"
+                                alt="ฐานเรียนรู้หมู่ 5 บ้านแหลมล้าน ตำบลพรุใน">
+                        </button>
+                        <button type="button" class="cbt-thumb-btn" onclick="selectCbtPhoto(9)"
+                            aria-label="ภาพกิจกรรมที่ 10 - ทริปล่องเรือชมหมู่เกาะไข่">
+                            <img src="Photo/ท่องเที่ยว (11).jpg" onerror="handleCbtImgError(this, 9)"
+                                alt="ทริปล่องเรือชมหมู่เกาะไข่และชายฝั่งอันดามัน">
+                        </button>
+                        <button type="button" class="cbt-thumb-btn" onclick="selectCbtPhoto(10)"
+                            aria-label="ภาพกิจกรรมที่ 11 - โฮมสเตย์และวิถีชีวิตชาวเกาะ">
+                            <img src="Photo/ท่องเที่ยว (12).jpg" onerror="handleCbtImgError(this, 10)"
+                                alt="โฮมสเตย์และวิถีชีวิตชาวเกาะยาวใหญ่">
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right: Co-Organizer Story & Direct Booking Links -->
+                <div>
+                    <div class="cbt-partner-header">
+                        <div class="cbt-partner-logos">
+                            <img src="Photo/visahakitLOGO.jpg" alt="ตรากลุ่มการท่องเที่ยววิสาหกิจชุมชนตำบลพรุใน">
+                            <img src="Photo/logo.jpeg" alt="ตราเทศบาลตำบลพรุใน">
+                        </div>
+                        <div class="cbt-badge-pill">
+                            <span class="cbt-badge-dot"></span>
+                            <span data-i18n="cbtCardBadge">ผู้ร่วมจัดงาน &amp; สนับสนุนหลักร่วมกับเทศบาลตำบลพรุใน</span>
+                        </div>
+                    </div>
+
+                    <div class="cbt-unseen-tag" data-i18n="cbtUnseenPill">
+                        ✦ UNSEEN พรุใน • บ้านแหลมล้าน • หาดโล๊ะปาแรด • สะพานโล๊ะจาก • อ่าวโล๊ะจาก
+                    </div>
+
+                    <h4 class="sponsor-resort-title" style="margin-top:0.1rem;">
+                        <a href="https://kohyaoislandtour.com/" target="_blank" rel="noopener noreferrer"
+                            data-i18n="cbtMainTitle">
+                            กลุ่มการท่องเที่ยววิสาหกิจชุมชน ตำบลพรุใน (ชมรมการท่องเที่ยวเกาะยาว)
+                        </a>
+                    </h4>
+                    <div class="sponsor-resort-sub" style="color:var(--teal-andaman);" data-i18n="cbtMainSub">
+                        ความร่วมมือระหว่าง ชมรมการท่องเที่ยวเกาะยาว • ชมรมของชาวบ้าน • เทศบาลตำบลพรุใน อ.เกาะยาว จ.พังงา
+                    </div>
+
+                    <p class="sponsor-resort-desc" data-i18n="cbtMainDesc">
+                        เปลี่ยนทริปวิ่งของคุณให้เป็นการเดินทางสุดพิเศษ! <strong>กลุ่มการท่องเที่ยววิสาหกิจชุมชน
+                            ตำบลพรุใน
+                            อำเภอเกาะยาว จังหวัดพังงา</strong> ผู้ร่วมจัดงานกิจกรรมวิ่งเปิดโลกทะเล ประจำปี 2570
+                        พร้อมต้อนรับนักวิ่งและผู้ติดตามด้วยโปรแกรมท่องเที่ยวเชิงนิเวศและวัฒนธรรมจาก<strong>ชมรมของชาวบ้าน</strong>โดยตรง
+                        ทั้ง<strong>การพายเรือคายัค การเล่นลูกสะบ้า ผ้ามัดย้อม Cooking Class กรีดยางพารา
+                            เตาอบสมุนไพร</strong>
+                        และทริปล่องเรือชมเกาะอีกมากมาย
+                        เพื่อสร้างรอยยิ้มและกระจายรายได้สู่เศรษฐกิจฐานรากของชุมชนอย่างยั่งยืน
+                    </p>
+
+                    <div class="sponsor-highlights-grid">
+                        <div class="sponsor-highlight-item">
+                            <span class="sponsor-highlight-label" data-i18n="cbtHl1Title">ผจญภัย &amp;
+                                ธรรมชาติอันดามัน</span>
+                            <span class="sponsor-highlight-val" data-i18n="cbtHl1Val">พายเรือคายัคป่าชายเลน
+                                ล่องเรือประมงพื้นบ้าน &amp; ทัวร์หมู่เกาะไข่</span>
+                        </div>
+                        <div class="sponsor-highlight-item">
+                            <span class="sponsor-highlight-label" data-i18n="cbtHl2Title">ภูมิปัญญา &amp;
+                                วัฒนธรรมชาวเกาะ</span>
+                            <span class="sponsor-highlight-val" data-i18n="cbtHl2Val">การละเล่นลูกสะบ้าโบราณ
+                                เวิร์กชอปผ้ามัดย้อม &amp; กรีดยางพารา</span>
+                        </div>
+                        <div class="sponsor-highlight-item">
+                            <span class="sponsor-highlight-label" data-i18n="cbtHl3Title">รสชาติพื้นถิ่น &amp;
+                                สุขภาพหลังวิ่ง</span>
+                            <span class="sponsor-highlight-val" data-i18n="cbtHl3Val">Cooking Class อาหาร-ขนมพื้นเมือง
+                                &amp; เตาอบสมุนไพรคลายกล้ามเนื้อ</span>
+                        </div>
+                        <div class="sponsor-highlight-item">
+                            <span class="sponsor-highlight-label" data-i18n="cbtHl4Title">ดูแลโดยคนในพื้นที่ 100%</span>
+                            <span class="sponsor-highlight-val" data-i18n="cbtHl4Val">จัดโปรแกรมทั้งแบบครึ่งวัน เต็มวัน
+                                และแพ็กเกจโฮมสเตย์สำหรับนักวิ่ง</span>
+                        </div>
+                    </div>
+
+                    <div class="sponsor-cta-row">
+                        <a href="https://kohyaoislandtour.com/" target="_blank" rel="noopener noreferrer"
+                            class="btn-cbt-web" data-i18n="cbtBtnWebsite">
+                            จองทริป &amp; ดูโปรแกรมบนเว็บไซต์ kohyaoislandtour.com ↗
+                        </a>
+                        <a href="https://www.facebook.com/profile.php?id=100085222172815" target="_blank"
+                            rel="noopener noreferrer" class="btn-cbt-fb" data-i18n="cbtBtnFacebook">
+                            ติดตาม &amp; ทักแชทเพจ Facebook กลุ่ม ↗
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6 SIGNATURE VILLAGE CLUB ACTIVITIES GRID (CLICKABLE TO PREVIEW PHOTO) -->
+            <div
+                style="margin-bottom:0.85rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+                <h4 style="font-size:1.2rem; color:var(--navy-marine); margin:0;" data-i18n="cbtActHeading">
+                    ไฮไลต์กิจกรรมจากชมรมของชาวบ้าน (คลิกเลือกดูภาพประกอบแต่ละกิจกรรม)
+                </h4>
+                <span style="font-size:0.82rem; color:var(--ink-muted);" data-i18n="cbtActHint">
+                    เหมาะสำหรับนักวิ่ง ครอบครัว และผู้ติดตามทั้งก่อนและหลังวันแข่งขัน
+                </span>
+            </div>
+
+            <div class="cbt-activities-grid">
+                <!-- Activity 1: Kayaking -->
+                <div class="cbt-activity-card" onclick="selectCbtPhoto(1)">
+                    <div class="cbt-activity-top">
+                        <span class="cbt-activity-icon" data-i18n="act1Tag">ECO ADVENTURE</span>
+                        <span style="font-size:0.78rem; color:var(--teal-andaman); font-weight:700;">#01</span>
+                    </div>
+                    <h5 class="cbt-activity-title" data-i18n="act1Title">การพายเรือคายัค (Sea &amp; Mangrove Kayaking)
+                    </h5>
+                    <p class="cbt-activity-desc" data-i18n="act1Desc">
+                        พายเรือคายัคลัดเลาะอุโมงค์ป่าชายเลนที่สมบูรณ์และชายฝั่งทะเลอันดามันอันเงียบสงบของตำบลพรุใน
+                        สูดอากาศบริสุทธิ์ใกล้ชิดธรรมชาติ
+                    </p>
+                </div>
+
+                <!-- Activity 2: Saba Game -->
+                <div class="cbt-activity-card gold-accent" onclick="selectCbtPhoto(2)">
+                    <div class="cbt-activity-top">
+                        <span class="cbt-activity-icon" data-i18n="act2Tag">LOCAL HERITAGE</span>
+                        <span style="font-size:0.78rem; color:var(--gold-dark); font-weight:700;">#02</span>
+                    </div>
+                    <h5 class="cbt-activity-title" data-i18n="act2Title">การเล่นลูกสะบ้า (Traditional Saba Game)</h5>
+                    <p class="cbt-activity-desc" data-i18n="act2Desc">
+                        เรียนรู้และร่วมสนุกกับการละเล่นลูกสะบ้า
+                        ประเพณีและภูมิปัญญาท้องถิ่นอันทรงคุณค่าที่ชมรมชาวบ้านเกาะยาวร่วมกันอนุรักษ์สืบทอด
+                    </p>
+                </div>
+
+                <!-- Activity 3: Tie-Dye -->
+                <div class="cbt-activity-card emerald-accent" onclick="selectCbtPhoto(3)">
+                    <div class="cbt-activity-top">
+                        <span class="cbt-activity-icon" data-i18n="act3Tag">CRAFT WORKSHOP</span>
+                        <span style="font-size:0.78rem; color:#059669; font-weight:700;">#03</span>
+                    </div>
+                    <h5 class="cbt-activity-title" data-i18n="act3Title">ผ้ามัดย้อมธรรมชาติ (Natural Tie-Dye)</h5>
+                    <p class="cbt-activity-desc" data-i18n="act3Desc">
+                        ลงมือสร้างสรรค์ผ้ามัดย้อมสีธรรมชาติจากเปลือกไม้ป่าชายเลนและวัตถุดิบท้องถิ่น
+                        ได้ผลงานชิ้นเดียวในโลกกลับบ้านเป็นของที่ระลึก
+                    </p>
+                </div>
+
+                <!-- Activity 4: Cooking Class -->
+                <div class="cbt-activity-card gold-accent" onclick="selectCbtPhoto(4)">
+                    <div class="cbt-activity-top">
+                        <span class="cbt-activity-icon" data-i18n="act4Tag">ISLAND GASTRONOMY</span>
+                        <span style="font-size:0.78rem; color:var(--gold-dark); font-weight:700;">#04</span>
+                    </div>
+                    <h5 class="cbt-activity-title" data-i18n="act4Title">Cooking Class อาหาร &amp; ขนมพื้นบ้าน</h5>
+                    <p class="cbt-activity-desc" data-i18n="act4Desc">
+                        เข้าครัวกับแม่บ้านชุมชนพรุใน เรียนรู้เคล็ดลับการปรุงอาหารปักษ์ใต้พื้นบ้าน ซีฟู้ดสดใหม่
+                        และการทำขนมพื้นเมืองเกาะยาวแบบดั้งเดิม
+                    </p>
+                </div>
+
+                <!-- Activity 5: Rubber Tapping -->
+                <div class="cbt-activity-card" onclick="selectCbtPhoto(5)">
+                    <div class="cbt-activity-top">
+                        <span class="cbt-activity-icon" data-i18n="act5Tag">AGRI-TOURISM</span>
+                        <span style="font-size:0.78rem; color:var(--teal-andaman); font-weight:700;">#05</span>
+                    </div>
+                    <h5 class="cbt-activity-title" data-i18n="act5Title">กรีดยางพารา (Rubber Tapping Experience)</h5>
+                    <p class="cbt-activity-desc" data-i18n="act5Desc">
+                        สัมผัสวิถีเกษตรกรชาวเกาะยามเช้า
+                        ทดลองจับมีดกรีดยางพาราและเรียนรู้กระบวนการทำยางแผ่นร่วมกับปราชญ์ชาวสวนตัวจริง
+                    </p>
+                </div>
+
+                <!-- Activity 6: Herbal Steam Sauna -->
+                <div class="cbt-activity-card emerald-accent" onclick="selectCbtPhoto(6)">
+                    <div class="cbt-activity-top">
+                        <span class="cbt-activity-icon" data-i18n="act6Tag">RUNNER RECOVERY</span>
+                        <span style="font-size:0.78rem; color:#059669; font-weight:700;">#06</span>
+                    </div>
+                    <h5 class="cbt-activity-title" data-i18n="act6Title">เตาอบสมุนไพรพื้นบ้าน (Herbal Steam Sauna)</h5>
+                    <p class="cbt-activity-desc" data-i18n="act6Desc">
+                        ไฮไลต์ห้ามพลาดสำหรับนักวิ่ง!
+                        ผ่อนคลายกล้ามเนื้อและกระตุ้นการไหลเวียนโลหิตหลังเข้าเส้นชัยด้วยเตาอบสมุนไพรสดภูมิปัญญาชาวบ้าน
+                    </p>
+                </div>
+            </div>
+
+            <!-- Direct Inquiry Banner -->
+            <div class="cbt-more-banner">
+                <div style="max-width:680px;">
+                    <strong style="font-family:var(--font-heading); font-size:1.02rem; display:block; color:#FCD34D;"
+                        data-i18n="cbtBannerTitle">
+                        สนใจจองกิจกรรมท่องเที่ยวชุมชน เหมาเรือเที่ยวเกาะไข่ หรือติดต่อโฮมสเตย์ตำบลพรุใน?
+                    </strong>
+                    <span style="font-size:0.88rem; color:#E0F2FE;" data-i18n="cbtBannerDesc">
+                        ยังมีกิจกรรมชมรมชาวบ้านอีกมากมาย อาทิ ชมกระชังกุ้งมังกร ประมงพื้นบ้าน ปั่นจักรยานชมสวนมะพร้าว
+                        และทริปดำน้ำดูปะการัง ติดต่อจองตรงกับกลุ่มวิสาหกิจชุมชนได้เลย
+                    </span>
+                </div>
+                <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+                    <a href="https://kohyaoislandtour.com/" target="_blank" rel="noopener noreferrer"
+                        class="btn btn-accent" style="padding:0.68rem 1.2rem; font-size:0.86rem;"
+                        data-i18n="cbtBannerBtnWeb">
+                        เว็บไซต์ kohyaoislandtour.com ↗
+                    </a>
+                    <a href="https://www.facebook.com/profile.php?id=100085222172815" target="_blank"
+                        rel="noopener noreferrer" class="btn btn-outline"
+                        style="padding:0.68rem 1.2rem; font-size:0.86rem;" data-i18n="cbtBannerBtnFb">
+                        Facebook เพจกลุ่มวิสาหกิจชุมชน ↗
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <section class="section">
         <div class="container">
             <div class="section-header">
-                <div class="badge-tag"><span class="dot"></span> <span data-i18n="landBadge">ภูมิประเทศเส้นทางวิ่ง & สถานที่จัดงาน</span></div>
-                <h3 class="section-title" data-i18n="landTitle">สัมผัสมนต์เสน่ห์อ่าวโละจาก & อำเภอเกาะยาว จังหวัดพังงา</h3>
-                <p class="section-desc" data-i18n="landDesc">เส้นทางวิ่งเลียบหาดโละจาก ท่ามกลางหาดทรายขาว สะพานท่าเรือชมตะวันตกดิน และวิถีชุมชนประมงพื้นบ้าน</p>
+                <div class="badge-tag"><span class="dot"></span> <span data-i18n="landBadge">ภูมิประเทศเส้นทางวิ่ง &
+                        สถานที่จัดงาน</span></div>
+                <h3 class="section-title" data-i18n="landTitle">สัมผัสมนต์เสน่ห์อ่าวโละจาก & อำเภอเกาะยาว จังหวัดพังงา
+                </h3>
+                <p class="section-desc" data-i18n="landDesc">เส้นทางวิ่งเลียบหาดโละจาก ท่ามกลางหาดทรายขาว
+                    สะพานท่าเรือชมตะวันตกดิน และวิถีชุมชนประมงพื้นบ้าน</p>
             </div>
 
             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1.75rem;">
@@ -1144,10 +2033,15 @@
                             onmouseout="this.style.transform='scale(1)'">
                     </div>
                     <div style="padding:1.5rem; flex-grow:1; display:flex; flex-direction:column;">
-                        <span style="font-size:0.75rem; font-weight:700; color:var(--teal-andaman); letter-spacing:0.06em; text-transform:uppercase;">MAIN VENUE & RACE VILLAGE</span>
-                        <h4 style="font-size:1.15rem; color:var(--navy-marine); margin:0.35rem 0 0.5rem 0;" data-i18n="card1Title">อ่าวโละจาก (จุดปล่อยตัว & เส้นชัย)</h4>
-                        <p style="font-size:0.88rem; color:var(--ink-muted); line-height:1.7; margin:0;" data-i18n="card1Desc">
-                            หาดทรายขาวละเอียดและน้ำทะเลสีมรกต ศูนย์กลางการจัดกิจกรรมวิ่งเปิดโลกทะเล ประจำปี 2570 จุดรวมพล และซุ้มอาหารทะเลพื้นบ้านต้อนรับนักวิ่ง
+                        <span
+                            style="font-size:0.75rem; font-weight:700; color:var(--teal-andaman); letter-spacing:0.06em; text-transform:uppercase;">MAIN
+                            VENUE & RACE VILLAGE</span>
+                        <h4 style="font-size:1.15rem; color:var(--navy-marine); margin:0.35rem 0 0.5rem 0;"
+                            data-i18n="card1Title">อ่าวโละจาก (จุดปล่อยตัว & เส้นชัย)</h4>
+                        <p style="font-size:0.88rem; color:var(--ink-muted); line-height:1.7; margin:0;"
+                            data-i18n="card1Desc">
+                            หาดทรายขาวละเอียดและน้ำทะเลสีมรกต ศูนย์กลางการจัดกิจกรรมวิ่งเปิดโลกทะเล ประจำปี 2570
+                            จุดรวมพล และซุ้มอาหารทะเลพื้นบ้านต้อนรับนักวิ่ง
                         </p>
                     </div>
                 </div>
@@ -1162,10 +2056,15 @@
                             onmouseout="this.style.transform='scale(1)'">
                     </div>
                     <div style="padding:1.5rem; flex-grow:1; display:flex; flex-direction:column;">
-                        <span style="font-size:0.75rem; font-weight:700; color:var(--gold-dark); letter-spacing:0.06em; text-transform:uppercase;">Sunset LohjakPier & OFFICIAL ARTWORK</span>
-                        <h4 style="font-size:1.15rem; color:var(--navy-marine); margin:0.35rem 0 0.5rem 0;" data-i18n="card2Title">สะพานท่าเรือโละจาก (Sunset LohjakPier)</h4>
-                        <p style="font-size:0.88rem; color:var(--ink-muted); line-height:1.7; margin:0;" data-i18n="card2Desc">
-                            สะพานคอนกรีตทอดยาวสู่อ่าวพังงา จุดชมพระอาทิตย์อัสดงอันงดงาม และเป็นต้นแบบลวดลายกราฟิกบนเสื้อแข่งขันทางการประจำปี 2570
+                        <span
+                            style="font-size:0.75rem; font-weight:700; color:var(--gold-dark); letter-spacing:0.06em; text-transform:uppercase;">Sunset
+                            LohjakPier & OFFICIAL ARTWORK</span>
+                        <h4 style="font-size:1.15rem; color:var(--navy-marine); margin:0.35rem 0 0.5rem 0;"
+                            data-i18n="card2Title">สะพานท่าเรือโละจาก (Sunset LohjakPier)</h4>
+                        <p style="font-size:0.88rem; color:var(--ink-muted); line-height:1.7; margin:0;"
+                            data-i18n="card2Desc">
+                            สะพานคอนกรีตทอดยาวสู่อ่าวพังงา จุดชมพระอาทิตย์อัสดงอันงดงาม
+                            และเป็นต้นแบบลวดลายกราฟิกบนเสื้อแข่งขันทางการประจำปี 2570
                         </p>
                     </div>
                 </div>
@@ -1179,10 +2078,15 @@
                             onmouseout="this.style.transform='scale(1)'">
                     </div>
                     <div style="padding:1.5rem; flex-grow:1; display:flex; flex-direction:column;">
-                        <span style="font-size:0.75rem; font-weight:700; color:var(--cyan-horizon); letter-spacing:0.06em; text-transform:uppercase;">ANDAMAN TROPICAL GEM</span>
-                        <h4 style="font-size:1.15rem; color:var(--navy-marine); margin:0.35rem 0 0.5rem 0;" data-i18n="card3Title">เกาะไข่ (หมู่เกาะไข่ ต.พรุใน)</h4>
-                        <p style="font-size:0.88rem; color:var(--ink-muted); line-height:1.7; margin:0;" data-i18n="card3Desc">
-                            หมู่เกาะสวรรค์แห่งทะเลอันดามันในเขตตำบลพรุใน โดดเด่นด้วยหาดทรายขาวละเอียด น้ำทะเลใสสีมรกต แนวปะการังน้ำตื้น และฝูงปลาสวยงามที่แหวกว่ายใกล้ชายฝั่ง
+                        <span
+                            style="font-size:0.75rem; font-weight:700; color:var(--cyan-horizon); letter-spacing:0.06em; text-transform:uppercase;">ANDAMAN
+                            TROPICAL GEM</span>
+                        <h4 style="font-size:1.15rem; color:var(--navy-marine); margin:0.35rem 0 0.5rem 0;"
+                            data-i18n="card3Title">เกาะไข่ (หมู่เกาะไข่ ต.พรุใน)</h4>
+                        <p style="font-size:0.88rem; color:var(--ink-muted); line-height:1.7; margin:0;"
+                            data-i18n="card3Desc">
+                            หมู่เกาะสวรรค์แห่งทะเลอันดามันในเขตตำบลพรุใน โดดเด่นด้วยหาดทรายขาวละเอียด น้ำทะเลใสสีมรกต
+                            แนวปะการังน้ำตื้น และฝูงปลาสวยงามที่แหวกว่ายใกล้ชายฝั่ง
                         </p>
                     </div>
                 </div>
@@ -1197,10 +2101,15 @@
                             onmouseout="this.style.transform='scale(1)'">
                     </div>
                     <div style="padding:1.5rem; flex-grow:1; display:flex; flex-direction:column;">
-                        <span style="font-size:0.75rem; font-weight:700; color:var(--navy-marine); letter-spacing:0.06em; text-transform:uppercase;">AUTHENTIC ISLAND HERITAGE</span>
-                        <h4 style="font-size:1.15rem; color:var(--navy-marine); margin:0.35rem 0 0.5rem 0;" data-i18n="card4Title">วิถีชีวิตชาวประมงพื้นบ้านพรุใน</h4>
-                        <p style="font-size:0.88rem; color:var(--ink-muted); line-height:1.7; margin:0;" data-i18n="card4Desc">
-                            สัมผัสความอบอุ่นและเงียบสงบของหมู่บ้านประมงดั้งเดิม เรือหางยาวหาปลา และกระชังเลี้ยงกุ้งมังกร สะท้อนหัวใจแห่งมิตรไมตรีของชาวเลเกาะยาวใหญ่
+                        <span
+                            style="font-size:0.75rem; font-weight:700; color:var(--navy-marine); letter-spacing:0.06em; text-transform:uppercase;">AUTHENTIC
+                            ISLAND HERITAGE</span>
+                        <h4 style="font-size:1.15rem; color:var(--navy-marine); margin:0.35rem 0 0.5rem 0;"
+                            data-i18n="card4Title">วิถีชีวิตชาวประมงพื้นบ้านพรุใน</h4>
+                        <p style="font-size:0.88rem; color:var(--ink-muted); line-height:1.7; margin:0;"
+                            data-i18n="card4Desc">
+                            สัมผัสความอบอุ่นและเงียบสงบของหมู่บ้านประมงดั้งเดิม เรือหางยาวหาปลา และกระชังเลี้ยงกุ้งมังกร
+                            สะท้อนหัวใจแห่งมิตรไมตรีของชาวเลเกาะยาวใหญ่
                         </p>
                     </div>
                 </div>
@@ -1215,21 +2124,26 @@
                     <div style="display:flex; align-items:center; gap:12px; margin-bottom:1.25rem; flex-wrap:wrap;">
                         <div class="footer-partner-logos">
                             <img src="Photo/logo.jpeg" alt="โลโก้เทศบาลตำบลพรุใน อำเภอเกาะยาว จังหวัดพังงา">
-                            <img src="Photo/visahakitLOGO.jpg" onerror="this.src='file:///D:/Run%20Open%20Sea%20Kohyao/Photo/visahakitLOGO.jpg'" alt="โลโก้กลุ่มการท่องเที่ยววิสาหกิจชุมชน" class="community-logo">
+                            <img src="Photo/visahakitLOGO.jpg"
+                                onerror="this.src='Photo/visahakitLOGO.png'"
+                                alt="โลโก้กลุ่มการท่องเที่ยววิสาหกิจชุมชน" class="community-logo">
                         </div>
                         <div>
                             <div class="footer-brand-title" data-i18n="footerBrand">เปิดโลกทะเล 2570</div>
-                            <span style="font-size:0.8rem; color:#94A3B8;" data-i18n="footerOrg">เทศบาลตำบลพรุใน อำเภอเกาะยาว จังหวัดพังงา • กลุ่มการท่องเที่ยววิสาหกิจชุมชน</span>
+                            <span style="font-size:0.8rem; color:#94A3B8;" data-i18n="footerOrg">เทศบาลตำบลพรุใน
+                                อำเภอเกาะยาว จังหวัดพังงา • กลุ่มการท่องเที่ยววิสาหกิจชุมชน</span>
                         </div>
                     </div>
                     <p style="font-size:0.9rem; line-height:1.8; color:#94A3B8;" data-i18n="footerDesc">
-                        กิจกรรมวิ่งเปิดโลกทะเล ประจำปี 2570 จัดขึ้นจากความร่วมมือของเทศบาลตำบลพรุใน อำเภอเกาะยาว จังหวัดพังงา และกลุ่มการท่องเที่ยววิสาหกิจชุมชน เพื่อส่งเสริมสุขภาพของประชาชน กระตุ้นเศรษฐกิจและการท่องเที่ยวเชิงนิเวศน์อย่างยั่งยืนของชุมชนเกาะยาวใหญ่
+                        กิจกรรมวิ่งเปิดโลกทะเล ประจำปี 2570 จัดขึ้นจากความร่วมมือของเทศบาลตำบลพรุใน อำเภอเกาะยาว
+                        จังหวัดพังงา และกลุ่มการท่องเที่ยววิสาหกิจชุมชน เพื่อส่งเสริมสุขภาพของประชาชน
+                        กระตุ้นเศรษฐกิจและการท่องเที่ยวเชิงนิเวศน์อย่างยั่งยืนของชุมชนเกาะยาวใหญ่
                     </p>
                 </div>
 
                 <div>
-                    <h5
-                        style="color:#FFFFFF; font-size:0.95rem; font-weight:700; margin-bottom:1rem; letter-spacing:0.04em; text-transform:uppercase;" data-i18n="footerNavHeading">
+                    <h5 style="color:#FFFFFF; font-size:0.95rem; font-weight:700; margin-bottom:1rem; letter-spacing:0.04em; text-transform:uppercase;"
+                        data-i18n="footerNavHeading">
                         เมนูนำทาง</h5>
                     <ul class="footer-nav-list">
                         <li><a href="index.html" data-i18n="navHome">หน้าแรก</a></li>
@@ -1241,8 +2155,8 @@
                 </div>
 
                 <div>
-                    <h5
-                        style="color:#FFFFFF; font-size:0.95rem; font-weight:700; margin-bottom:1rem; letter-spacing:0.04em; text-transform:uppercase;" data-i18n="footerContactHeading">
+                    <h5 style="color:#FFFFFF; font-size:0.95rem; font-weight:700; margin-bottom:1rem; letter-spacing:0.04em; text-transform:uppercase;"
+                        data-i18n="footerContactHeading">
                         กองอำนวยการจัดการแข่งขัน</h5>
                     <p style="font-size:0.88rem; line-height:1.8; color:#CBD5E1;" data-i18n="footerContactHtml">
                         สำนักงานเทศบาลตำบลพรุใน อำเภอเกาะยาว จังหวัดพังงา และกลุ่มการท่องเที่ยววิสาหกิจชุมชน<br>
@@ -1254,7 +2168,8 @@
             </div>
 
             <div class="footer-bottom-bar" data-i18n="footerBottom">
-                © 2570 กิจกรรมวิ่งเปิดโลกทะเล เกาะยาวใหญ่ ประจำปี 2570. เทศบาลตำบลพรุใน อำเภอเกาะยาว จังหวัดพังงา ร่วมกับกลุ่มการท่องเที่ยววิสาหกิจชุมชน.
+                © 2570 กิจกรรมวิ่งเปิดโลกทะเล เกาะยาวใหญ่ ประจำปี 2570. เทศบาลตำบลพรุใน อำเภอเกาะยาว จังหวัดพังงา
+                ร่วมกับกลุ่มการท่องเที่ยววิสาหกิจชุมชน.
             </div>
         </div>
     </footer>
@@ -1317,24 +2232,24 @@
                 spec5k_1: '<strong>รับจำนวนจำกัด 200 คน</strong> (เปิดรับสมัคร 1 ธ.ค. 2569 – 10 ม.ค. 2570)',
                 spec5k_2: 'เสื้อแข่งขันเนื้อผ้า Dry-Fit <strong>ลายเกาะไข่ (สีเขียวมรกต)</strong> เลือกได้ทั้งแขนสั้นและแขนยาว +80 บ.',
                 spec5k_3: '<strong>เหรียญรางวัล 100 เหรียญ</strong> สำหรับผู้เข้าเส้นชัย 100 คนแรก (ไม่แยกชาย-หญิง)',
-                spec5k_4: '<strong>ชิงเงินรางวัลอันดับ 1–3 (ไม่แยกชาย-หญิง)</strong> (2,000 / 1,500 / 800 บาท)',
+                spec5k_4: '<strong>ชิงเงินรางวัลอันดับ 1–3 (แยกชาย-หญิง)</strong> (2,000 / 1,500 / 800 บาท)',
                 spec5k_5: 'หมายเลขประจำตัวนักวิ่ง (ระบบ Sequence BIB 5K-0001 ถึง 5K-0200)',
                 spec5k_6: 'เช็คบิบเวลาได้ตั้งแต่เวลา <strong>05.30 น.</strong> • ปล่อยตัวเวลา <strong>06.00 น.</strong> • จุดบริการน้ำ 2 จุด',
                 spec10k_1: '<strong>รับจำนวนจำกัด 200 คน</strong> (เปิดรับสมัคร 1 ธ.ค. 2569 – 10 ม.ค. 2570)',
                 spec10k_2: 'เสื้อแข่งขันเนื้อผ้า Dry-Fit <strong>ลายสะพานท่าเรือโล๊ะจาก (สีส้ม-กรมท่า)</strong> เลือกได้ทั้งแขนสั้นและแขนยาว +80 บ.',
                 spec10k_3: '<strong>เหรียญรางวัล 100 เหรียญ</strong> สำหรับผู้เข้าเส้นชัย 100 คนแรก (ไม่แยกชาย-หญิง)',
-                spec10k_4: '<strong>ชิงเงินรางวัลอันดับ 1–3 (ไม่แยกชาย-หญิง)</strong> (3,000 / 2,000 / 1,000 บาท)',
+                spec10k_4: '<strong>ชิงเงินรางวัลอันดับ 1–3 (แยกชาย-หญิง)</strong> (3,000 / 2,000 / 1,000 บาท)',
                 spec10k_5: 'หมายเลขประจำตัวนักวิ่ง (ระบบ Sequence BIB 10K-0001 ถึง 10K-0200)',
                 spec10k_6: 'เช็คบิบเวลาได้ตั้งแต่เวลา <strong>05.00 น.</strong> • ปล่อยตัวเวลา <strong>05.30 น.</strong> • จุดบริการน้ำ 4 จุด',
                 btnReg5k: 'สมัครวิ่งระยะ 5 กม.',
                 btnReg10k: 'สมัครวิ่งระยะ 10 กม.',
                 prizeBadge: 'รางวัลการแข่งขัน',
                 prizeTitle: 'เงินรางวัลและเหรียญรางวัลผู้เข้าเส้นชัย',
-                prizeDesc: 'มอบเงินรางวัลสำหรับผู้ชนะอันดับ 1–3 (ไม่แยกชาย-หญิง) ทั้ง 2 ระยะทาง พร้อมเหรียญรางวัลที่ระลึกสำหรับนักวิ่ง 100 คนแรกของแต่ละประเภท',
+                prizeDesc: 'มอบเงินรางวัลสำหรับผู้ชนะอันดับ 1–3 (แยกชาย-หญิง) ทั้ง 2 ระยะทาง พร้อมเหรียญรางวัลที่ระลึกสำหรับนักวิ่ง 100 คนแรกของแต่ละประเภท',
                 prize5kHeading: 'เงินรางวัลประเภท 5 กม.',
                 prize10kHeading: 'เงินรางวัลประเภท 10 กม.',
-                openGender: 'ไม่แยกชาย-หญิง',
-                prizeSubNote: 'มอบรางวัลผู้เข้าเส้นชัยอันดับ 1–3 จำนวน 3 รางวัล (ไม่แยกชาย-หญิง)',
+                openGender: 'แยกชาย-หญิง',
+                prizeSubNote: 'มอบรางวัลผู้เข้าเส้นชัยอันดับ 1–3 จำนวน 3 รางวัล (แยกชาย-หญิง)',
                 colRank: 'อันดับรางวัล',
                 colPrize: 'เงินรางวัล',
                 rank1: 'ชนะเลิศ (อันดับ 1)',
@@ -1416,6 +2331,49 @@
                 pill10kDesc: 'แรงบันดาลใจจากแสงอาทิตย์อัสดงสาดส่องสะพานท่าเรือเกาะยาวใหญ่ สัญลักษณ์แห่งมิตรภาพและพลัง (คลิกดูโมเดล 3D)',
                 ctaKit5k: 'สมัคร 5 กม. (รับเสื้อเกาะไข่)',
                 ctaKit10k: 'สมัคร 10 กม. (รับเสื้อสะพานท่าเรือโล๊ะจาก)',
+                navCbt: 'ท่องเที่ยววิสาหกิจชุมชน',
+                cbtSecBadge: 'OFFICIAL CO-ORGANIZER • การท่องเที่ยววิสาหกิจชุมชนตำบลพรุใน',
+                cbtSecTitle: 'Unseen พรุใน: เกาะยาวไม่ได้มีแค่แหลมหาด <br> เปิดประสบการณ์ท่องเที่ยววิถีชุมชนเกาะยาวใหญ่',
+                cbtSecDesc: 'ขับเคลื่อนและร่วมจัดงานโดย <strong>กลุ่มการท่องเที่ยววิสาหกิจชุมชน ตำบลพรุใน อำเภอเกาะยาว จังหวัดพังงา (ชมรมการท่องเที่ยวเกาะยาว)</strong> ร่วมกับ <strong>เทศบาลตำบลพรุใน</strong> ชวนนักวิ่งและนักท่องเที่ยวสัมผัสภูมิปัญญาชาวเกาะผ่านกิจกรรมชมรมของชาวบ้านแท้ ๆ กระจายรายได้สู่ชุมชนโดยตรง',
+                cbtCardBadge: 'ผู้ร่วมจัดงาน & สนับสนุนหลักร่วมกับเทศบาลตำบลพรุใน',
+                cbtUnseenPill: '✦ UNSEEN พรุใน • บ้านแหลมล้าน • หาดโล๊ะปาแรด • สะพานโล๊ะจาก • อ่าวโล๊ะจาก',
+                cbtMainTitle: 'กลุ่มการท่องเที่ยววิสาหกิจชุมชน ตำบลพรุใน (ชมรมการท่องเที่ยวเกาะยาว)',
+                cbtMainSub: 'ความร่วมมือระหว่าง ชมรมการท่องเที่ยวเกาะยาว • ชมรมของชาวบ้าน • เทศบาลตำบลพรุใน อ.เกาะยาว จ.พังงา',
+                cbtMainDesc: 'เปลี่ยนทริปวิ่งของคุณให้เป็นการเดินทางสุดพิเศษ! <strong>กลุ่มการท่องเที่ยววิสาหกิจชุมชน ตำบลพรุใน อำเภอเกาะยาว จังหวัดพังงา</strong> ผู้ร่วมจัดงานกิจกรรมวิ่งเปิดโลกทะเล ประจำปี 2570 พร้อมต้อนรับนักวิ่งและผู้ติดตามด้วยโปรแกรมท่องเที่ยวเชิงนิเวศและวัฒนธรรมจาก<strong>ชมรมของชาวบ้าน</strong>โดยตรง ทั้ง<strong>การพายเรือคายัค การเล่นลูกสะบ้า ผ้ามัดย้อม Cooking Class กรีดยางพารา เตาอบสมุนไพร</strong> และทริปล่องเรือชมเกาะอีกมากมาย เพื่อสร้างรอยยิ้มและกระจายรายได้สู่เศรษฐกิจฐานรากของชุมชนอย่างยั่งยืน',
+                cbtHl1Title: 'ผจญภัย & ธรรมชาติอันดามัน',
+                cbtHl1Val: 'พายเรือคายัคป่าชายเลน ล่องเรือประมงพื้นบ้าน & ทัวร์หมู่เกาะไข่',
+                cbtHl2Title: 'ภูมิปัญญา & วัฒนธรรมชาวเกาะ',
+                cbtHl2Val: 'การละเล่นลูกสะบ้าโบราณ เวิร์กชอปผ้ามัดย้อม & กรีดยางพารา',
+                cbtHl3Title: 'รสชาติพื้นถิ่น & สุขภาพหลังวิ่ง',
+                cbtHl3Val: 'Cooking Class อาหาร-ขนมพื้นเมือง & เตาอบสมุนไพรคลายกล้ามเนื้อ',
+                cbtHl4Title: 'ดูแลโดยคนในพื้นที่ 100%',
+                cbtHl4Val: 'จัดโปรแกรมทั้งแบบครึ่งวัน เต็มวัน และแพ็กเกจโฮมสเตย์สำหรับนักวิ่ง',
+                cbtBtnWebsite: 'จองทริป & ดูโปรแกรมบนเว็บไซต์ kohyaoislandtour.com ↗',
+                cbtBtnFacebook: 'ติดตาม & ทักแชทเพจ Facebook กลุ่ม ↗',
+                cbtActHeading: 'ไฮไลต์กิจกรรมจากชมรมของชาวบ้าน (คลิกเลือกดูภาพประกอบแต่ละกิจกรรม)',
+                cbtActHint: 'เหมาะสำหรับนักวิ่ง ครอบครัว และผู้ติดตามทั้งก่อนและหลังวันแข่งขัน',
+                act1Tag: 'ECO ADVENTURE',
+                act1Title: 'การพายเรือคายัค (Sea & Mangrove Kayaking)',
+                act1Desc: 'พายเรือคายัคลัดเลาะอุโมงค์ป่าชายเลนที่สมบูรณ์และชายฝั่งทะเลอันดามันอันเงียบสงบของตำบลพรุใน สูดอากาศบริสุทธิ์ใกล้ชิดธรรมชาติ',
+                act2Tag: 'LOCAL HERITAGE',
+                act2Title: 'การเล่นลูกสะบ้า (Traditional Saba Game)',
+                act2Desc: 'เรียนรู้และร่วมสนุกกับการละเล่นลูกสะบ้า ประเพณีและภูมิปัญญาท้องถิ่นอันทรงคุณค่าที่ชมรมชาวบ้านเกาะยาวร่วมกันอนุรักษ์สืบทอด',
+                act3Tag: 'CRAFT WORKSHOP',
+                act3Title: 'ผ้ามัดย้อมธรรมชาติ (Natural Tie-Dye)',
+                act3Desc: 'ลงมือสร้างสรรค์ผ้ามัดย้อมสีธรรมชาติจากเปลือกไม้ป่าชายเลนและวัตถุดิบท้องถิ่น ได้ผลงานชิ้นเดียวในโลกกลับบ้านเป็นของที่ระลึก',
+                act4Tag: 'ISLAND GASTRONOMY',
+                act4Title: 'Cooking Class อาหาร & ขนมพื้นบ้าน',
+                act4Desc: 'เข้าครัวกับแม่บ้านชุมชนพรุใน เรียนรู้เคล็ดลับการปรุงอาหารปักษ์ใต้พื้นบ้าน ซีฟู้ดสดใหม่ และการทำขนมพื้นเมืองเกาะยาวแบบดั้งเดิม',
+                act5Tag: 'AGRI-TOURISM',
+                act5Title: 'กรีดยางพารา (Rubber Tapping Experience)',
+                act5Desc: 'สัมผัสวิถีเกษตรกรชาวเกาะยามเช้า ทดลองจับมีดกรีดยางพาราและเรียนรู้กระบวนการทำยางแผ่นร่วมกับปราชญ์ชาวสวนตัวจริง',
+                act6Tag: 'RUNNER RECOVERY',
+                act6Title: 'เตาอบสมุนไพรพื้นบ้าน (Herbal Steam Sauna)',
+                act6Desc: 'ไฮไลต์ห้ามพลาดสำหรับนักวิ่ง! ผ่อนคลายกล้ามเนื้อและกระตุ้นการไหลเวียนโลหิตหลังเข้าเส้นชัยด้วยเตาอบสมุนไพรสดภูมิปัญญาชาวบ้าน',
+                cbtBannerTitle: 'สนใจจองกิจกรรมท่องเที่ยวชุมชน เหมาเรือเที่ยวเกาะไข่ หรือติดต่อโฮมสเตย์ตำบลพรุใน?',
+                cbtBannerDesc: 'ยังมีกิจกรรมชมรมชาวบ้านอีกมากมาย อาทิ ชมกระชังกุ้งมังกร ประมงพื้นบ้าน ปั่นจักรยานชมสวนมะพร้าว และทริปดำน้ำดูปะการัง ติดต่อจองตรงกับกลุ่มวิสาหกิจชุมชนได้เลย',
+                cbtBannerBtnWeb: 'เว็บไซต์ kohyaoislandtour.com ↗',
+                cbtBannerBtnFb: 'Facebook เพจกลุ่มวิสาหกิจชุมชน ↗',
                 landBadge: 'ภูมิประเทศเส้นทางวิ่ง & สถานที่จัดงาน',
                 landTitle: 'สัมผัสมนต์เสน่ห์อ่าวโละจาก & อำเภอเกาะยาว จังหวัดพังงา',
                 landDesc: 'เส้นทางวิ่งเลียบหาดโละจาก ท่ามกลางหาดทรายขาว สะพานท่าเรือชมตะวันตกดิน และวิถีชุมชนประมงพื้นบ้าน',
@@ -1586,6 +2544,49 @@
                 pill10kDesc: 'Inspired by golden sunset light over Ko Yao Yai’s pier, symbolizing community spirit and endurance (Click to preview 3D).',
                 ctaKit5k: 'Register 5 Km. (Koh Khai Shirt)',
                 ctaKit10k: 'Register 10 Km. (Sunset LohjakPier Shirt)',
+                navCbt: 'Community Tourism',
+                cbtSecBadge: 'OFFICIAL CO-ORGANIZER • PHRU NAI COMMUNITY-BASED TOURISM',
+                cbtSecTitle: 'Unseen Phru Nai: Beyond Laem Had <br> Authentic Koh Yao Community Tourism',
+                cbtSecDesc: 'Co-organized by the <strong>Phru Nai Community-Based Tourism Enterprise, Ko Yao District, Phang Nga (Koh Yao Tourism Club)</strong> together with <strong>Phru Nai Subdistrict Municipality</strong>—inviting runners and visitors to experience hands-on local clubs and support grassroots island livelihoods.',
+                cbtCardBadge: 'OFFICIAL CO-ORGANIZER & SUPPORTING PARTNER WITH PHRU NAI MUNICIPALITY',
+                cbtUnseenPill: '✦ UNSEEN PHRU NAI • BAN LAEM LAN • LOH PARED • LOH JAK PIER • AO LOH JAK',
+                cbtMainTitle: 'Phru Nai Community-Based Tourism Group (Koh Yao Tourism Club)',
+                cbtMainSub: 'Koh Yao Tourism Club • Local Villager Clubs • Phru Nai Subdistrict Municipality, Phang Nga',
+                cbtMainDesc: 'Turn your race weekend into an unforgettable cultural journey! As co-organizer of the Open Sea Run 2027 alongside Phru Nai Subdistrict Municipality, the <strong>Phru Nai Community-Based Tourism Enterprise</strong> welcomes visitors with authentic villager-led activities including <strong>Mangrove Kayaking, Traditional Saba Games, Natural Tie-Dye, Island Cooking Classes, Rubber Tapping, Herbal Steam Sauna</strong>, and island boat excursions.',
+                cbtHl1Title: 'Eco & Sea Adventures',
+                cbtHl1Val: 'Mangrove & coastal kayaking, local fishing boats & Koh Khai tours',
+                cbtHl2Title: 'Living Cultural Heritage',
+                cbtHl2Val: 'Traditional Saba game, natural mangrove tie-dye & rubber tapping',
+                cbtHl3Title: 'Island Culinary & Recovery',
+                cbtHl3Val: 'Local Cooking Class, traditional desserts & post-race Herbal Steam Sauna',
+                cbtHl4Title: '100% Community-Operated',
+                cbtHl4Val: 'Half-day, full-day & homestay packages tailored for runners & families',
+                cbtBtnWebsite: 'Book Tours at kohyaoislandtour.com ↗',
+                cbtBtnFacebook: 'Visit Official Facebook Page ↗',
+                cbtActHeading: 'Signature Villager Club Experiences (Click Any Card to Preview Photo)',
+                cbtActHint: 'Ideal pre-race cultural immersion and post-race recovery for runners & companions',
+                act1Tag: 'ECO ADVENTURE',
+                act1Title: 'Sea & Mangrove Kayaking',
+                act1Desc: 'Paddle peacefully through lush mangrove tunnels and pristine emerald coastlines of Phru Nai guided by local islanders.',
+                act2Tag: 'LOCAL HERITAGE',
+                act2Title: 'Traditional “Saba” Cultural Game',
+                act2Desc: 'Discover and play Koh Yao’s centuries-old folk game preserved with pride by local village heritage clubs.',
+                act3Tag: 'CRAFT WORKSHOP',
+                act3Title: 'Natural Mangrove Tie-Dye & Batik',
+                act3Desc: 'Create your own eco-friendly tie-dye fabric using natural mangrove bark dyes as a meaningful handmade souvenir.',
+                act4Tag: 'ISLAND GASTRONOMY',
+                act4Title: 'Local Island Cooking Class',
+                act4Desc: 'Cook authentic Southern Thai seafood dishes and traditional Koh Yao desserts side-by-side with local village chefs.',
+                act5Tag: 'AGRI-TOURISM',
+                act5Title: 'Morning Rubber Tapping Experience',
+                act5Desc: 'Experience authentic island plantation life at dawn—learn traditional rubber tapping and sheet-making from local farmers.',
+                act6Tag: 'RUNNER RECOVERY',
+                act6Title: 'Traditional Herbal Steam Sauna',
+                act6Desc: 'Perfect post-race muscle recovery! Soothe tired legs and refresh your senses in a fragrant fresh-herb traditional steam tent.',
+                cbtBannerTitle: 'Looking to Book Community Activities, Koh Khai Boat Trips, or Local Homestays?',
+                cbtBannerDesc: 'Explore even more villager-hosted programs—from 7-color lobster farms and coconut-grove cycling to snorkeling trips. Book directly with our community enterprise!',
+                cbtBannerBtnWeb: 'Visit kohyaoislandtour.com ↗',
+                cbtBannerBtnFb: 'Message on Facebook Page ↗',
                 landBadge: 'COURSE LANDSCAPE & VENUE',
                 landTitle: 'Discover Loh Jak Bay & Ko Yao, Phang Nga',
                 landDesc: 'Run along Loh Jak beach amidst white sands, Sunset LohjakPier views, and traditional fishing village life.',
@@ -1640,6 +2641,10 @@
             const badge = document.getElementById('homeShirtBadge');
             if (badge) {
                 badge.textContent = active10k ? dict.shirt10kBadge : dict.shirt5kBadge;
+            }
+
+            if (typeof selectCbtPhoto === 'function') {
+                selectCbtPhoto(currentCbtIdx);
             }
 
             updateHeroStats();
@@ -1708,15 +2713,65 @@
                 color: '#0E7490',
                 center: [7.9390, 98.5840],
                 zoom: 15,
-                points: [
-                    { "lat": 7.932883, "lng": 98.574954, "type": "start", "code": "START", "title": "จุดปล่อยตัว & เส้นชัย (อ่าวโละจาก)", "desc": "จุดรวมพล ปล่อยตัว 06.00 น. และเข้าเส้นชัยระยะ 5 กม." },
-                    { "lat": 7.940194, "lng": 98.585171, "type": "turn", "code": "1", "title": "สามแยก รร.อ่าวกะพ้อ", "desc": "เลี้ยวขวาเข้าสู่ถนนสายหลัก" },
-                    { "lat": 7.945719, "lng": 98.589441, "type": "stamp", "code": "น้ำ 1 + ตรา", "title": "สามแยกคลองดินเหนียว", "desc": "จุดบริการน้ำที่ 1 + จุดประทับตราตรวจสอบเส้นทาง" },
-                    { "lat": 7.936198, "lng": 98.593221, "type": "turn", "code": "2", "title": "ซอยอิสาน – สามแยกท่ายาง", "desc": "เลี้ยวขวาเข้าซอยอิสานและเลี้ยวขวาที่สามแยกท่ายาง" },
-                    { "lat": 7.939343, "lng": 98.584524, "type": "water", "code": "น้ำ 2", "title": "สามแยกบ้านออก", "desc": "จุดบริการน้ำที่ 2 ก่อนมุ่งหน้ากลับอ่าวโละจาก" },
-                    { "lat": 7.936453, "lng": 98.590107, "type": "turn", "code": "3", "title": "สามแยกโละจาก", "desc": "ผ่านสามแยกโละจากมุ่งหน้าเข้าสู่เส้นชัย ณ อ่าวโละจาก" },
-                    { "lat": 7.932883, "lng": 98.574954, "type": "finish", "code": "FINISH", "title": "เส้นชัย (อ่าวโละจาก)", "desc": "เข้าเส้นชัยระยะ 5 กม." }
-                ]
+                points:
+                    [
+                        {
+                            "lat": 7.932883,
+                            "lng": 98.574954,
+                            "type": "start",
+                            "code": "START",
+                            "title": "จุดปล่อยตัว & เส้นชัย (อ่าวโละจาก)",
+                            "desc": "จุดรวมพล ปล่อยตัว 06.00 น. และเข้าเส้นชัยระยะ 5 กม."
+                        },
+                        {
+                            "lat": 7.940194,
+                            "lng": 98.585171,
+                            "type": "turn",
+                            "code": "1",
+                            "title": "สามแยก รร.อ่าวกะพ้อ",
+                            "desc": "เลี้ยวขวาเข้าสู่ถนนสายหลัก"
+                        },
+                        {
+                            "lat": 7.937771,
+                            "lng": 98.59337,
+                            "type": "stamp",
+                            "code": "น้ำ 1 + ตรา",
+                            "title": "สามแยกคลองดินเหนียว",
+                            "desc": "จุดบริการน้ำที่ 1 + จุดประทับตราตรวจสอบเส้นทาง"
+                        },
+                        {
+                            "lat": 7.936198,
+                            "lng": 98.593221,
+                            "type": "turn",
+                            "code": "2",
+                            "title": "ซอยอิสาน – สามแยกท่ายาง",
+                            "desc": "เลี้ยวขวาเข้าซอยอิสานและเลี้ยวขวาที่สามแยกท่ายาง"
+                        },
+                        {
+                            "lat": 7.939343,
+                            "lng": 98.584524,
+                            "type": "water",
+                            "code": "น้ำ 2",
+                            "title": "สามแยกบ้านออก",
+                            "desc": "จุดบริการน้ำที่ 2 ก่อนมุ่งหน้ากลับอ่าวโละจาก"
+                        },
+                        {
+                            "lat": 7.936453,
+                            "lng": 98.590107,
+                            "type": "turn",
+                            "code": "3",
+                            "title": "สามแยกโละจาก",
+                            "desc": "ผ่านสามแยกโละจากมุ่งหน้าเข้าสู่เส้นชัย ณ อ่าวโละจาก"
+                        },
+                        {
+                            "lat": 7.932883,
+                            "lng": 98.574954,
+                            "type": "finish",
+                            "code": "FINISH",
+                            "title": "เส้นชัย (อ่าวโละจาก)",
+                            "desc": "เข้าเส้นชัยระยะ 5 กม."
+                        }
+                    ]
             },
             '10k': {
                 containerId: 'routeMap10k',
@@ -1727,94 +2782,94 @@
                 center: [7.9490, 98.5825],
                 zoom: 14,
                 points: [
-                {
-                    "lat": 7.93318,
-                    "lng": 98.574657,
-                    "type": "start",
-                    "code": "START",
-                    "title": "จุดปล่อยตัว & เส้นชัย (อ่าวโละจาก)",
-                    "desc": "จุดรวมพล ปล่อยตัว 05.30 น. และเข้าเส้นชัยระยะ 10 กม."
-                },
-                {
-                    "lat": 7.938451,
-                    "lng": 98.58088,
-                    "type": "turn",
-                    "code": "1",
-                    "title": "ผ่าน รร.อ่าวกะพ้อ",
-                    "desc": "มุ่งหน้าไปตามถนนนาถ้ำ–นาบน"
-                },
-                {
-                    "lat": 7.939301,
-                    "lng": 98.584528,
-                    "type": "water",
-                    "code": "น้ำ 1",
-                    "title": "สามแยกโรงน้ำ",
-                    "desc": "จุดบริการน้ำที่ 1"
-                },
-                {
-                    "lat": 7.946697,
-                    "lng": 98.590451,
-                    "type": "turn",
-                    "code": "2",
-                    "title": "สามแยกแหลมใต้",
-                    "desc": "เลี้ยวขวาที่สามแยกแหลมใต้"
-                },
-                {
-                    "lat": 7.956982,
-                    "lng": 98.577447,
-                    "type": "turn",
-                    "code": "3",
-                    "title": "สามแยกมัสยิดนาบน",
-                    "desc": "เลี้ยวซ้ายที่สามแยกมัสยิดนาบน"
-                },
-                {
-                    "lat": 7.964718,
-                    "lng": 98.581306,
-                    "type": "stamp",
-                    "code": "น้ำ 2 + ตรา",
-                    "title": "สามแยกบ่อหลวง ม.4",
-                    "desc": "จุดบริการน้ำที่ 2 + จุดประทับตราตรวจสอบเส้นทาง"
-                },
-                {
-                    "lat": 7.952647,
-                    "lng": 98.576712,
-                    "type": "turn",
-                    "code": "4",
-                    "title": "สามแยกควนต้นท้อน",
-                    "desc": "วิ่งตรงไปทางเทศบาลตำบลพรุใน"
-                },
-                {
-                    "lat": 7.955495,
-                    "lng": 98.589465,
-                    "type": "water",
-                    "code": "น้ำ 3",
-                    "title": "หน้าเทศบาลตำบลพรุใน",
-                    "desc": "จุดบริการน้ำที่ 3"
-                },
-                {
-                    "lat": 7.945336,
-                    "lng": 98.576541,
-                    "type": "water",
-                    "code": "น้ำ 4",
-                    "title": "สามแยกบ้านออก",
-                    "desc": "จุดบริการน้ำที่ 4"
-                },
-                {
-                    "lat": 7.938026,
-                    "lng": 98.576799,
-                    "type": "turn",
-                    "code": "5",
-                    "title": "สี่แยกโละจาก",
-                    "desc": "เลี้ยวขวาสู่เส้นชัย ณ อ่าวโละจาก"
-                },
-                {
-                    "lat": 7.93318,
-                    "lng": 98.574657,
-                    "type": "finish",
-                    "code": "FINISH",
-                    "title": "เส้นชัย (อ่าวโละจาก)",
-                    "desc": "เข้าเส้นชัยระยะ 10 กม."
-                }
+                    {
+                        "lat": 7.93318,
+                        "lng": 98.574657,
+                        "type": "start",
+                        "code": "START",
+                        "title": "จุดปล่อยตัว & เส้นชัย (อ่าวโละจาก)",
+                        "desc": "จุดรวมพล ปล่อยตัว 05.30 น. และเข้าเส้นชัยระยะ 10 กม."
+                    },
+                    {
+                        "lat": 7.938451,
+                        "lng": 98.58088,
+                        "type": "turn",
+                        "code": "1",
+                        "title": "ผ่าน รร.อ่าวกะพ้อ",
+                        "desc": "มุ่งหน้าไปตามถนนนาถ้ำ–นาบน"
+                    },
+                    {
+                        "lat": 7.939301,
+                        "lng": 98.584528,
+                        "type": "water",
+                        "code": "น้ำ 1",
+                        "title": "สามแยกโรงน้ำ",
+                        "desc": "จุดบริการน้ำที่ 1"
+                    },
+                    {
+                        "lat": 7.946697,
+                        "lng": 98.590451,
+                        "type": "turn",
+                        "code": "2",
+                        "title": "สามแยกแหลมใต้",
+                        "desc": "เลี้ยวขวาที่สามแยกแหลมใต้"
+                    },
+                    {
+                        "lat": 7.956982,
+                        "lng": 98.577447,
+                        "type": "turn",
+                        "code": "3",
+                        "title": "สามแยกมัสยิดนาบน",
+                        "desc": "เลี้ยวซ้ายที่สามแยกมัสยิดนาบน"
+                    },
+                    {
+                        "lat": 7.964718,
+                        "lng": 98.581306,
+                        "type": "stamp",
+                        "code": "น้ำ 2 + ตรา",
+                        "title": "สามแยกบ่อหลวง ม.4",
+                        "desc": "จุดบริการน้ำที่ 2 + จุดประทับตราตรวจสอบเส้นทาง"
+                    },
+                    {
+                        "lat": 7.952647,
+                        "lng": 98.576712,
+                        "type": "turn",
+                        "code": "4",
+                        "title": "สามแยกควนต้นท้อน",
+                        "desc": "วิ่งตรงไปทางเทศบาลตำบลพรุใน"
+                    },
+                    {
+                        "lat": 7.955495,
+                        "lng": 98.589465,
+                        "type": "water",
+                        "code": "น้ำ 3",
+                        "title": "หน้าเทศบาลตำบลพรุใน",
+                        "desc": "จุดบริการน้ำที่ 3"
+                    },
+                    {
+                        "lat": 7.945336,
+                        "lng": 98.576541,
+                        "type": "water",
+                        "code": "น้ำ 4",
+                        "title": "สามแยกบ้านออก",
+                        "desc": "จุดบริการน้ำที่ 4"
+                    },
+                    {
+                        "lat": 7.938026,
+                        "lng": 98.576799,
+                        "type": "turn",
+                        "code": "5",
+                        "title": "สี่แยกโละจาก",
+                        "desc": "เลี้ยวขวาสู่เส้นชัย ณ อ่าวโละจาก"
+                    },
+                    {
+                        "lat": 7.93318,
+                        "lng": 98.574657,
+                        "type": "finish",
+                        "code": "FINISH",
+                        "title": "เส้นชัย (อ่าวโละจาก)",
+                        "desc": "เข้าเส้นชัยระยะ 10 กม."
+                    }
                 ]
             }
         };
@@ -2138,9 +3193,112 @@
             setInterval(tick, 1000);
         }
 
+        const CBT_PHOTOS = [
+            {
+                src: 'Photo/ท่องเที่ยว (2).jpg',
+                th: 'การท่องเที่ยวเกาะยาว โดยชมรมการท่องเที่ยวเกาะยาวและกลุ่มวิสาหกิจชุมชนตำบลพรุใน ร่วมกับเทศบาลตำบลพรุใน',
+                en: 'Koh Yao Tourism Club & Phru Nai Community-Based Tourism Enterprise in partnership with Phru Nai Subdistrict Municipality'
+            },
+            {
+                src: 'Photo/ท่องเที่ยว (3).jpg',
+                th: 'กิจกรรมการพายเรือคายัค ลัดเลาะชมความอุดมสมบูรณ์ของป่าชายเลนและชายฝั่งทะเลตำบลพรุใน',
+                en: 'Sea & mangrove kayaking adventure exploring pristine coastal ecosystems in Phru Nai'
+            },
+            {
+                src: 'Photo/ท่องเที่ยว (4).jpg',
+                th: 'กิจกรรมการเล่นลูกสะบ้า สืบสานประเพณีและการละเล่นพื้นบ้านอันทรงคุณค่าของชมรมชาวบ้านเกาะยาว',
+                en: 'Traditional “Saba” folk game—preserving Koh Yao’s living community cultural heritage'
+            },
+            {
+                src: 'Photo/ท่องเที่ยว (5).jpg',
+                th: 'เวิร์กชอปผ้ามัดย้อมสีธรรมชาติและผ้าพิมพ์ใบไม้ งานฝีมือเอกลักษณ์ของชุมชนตำบลพรุใน',
+                en: 'Hands-on natural mangrove bark tie-dye & botanical eco-print workshop with local artisans'
+            },
+            {
+                src: 'Photo/ท่องเที่ยว (6).jpg',
+                th: 'Cooking Class เรียนรู้การทำอาหารทะเลพื้นบ้านและขนมพื้นเมืองเกาะยาวแบบต้นตำรับกับแม่บ้านชุมชน',
+                en: 'Local Island Cooking Class—preparing authentic Southern seafood dishes and Koh Yao sweets'
+            },
+            {
+                src: 'Photo/ท่องเที่ยว (7).jpg',
+                th: 'กิจกรรมกรีดยางพารา สัมผัสวิถีชีวิตเกษตรกรชาวสวนยางเกาะยาวและเรียนรู้การทำยางแผ่น',
+                en: 'Morning rubber tapping experience—discovering traditional island plantation livelihoods'
+            },
+            {
+                src: 'Photo/ท่องเที่ยว (8).jpg',
+                th: 'เตาอบสมุนไพรพื้นบ้าน ผ่อนคลายกล้ามเนื้อและฟื้นฟูร่างกายด้วยสมุนไพรสดท้องถิ่นหลังจบการแข่งขัน',
+                en: 'Traditional fresh-herb steam sauna—ideal natural muscle recovery after the race'
+            },
+            {
+                src: 'Photo/ท่องเที่ยว (9).jpg',
+                th: 'ชมรมของชาวบ้านและวิถีประมงพื้นบ้านตำบลพรุใน กระชังกุ้งมังกร และมิตรไมตรีจากชุมชนเกาะยาวใหญ่',
+                en: 'Authentic fishing village life, floating lobster cages, and warm Phru Nai community hospitality'
+            },
+            {
+                src: 'Photo/ท่องเที่ยว (10).jpg',
+                th: 'ฐานเรียนรู้หมู่ 5 บ้านแหลมล้าน สัมผัสภูมิปัญญาและเวิร์กชอปขนมพื้นเมืองเกาะยาวร่วมกับชาวบ้าน',
+                en: 'Ban Laem Lan Moo 5 Learning Station—traditional Koh Yao dessert workshop with local villagers'
+            },
+            {
+                src: 'Photo/ท่องเที่ยว (11).jpg',
+                th: 'ล่องเรือประมงพื้นบ้านชมความงดงามของหมู่เกาะไข่และแนวชายฝั่งทะเลอันดามันตำบลพรุใน',
+                en: 'Local boat excursion exploring Koh Khai islands and scenic Andaman coastlines of Phru Nai'
+            },
+            {
+                src: 'Photo/ท่องเที่ยว (12).jpg',
+                th: 'สัมผัสบรรยากาศโฮมสเตย์วิถีชุมชนและกิจกรรมท่องเที่ยวเชิงอนุรักษ์ของกลุ่มวิสาหกิจชุมชนตำบลพรุใน',
+                en: 'Authentic community homestay experience and eco-tourism activities hosted by Phru Nai villagers'
+            }
+        ];
+        let currentCbtIdx = 0;
+
+        function selectCbtPhoto(idx) {
+            if (!CBT_PHOTOS[idx]) return;
+            currentCbtIdx = idx;
+            const item = CBT_PHOTOS[idx];
+            const lang = (currentSiteLang === 'en') ? 'en' : 'th';
+            const mainImg = document.getElementById('cbtMainImg');
+            const mainCap = document.getElementById('cbtMainCaption');
+            const counter = document.getElementById('cbtPhotoCounter');
+
+            if (mainImg) {
+                mainImg.dataset.fallbackStep = '0';
+                mainImg.onerror = function () {
+                    window.handleCbtImgError(this, idx);
+                };
+                mainImg.src = item.src;
+            }
+            if (mainCap) {
+                mainCap.textContent = item[lang];
+            }
+            if (counter) {
+                counter.textContent = `${idx + 1} / ${CBT_PHOTOS.length}`;
+            }
+            document.querySelectorAll('.cbt-thumb-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === idx);
+            });
+        }
+
+        function stepCbtPhoto(delta) {
+            const total = CBT_PHOTOS.length;
+            const nextIdx = (currentCbtIdx + delta + total) % total;
+            selectCbtPhoto(nextIdx);
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             applyHomeLanguage(currentSiteLang);
+            selectCbtPhoto(0);
             runCountdown();
+
+            const mobileToggle = document.getElementById('mobileToggle');
+            const navMenu = document.getElementById('navMenu');
+            if (mobileToggle && navMenu && !mobileToggle.dataset.boundHome) {
+                mobileToggle.dataset.boundHome = '1';
+                mobileToggle.addEventListener('click', () => {
+                    const isOpen = navMenu.classList.toggle('open');
+                    mobileToggle.setAttribute('aria-expanded', String(isOpen));
+                });
+            }
 
             const routesSection = document.getElementById('routes');
             if ('IntersectionObserver' in window && routesSection) {
