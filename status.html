@@ -111,7 +111,7 @@
             </div>
 
             <p style="font-size:0.85rem; color:var(--ink-muted); margin-bottom:1.5rem;" data-i18n="editModalNote">
-                * อนุญาตให้แก้ไขข้อมูลติดต่อและขนาดเสื้อก่อนวันปิดรับสมัคร 10 มกราคม 2570 (ระยะทางและหมายเลข BIB ไม่สามารถแก้ไขได้)
+                * อนุญาตให้แก้ไขข้อมูลติดต่อและขนาดเสื้อเฉพาะรายการที่ยังไม่ผ่านการอนุมัติ และก่อนวันปิดรับสมัคร 10 มกราคม 2570 เท่านั้น (ระยะทางและหมายเลข BIB ไม่สามารถแก้ไขได้)
             </p>
 
             <form id="editForm" onsubmit="event.preventDefault(); saveProfileChanges();">
@@ -342,11 +342,14 @@
                 ageUnit: 'ปี',
                 lblEmerg: 'ผู้ติดต่อฉุกเฉิน',
                 btnEditProfile: 'แก้ไขข้อมูลส่วนตัว / เปลี่ยนไซส์เสื้อ',
+                profileLockedNote: 'ไม่สามารถแก้ไขข้อมูลได้ เนื่องจากได้รับการอนุมัติการสมัครแล้ว',
+                alertEditLocked: 'ไม่สามารถแก้ไขข้อมูลได้ เนื่องจากรายการสมัครนี้ได้รับการอนุมัติการสมัครแล้ว',
                 btnDownloadBib: 'ดาวน์โหลดบัตร E-Bib (รูปภาพ PNG) →',
                 bibCardHeading: 'บัตรประจำตัวนักวิ่งดิจิทัล (Digital Race Bib)',
+                bibSampleRemark: 'หมายเหตุ: บัตร E-Bib ที่แสดงโชว์นี้เป็นบิบตัวอย่างเท่านั้น',
                 bibCardNote: '* แสดงบัตรนี้ผ่านหน้าจอมือถือเพื่อรับเสื้อวันที่ 30 ม.ค. 2570 (10.00–18.00 น.) ณ เต็นท์อำนวยการงานเปิดโลกทะเล',
                 editModalTitle: 'แก้ไขข้อมูลส่วนบุคคล',
-                editModalNote: '* อนุญาตให้แก้ไขข้อมูลติดต่อและขนาดเสื้อก่อนวันปิดรับสมัคร 10 มกราคม 2570 (ระยะทางและหมายเลข BIB ไม่สามารถแก้ไขได้)',
+                editModalNote: '* อนุญาตให้แก้ไขข้อมูลติดต่อและขนาดเสื้อเฉพาะรายการที่ยังไม่ผ่านการอนุมัติ และก่อนวันปิดรับสมัคร 10 มกราคม 2570 เท่านั้น (ระยะทางและหมายเลข BIB ไม่สามารถแก้ไขได้)',
                 editSizeLabel: 'ขนาดเสื้อแข่งขันที่ระลึก',
                 editPhoneLabel: 'เบอร์โทรศัพท์',
                 editEmailLabel: 'อีเมล',
@@ -439,11 +442,14 @@
                 ageUnit: 'yrs',
                 lblEmerg: 'EMERGENCY CONTACT',
                 btnEditProfile: 'Edit Profile / Change Shirt Size',
+                profileLockedNote: 'Profile editing is locked because your registration has been approved.',
+                alertEditLocked: 'Profile editing is disabled because this registration has already been approved.',
                 btnDownloadBib: 'Download E-Bib (PNG Image) →',
                 bibCardHeading: 'Digital Race Bib Accreditation',
+                bibSampleRemark: 'Note: The E-Bib displayed above is a sample preview only.',
                 bibCardNote: '* Present this Digital E-Bib on your mobile screen to collect your race kit on Jan 30, 2027 (10:00–18:00) at Ao Loh Jak.',
                 editModalTitle: 'Edit Runner Profile',
-                editModalNote: '* Contact details and shirt size can be updated prior to registration closing on January 10, 2027 (race distance and BIB number cannot be changed).',
+                editModalNote: '* Contact details and shirt size can be updated only prior to registration approval and before closing on January 10, 2027 (race distance and BIB number cannot be changed).',
                 editSizeLabel: 'Souvenir Race Shirt Size',
                 editPhoneLabel: 'Phone Number',
                 editEmailLabel: 'Email Address',
@@ -752,9 +758,15 @@
                     </div>
 
                     <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border-subtle); padding-top:1.25rem; margin-top:1.5rem; flex-wrap:wrap; gap:10px;">
-                        <button class="btn btn-sm btn-secondary" onclick="openEditModal('${escapeHtml(runner.id)}')">
-                            ${dict.btnEditProfile}
-                        </button>
+                        ${isApproved ? `
+                            <span style="font-size:0.84rem; color:var(--ink-muted); display:inline-flex; align-items:center; gap:6px; background:var(--canvas-subtle); padding:0.5rem 0.95rem; border-radius:999px; border:1px solid var(--border-subtle);">
+                                🔒 ${dict.profileLockedNote}
+                            </span>
+                        ` : `
+                            <button class="btn btn-sm btn-secondary" onclick="openEditModal('${escapeHtml(runner.id)}')">
+                                ${dict.btnEditProfile}
+                            </button>
+                        `}
 
                         ${isApproved ? `
                             <button class="btn btn-sm btn-accent" onclick="downloadBib('${escapeHtml(runner.id)}', '${escapeHtml(runner.bibNumber)}')">
@@ -774,7 +786,10 @@
                             <div class="ebib-stage-wrapper">
                                 <canvas id="ebibCanvas_${escapeHtml(runner.id)}"></canvas>
                             </div>
-                            <p style="text-align:center; font-size:0.82rem; color:var(--ink-muted); margin-top:0.75rem;">
+                            <div style="max-width:540px; margin:0.95rem auto 0 auto; padding:0.65rem 1rem; background:#FFFBEB; border:1px solid #FDE68A; border-radius:8px; text-align:center; font-size:0.85rem; color:#92400E; font-weight:600;">
+                                ${dict.bibSampleRemark}
+                            </div>
+                            <p style="text-align:center; font-size:0.82rem; color:var(--ink-muted); margin-top:0.65rem;">
                                 ${dict.bibCardNote}
                             </p>
                         </div>
@@ -792,9 +807,15 @@
         }
 
         async function openEditModal(regId) {
+            const dict = STATUS_I18N[statusLang];
             const runners = await window.KohYaoStore.getAllRegistrations();
             const runner = runners.find(r => r.id === regId);
             if (!runner) return;
+
+            if (runner.status === window.KohYaoStore.STATUS.APPROVED) {
+                alert(dict.alertEditLocked);
+                return;
+            }
 
             currentRunner = runner;
             document.getElementById('editRegId').value = runner.id;
@@ -818,6 +839,15 @@
         async function saveProfileChanges() {
             const dict = STATUS_I18N[statusLang];
             const regId = document.getElementById('editRegId').value;
+
+            const runners = await window.KohYaoStore.getAllRegistrations();
+            const targetRunner = runners.find(r => r.id === regId);
+            if (targetRunner && targetRunner.status === window.KohYaoStore.STATUS.APPROVED) {
+                closeEditModal();
+                alert(dict.alertEditLocked);
+                return;
+            }
+
             const newSize = document.querySelector('input[name="editShirtSize"]:checked').value;
             const updates = {
                 shirtSize: newSize,
