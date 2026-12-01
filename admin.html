@@ -291,7 +291,7 @@
     </div>
 
     <!-- Scripts -->
-    <script src="js/store.js?v=3.5"></script>
+    <script src="js/store.js?v=3.6"></script>
     <script>
         const DEFAULT_PIN = 'phrunai2570';
         let cachedRunners = [];
@@ -409,6 +409,7 @@
                 rejectEmailSent: (em) => `\n\nการแจ้งเตือน: ส่งอีเมลแจ้งเหตุผลไปยัง ${em} เรียบร้อยแล้ว`,
                 rejectNoEmail: (ph) => `\n\nคำแนะนำเจ้าหน้าที่: ผู้สมัครไม่ได้ระบุอีเมลไว้ในระบบ แนะนำให้โทรแจ้งตามเบอร์โทรศัพท์ในระบบ${ph} เพื่อให้ส่งสลิปใหม่ได้ทันเวลา`,
                 alertErrorPrefix: 'เกิดข้อผิดพลาด: ',
+                alertLoadError: 'ไม่สามารถโหลดข้อมูลจากเซิร์ฟเวอร์ได้ กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ตหรือ URL ของ Google Sheets: ',
                 alertExportError: 'เกิดข้อผิดพลาดในการส่งออก: ',
                 confirmResetDb: 'คุณต้องการรีเซ็ตฐานข้อมูลเป็นค่าเริ่มต้นสำหรับการทดสอบหรือไม่?',
                 alertResetDone: 'รีเซ็ตฐานข้อมูลเรียบร้อยแล้ว',
@@ -528,6 +529,7 @@
                 rejectEmailSent: (em) => `\n\nNotification: Rejection notice sent to ${em}.`,
                 rejectNoEmail: (ph) => `\n\nStaff Advisory: No email address was provided. Please contact the runner via phone${ph} so they can re-upload a valid slip.`,
                 alertErrorPrefix: 'Error: ',
+                alertLoadError: 'Failed to load data from server. Please check your connection or Google Sheets URL: ',
                 alertExportError: 'Export error: ',
                 confirmResetDb: 'Are you sure you want to reset the local test database to its initial state?',
                 alertResetDone: 'Test database has been reset.',
@@ -634,9 +636,19 @@
 
         async function loadDashboard() {
             if (!window.KohYaoStore) return;
-            cachedStats = await window.KohYaoStore.getStats();
-            cachedRunners = await window.KohYaoStore.getAllRegistrations();
-            renderDashboardData(cachedStats, cachedRunners);
+            const dict = ADMIN_I18N[adminLang];
+            try {
+                const [stats, runners] = await Promise.all([
+                    window.KohYaoStore.getStats(),
+                    window.KohYaoStore.getAllRegistrations()
+                ]);
+                cachedStats = stats;
+                cachedRunners = runners;
+                renderDashboardData(cachedStats, cachedRunners);
+            } catch (err) {
+                console.error('loadDashboard error:', err);
+                alert(dict.alertLoadError + err.message);
+            }
         }
 
         function renderDashboardData(stats, runnersList) {
@@ -740,10 +752,12 @@
                     </div>
                 ` : '';
 
+                const slipSrc = escapeHtml(runner.slipUrl || 'Photo/50768_0.jpg');
+
                 return `
                     <div class="review-card-item" id="card_${escapeHtml(runner.id)}">
                         <div>
-                            <img src="${runner.slipUrl || 'Photo/50768_0.jpg'}" alt="สลิป" class="review-slip-thumb" onclick="zoomImage(this.src)" title="${dict.clickZoomSlip}">
+                            <img src="${slipSrc}" onerror="this.onerror=null; this.src='Photo/50768_0.jpg';" alt="สลิป" class="review-slip-thumb" onclick="zoomImage(this.src)" title="${dict.clickZoomSlip}">
                             <span style="display:block; text-align:center; font-size:0.75rem; color:var(--ink-muted); margin-top:4px;">
                                 ${dict.clickZoomSlip}
                             </span>
@@ -757,7 +771,7 @@
                             <h4 style="margin:0.25rem 0; font-size:1.2rem; color:var(--navy-marine);">${escapeHtml(runner.firstName)} ${escapeHtml(runner.lastName)}</h4>
                             <div style="font-size:0.9rem; color:var(--ink-secondary); line-height:1.7;">
                                 ${dict.lblCat} <strong>${escapeHtml(runner.category)} (${runner.category === '10K' ? dict.start10K : dict.start5K})</strong><br>
-                                ${dict.lblAmountPaid} <strong style="color:var(--teal-andaman); font-size:1.2rem; font-family:var(--font-heading);">฿${runner.amount}.00</strong> | ${dict.lblTransfer} <strong>${escapeHtml(transferText)}</strong><br>
+                                ${dict.lblAmountPaid} <strong style="color:var(--teal-andaman); font-size:1.2rem; font-family:var(--font-heading);">฿${runner.amount}.00</strong> | ${dict.lblTransferTime} <strong>${escapeHtml(transferText)}</strong><br>
                                 ${dict.lblShirtInfo} <strong>${dict.sizeWord} ${escapeHtml(runner.shirtSize)} (${escapeHtml(shirtTypeLabel)})</strong> | ${dict.lblPhone} <strong>${escapeHtml(runner.phone)}</strong><br>
                                 ${dict.lblEmailNotify} ${emailStatusHtml} | ${dict.lblRegisteredAt} ${runner.createdAt ? new Date(runner.createdAt).toLocaleString(localeCode) : '-'}
                             </div>
@@ -869,7 +883,7 @@
             const runner = cachedRunners.find(r => r.id === regId);
             const reasons = dict.rejectReasons;
             const reason = prompt(dict.promptRejectHeader + '1. ' + reasons.join('\n2. '), reasons[0]);
-            if (reason) {
+            if (reason && reason.trim()) {
                 const btn = document.getElementById(`btnReject_${regId}`);
                 if (btn) {
                     btn.disabled = true;
@@ -877,7 +891,7 @@
                 }
 
                 try {
-                    const res = await window.KohYaoStore.rejectRegistration(regId, reason);
+                    const res = await window.KohYaoStore.rejectRegistration(regId, reason.trim());
                     let emailNotice = '';
                     if (res && res.emailSent === true) {
                         emailNotice = dict.rejectEmailSent(runner?.email || '');

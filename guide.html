@@ -201,45 +201,6 @@
             background: #ECFEFF;
         }
 
-        .nav-dropdown {
-            position: relative;
-        }
-
-        .nav-dropdown-menu {
-            display: none;
-            position: absolute;
-            top: 100%;
-            left: 0;
-            min-width: 200px;
-            background: #FFFFFF;
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-            box-shadow: var(--shadow-card);
-            list-style: none;
-            padding: 0.45rem;
-            margin: 0.25rem 0 0 0;
-            z-index: 120;
-        }
-
-        .nav-dropdown:hover .nav-dropdown-menu {
-            display: block;
-        }
-
-        .nav-dropdown-item {
-            display: block;
-            padding: 0.45rem 0.75rem;
-            font-family: var(--font-heading);
-            font-size: 0.84rem;
-            color: var(--ink-secondary);
-            text-decoration: none;
-            border-radius: 8px;
-        }
-
-        .nav-dropdown-item:hover {
-            background: #F1F5F9;
-            color: var(--teal-andaman);
-        }
-
         .nav-admin-badge {
             font-family: var(--font-heading);
             font-size: 0.8rem;
@@ -445,6 +406,99 @@
     <link rel="stylesheet" href="css/style.css?v=3.4">
 
     <style>
+        /* Topbar Dropdown (หน้าแรก & คู่มือการเดินทาง) */
+        .nav-dropdown {
+            position: relative;
+        }
+
+        .nav-dropdown-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .nav-caret {
+            font-size: 0.72rem;
+            transition: transform 0.2s ease;
+        }
+
+        .nav-dropdown:hover .nav-caret,
+        .nav-dropdown.open .nav-caret {
+            transform: rotate(180deg);
+        }
+
+        .nav-dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 230px;
+            background: #FFFFFF;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-card);
+            list-style: none;
+            padding: 0.45rem;
+            margin: 0.35rem 0 0 0;
+            z-index: 120;
+        }
+
+        .nav-dropdown-menu::before {
+            content: '';
+            position: absolute;
+            top: -0.45rem;
+            left: 0;
+            right: 0;
+            height: 0.45rem;
+        }
+
+        .nav-dropdown:hover .nav-dropdown-menu,
+        .nav-dropdown:focus-within .nav-dropdown-menu,
+        .nav-dropdown.open .nav-dropdown-menu {
+            display: block;
+        }
+
+        .nav-dropdown-item {
+            display: block;
+            padding: 0.5rem 0.8rem;
+            font-family: var(--font-heading);
+            font-size: 0.84rem;
+            font-weight: 500;
+            color: var(--ink-secondary);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .nav-dropdown-item:hover {
+            background: #ECFEFF;
+            color: var(--teal-andaman);
+        }
+
+        @media (max-width: 900px) {
+            .nav-dropdown-toggle {
+                justify-content: space-between;
+                width: 100%;
+            }
+
+            .nav-dropdown-menu {
+                position: static;
+                box-shadow: none;
+                border: none;
+                background: #F8FAFC;
+                margin: 0.25rem 0 0.35rem 0.75rem;
+                padding: 0.35rem;
+            }
+
+            .nav-dropdown:hover .nav-dropdown-menu {
+                display: none;
+            }
+
+            .nav-dropdown.open .nav-dropdown-menu {
+                display: block;
+            }
+        }
+
         .guide-ferry-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -1157,7 +1211,6 @@
                 grid-template-columns: 1fr;
             }
         }
-
     </style>
 </head>
 
@@ -1213,8 +1266,22 @@
                         <li><a href="index.html#kit" class="nav-dropdown-item" data-i18n="navKit">เสื้อแข่งขัน</a></li>
                     </ul>
                 </li>
-                <li><a href="guide.html" class="nav-link active" data-i18n="navGuide">คู่มือเดินทาง</a></li>
-                <li><a href="#community-tourism" class="nav-link" data-i18n="navCbt">ท่องเที่ยววิสาหกิจชุมชน</a></li>
+
+                <li class="nav-dropdown">
+                    <a href="guide.html" class="nav-link nav-dropdown-toggle active" aria-expanded="false"
+                        aria-haspopup="true">
+                        <span data-i18n="navGuide">คู่มือการเดินทาง</span>
+                        <span class="nav-caret" aria-hidden="true">▾</span>
+                    </a>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="guide.html" class="nav-dropdown-item" data-i18n="navGuideMain">ภาพรวมคู่มือการเดินทาง</a></li>
+                        <li><a href="#ferry" class="nav-dropdown-item" data-i18n="navFerry">ตารางเรือข้ามฟาก</a></li>
+                        <li><a href="#stay" class="nav-dropdown-item" data-i18n="navStay">โซนที่พักแนะนำ</a></li>
+                        <li><a href="#community-tourism" class="nav-dropdown-item" data-i18n="navCbt">ท่องเที่ยววิสาหกิจชุมชน</a></li>
+                        <li><a href="#attractions" class="nav-dropdown-item" data-i18n="navAttractions">กิน เที่ยว &amp; อาหารพื้นบ้าน</a></li>
+                    </ul>
+                </li>
+
                 <li><a href="status.html" class="nav-link" data-i18n="navStatus">ตรวจสถานะ &amp; E-Bib</a></li>
                 <li><a href="admin.html" class="nav-admin-badge" data-i18n="navAdmin">เจ้าหน้าที่</a></li>
                 <li><a href="register.html" class="nav-btn-register" data-i18n="navRegister">สมัครแข่งขัน</a></li>
@@ -1901,8 +1968,6 @@
                     ทั้งโซนใกล้จุดปล่อยตัวในตำบลพรุใน โซนริมทะเลฝั่งตะวันตก และโฮมสเตย์วิถีชุมชน</p>
             </div>
 
-
-
             <div class="guide-stay-grid">
                 <!-- Zone 1 -->
                 <div class="form-envelope-card"
@@ -2435,8 +2500,12 @@
                 navPrizes: 'เงินรางวัล & เหรียญ',
                 navRoutes: 'เส้นทางวิ่ง',
                 navKit: 'เสื้อแข่งขัน',
-                navGuide: 'คู่มือเดินทาง',
+                navGuide: 'คู่มือการเดินทาง',
+                navGuideMain: 'ภาพรวมคู่มือการเดินทาง',
+                navFerry: 'ตารางเรือข้ามฟาก',
+                navStay: 'โซนที่พักแนะนำ',
                 navCbt: 'ท่องเที่ยววิสาหกิจชุมชน',
+                navAttractions: 'กิน เที่ยว & อาหารพื้นบ้าน',
                 navStatus: 'ตรวจสถานะ & E-Bib',
                 navAdmin: 'เจ้าหน้าที่',
                 navRegister: 'สมัครแข่งขัน',
@@ -2651,7 +2720,11 @@
                 navRoutes: 'Race Routes',
                 navKit: 'Race Shirt',
                 navGuide: 'Travel Guide',
+                navGuideMain: 'Travel Guide Overview',
+                navFerry: 'Ferry Schedules',
+                navStay: 'Recommended Stays',
                 navCbt: 'Community Tourism',
+                navAttractions: 'Dining & Attractions',
                 navStatus: 'Status & E-Bib',
                 navAdmin: 'Staff',
                 navRegister: 'Register Now',
@@ -2905,9 +2978,7 @@
         let currentSanthiyaIdx = 0;
 
         /*
-         * กลุ่มการท่องเที่ยววิสาหกิจชุมชนตำบลพรุใน (8 รูปภาพประกอบตามที่แนบ)
-         * นำรูปที่แนบทั้ง 8 รูปวางไว้ในโฟลเดอร์ Photo/ โดยตั้งชื่อ cbt-1.jpg ถึง cbt-8.jpg
-         * (มีระบบสำรองรูปอัตโนมัติจากโฟลเดอร์ Photo/ เพื่อป้องกันรูปแตกหากยังไม่ได้เปลี่ยนชื่อไฟล์)
+         * กลุ่มการท่องเที่ยววิสาหกิจชุมชนตำบลพรุใน (11 รูปภาพประกอบตามที่แนบ)
          */
         const CBT_PHOTOS = [
             {
@@ -3095,6 +3166,25 @@
                     mobileToggle.setAttribute('aria-expanded', String(isOpen));
                 });
             }
+
+            document.querySelectorAll('.nav-dropdown-toggle').forEach(toggle => {
+                toggle.addEventListener('click', (e) => {
+                    if (window.innerWidth <= 900) {
+                        e.preventDefault();
+                        const parent = toggle.closest('.nav-dropdown');
+                        const isOpen = parent.classList.toggle('open');
+                        toggle.setAttribute('aria-expanded', String(isOpen));
+                    }
+                });
+            });
+
+            document.querySelectorAll('.nav-dropdown-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    if (navMenu) navMenu.classList.remove('open');
+                    if (mobileToggle) mobileToggle.setAttribute('aria-expanded', 'false');
+                    document.querySelectorAll('.nav-dropdown.open').forEach(d => d.classList.remove('open'));
+                });
+            });
         });
     </script>
 </body>

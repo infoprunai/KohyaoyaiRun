@@ -10,7 +10,10 @@ const KohYaoStore = (function () {
 
     // Google Apps Script Web App URL (Production)
     const DEFAULT_GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw-l_3_ZohxfsLWOsGpdIoFxGKrI_gs31sOTnxZ3U5esODCW0NilX3K7vz70BAdIhlxaA/exec';
-    let GOOGLE_SCRIPT_URL = localStorage.getItem('KOHYAO_GOOGLE_SCRIPT_URL') || DEFAULT_GOOGLE_SCRIPT_URL;
+    const savedScriptPref = localStorage.getItem('KOHYAO_GOOGLE_SCRIPT_URL');
+    let GOOGLE_SCRIPT_URL = (savedScriptPref === null)
+        ? DEFAULT_GOOGLE_SCRIPT_URL
+        : (savedScriptPref === 'LOCAL' ? '' : savedScriptPref);
 
     const STORAGE_KEY = 'KOHYAO_RUN_2570_DB';
     let _cachedRegistrations = [];
@@ -115,7 +118,6 @@ const KohYaoStore = (function () {
         return 'แขนสั้น';
     }
 
-    // แปลงฟิลด์ข้อมูลนักวิ่งให้รองรับทั้งชื่อฟิลด์จาก Google Sheets และหน้าเว็บเดิม
     function normalizeRunner(r) {
         if (!r || typeof r !== 'object') return r;
         const firstName = String(r.firstName || '').trim();
@@ -232,6 +234,7 @@ const KohYaoStore = (function () {
                 url.searchParams.append(k, payload[k]);
             }
             const res = await fetch(url.toString(), { method: 'GET', mode: 'cors' });
+            if (!res.ok) throw new Error(`HTTP Error ${res.status}`);
             return await res.json();
         } else {
             const body = { action: action, ...payload };
@@ -241,19 +244,22 @@ const KohYaoStore = (function () {
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify(body)
             });
+            if (!res.ok) throw new Error(`HTTP Error ${res.status}`);
             return await res.json();
         }
     }
 
     async function findExistingByIdCard(idCard) {
-        const cleanId = (idCard || '').trim();
+        const cleanId = (idCard || '').trim().replace(/[\s-]/g, '');
         if (!cleanId) return null;
 
         if (GOOGLE_SCRIPT_URL) {
             try {
                 const res = await callGoogleScript('search', { keyword: cleanId }, 'GET');
                 if (res && res.success && Array.isArray(res.runners)) {
-                    const found = res.runners.find(r => String(r.idCard || r.nationalId || '').trim() === cleanId);
+                    const found = res.runners.find(
+                        r => String(r.idCard || r.nationalId || '').trim().replace(/[\s-]/g, '') === cleanId
+                    );
                     return found ? normalizeRunner(found) : null;
                 }
             } catch (e) {
@@ -263,7 +269,9 @@ const KohYaoStore = (function () {
         }
 
         const db = loadDB();
-        const found = db.registrations.find(r => (r.idCard || r.nationalId) === cleanId);
+        const found = db.registrations.find(
+            r => String(r.idCard || r.nationalId || '').trim().replace(/[\s-]/g, '') === cleanId
+        );
         return found ? normalizeRunner(found) : null;
     }
 
@@ -288,7 +296,7 @@ const KohYaoStore = (function () {
         const parsedName = splitFullName(data.fullName);
         const firstName = String(data.firstName || parsedName.firstName || '').trim();
         const lastName = String(data.lastName || parsedName.lastName || '').trim();
-        const idCard = String(data.idCard || data.nationalId || '').trim();
+        const idCard = String(data.idCard || data.nationalId || '').trim().replace(/[\s-]/g, '');
 
         const computedAge = (data.age !== undefined && data.age !== '')
             ? Number(data.age)
@@ -361,9 +369,11 @@ const KohYaoStore = (function () {
             }
         }
 
-        // Local Fallback (กรณีไม่ได้ตั้งค่า URL)
+        // Local Fallback (โหมดทดสอบจำลอง)
         const db = loadDB();
-        const existing = db.registrations.find(r => (r.idCard || r.nationalId) === idCard);
+        const existing = db.registrations.find(
+            r => String(r.idCard || r.nationalId || '').trim().replace(/[\s-]/g, '') === idCard
+        );
         if (existing) {
             throw new Error(`เลขบัตรประชาชน / พาสปอร์ต ${idCard} มีการลงทะเบียนในระบบแล้ว`);
         }
@@ -407,6 +417,12 @@ const KohYaoStore = (function () {
         return newReg;
     }
 
+    function escapeCsvCell(val) {
+        const str = String(val ?? '').replace(/\r?\n/g, ' ').trim();
+        const safeStr = /^[=+\-@]/.test(str) ? `'${str}` : str;
+        return `"${safeStr.replace(/"/g, '""')}"`;
+    }
+
     return {
         CATEGORIES,
         LONG_SLEEVE_SURCHARGE,
@@ -418,8 +434,14 @@ const KohYaoStore = (function () {
 
         getGoogleScriptUrl() { return GOOGLE_SCRIPT_URL; },
         setGoogleScriptUrl(url) {
-            GOOGLE_SCRIPT_URL = (url || '').trim() || DEFAULT_GOOGLE_SCRIPT_URL;
-            localStorage.setItem('KOHYAO_GOOGLE_SCRIPT_URL', GOOGLE_SCRIPT_URL);
+            const cleaned = (url || '').trim();
+            if (cleaned) {
+                GOOGLE_SCRIPT_URL = cleaned;
+                localStorage.setItem('KOHYAO_GOOGLE_SCRIPT_URL', cleaned);
+            } else {
+                GOOGLE_SCRIPT_URL = '';
+                localStorage.setItem('KOHYAO_GOOGLE_SCRIPT_URL', 'LOCAL');
+            }
         },
         isGoogleSheetsActive() { return Boolean(GOOGLE_SCRIPT_URL); },
 
@@ -518,12 +540,14 @@ const KohYaoStore = (function () {
         },
 
         // 4. RESUBMIT SLIP
-        async resubmitSlip(regId, newSlipUrl, newSlipHash) {
+        async resubmitSlip(regId, newSlipUrl, newSlipHash, transferDate = '', transferTime = '') {
             if (GOOGLE_SCRIPT_URL) {
                 const res = await callGoogleScript('resubmitSlip', {
                     id: regId,
                     base64Slip: newSlipUrl,
-                    slipHash: newSlipHash
+                    slipHash: newSlipHash,
+                    transferDate,
+                    transferTime
                 }, 'POST');
                 if (res && res.success) return res;
                 throw new Error((res && res.message) || 'ส่งสลิปใหม่ไม่สำเร็จ');
@@ -535,6 +559,8 @@ const KohYaoStore = (function () {
 
             reg.slipUrl = newSlipUrl;
             reg.slipHash = newSlipHash;
+            if (transferDate) reg.transferDate = transferDate;
+            if (transferTime) reg.transferTime = transferTime;
             reg.status = STATUS.PENDING;
             reg.adminNotes = 'อัปโหลดสลิปใหม่ รอเจ้าหน้าที่ตรวจสอบ';
             reg.updatedAt = new Date().toISOString();
@@ -548,6 +574,7 @@ const KohYaoStore = (function () {
             if (GOOGLE_SCRIPT_URL) {
                 const res = await callGoogleScript('updateProfile', { id: regId, updates }, 'POST');
                 if (res && res.success) return res;
+                throw new Error((res && res.message) || 'อัปเดตข้อมูลไม่สำเร็จ');
             }
 
             const db = loadDB();
@@ -611,12 +638,6 @@ const KohYaoStore = (function () {
         // 8. GET SUMMARY STATS
         async getStats() {
             if (GOOGLE_SCRIPT_URL) {
-                callGoogleScript('getAll', {}, 'GET').then(r => {
-                    if (r && r.success && Array.isArray(r.runners)) {
-                        _cachedRegistrations = r.runners.map(normalizeRunner);
-                    }
-                }).catch(() => {});
-
                 const res = await callGoogleScript('getStats', {}, 'GET');
                 if (res && res.success) {
                     return res;
@@ -695,28 +716,28 @@ const KohYaoStore = (function () {
             ];
 
             const rows = list.map(r => [
-                r.bibNumber || 'รออนุมัติ',
-                r.id,
-                r.status,
-                r.category,
-                r.firstName,
-                r.lastName,
-                `'${r.idCard || r.nationalId || ''}`,
-                `'${r.phone || ''}`,
-                r.email || '-',
-                r.gender,
-                r.age,
-                r.shirtSize,
-                normalizeShirtType(r.shirtType || r.sleeveType),
-                r.bloodType,
-                `"${(r.medicalConditions || r.medicalInfo || '-').replace(/"/g, '""')}"`,
-                r.emergencyContact || r.emergencyName || '',
-                `'${r.emergencyPhone || ''}`,
-                r.amount,
-                r.createdAt ? r.createdAt.slice(0, 10) : '-',
-                r.approvedAt ? r.approvedAt.slice(0, 10) : '-',
-                r.transferDate || '-',
-                r.transferTime || '-'
+                escapeCsvCell(r.bibNumber || 'รออนุมัติ'),
+                escapeCsvCell(r.id),
+                escapeCsvCell(r.status),
+                escapeCsvCell(r.category),
+                escapeCsvCell(r.firstName),
+                escapeCsvCell(r.lastName),
+                `"'${String(r.idCard || r.nationalId || '').replace(/"/g, '""')}"`,
+                `"'${String(r.phone || '').replace(/"/g, '""')}"`,
+                escapeCsvCell(r.email || '-'),
+                escapeCsvCell(r.gender),
+                Number(r.age || 0),
+                escapeCsvCell(r.shirtSize),
+                escapeCsvCell(normalizeShirtType(r.shirtType || r.sleeveType)),
+                escapeCsvCell(r.bloodType),
+                escapeCsvCell(r.medicalConditions || r.medicalInfo || '-'),
+                escapeCsvCell(r.emergencyContact || r.emergencyName || ''),
+                `"'${String(r.emergencyPhone || '').replace(/"/g, '""')}"`,
+                Number(r.amount || 0),
+                escapeCsvCell(r.createdAt ? r.createdAt.slice(0, 10) : '-'),
+                escapeCsvCell(r.approvedAt ? r.approvedAt.slice(0, 10) : '-'),
+                escapeCsvCell(r.transferDate || '-'),
+                escapeCsvCell(r.transferTime || '-')
             ]);
 
             let csvContent = '\uFEFF' + headers.join(',') + '\n';
@@ -788,7 +809,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 closeAllDropdowns();
             };
 
-            if (mobileToggleBtn) {
+            if (mobileToggleBtn && mobileToggleBtn.dataset.toggleInit !== '1') {
+                mobileToggleBtn.dataset.toggleInit = '1';
                 mobileToggleBtn.addEventListener('click', (e) => {
                     e.stopPropagation();
                     const isOpen = navMenuEl.classList.toggle('open');
