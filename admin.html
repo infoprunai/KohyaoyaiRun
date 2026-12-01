@@ -6,13 +6,22 @@
     <title>ศูนย์ปฏิบัติการงานแข่งขัน (Race Operations) | กิจกรรมวิ่งเปิดโลกทะเล ๒๕๗๐</title>
     <link rel="icon" href="Photo/logo.jpeg" type="image/jpeg">
 
-    <!-- Fonts -->
+    <!-- Preconnect & DNS Prefetch สำหรับ Fonts และ Google Apps Script API -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800;900&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://script.google.com">
+    <link rel="dns-prefetch" href="https://script.googleusercontent.com">
 
-    <!-- Stylesheet -->
+    <!-- Preload Critical Stylesheet -->
+    <link rel="preload" href="css/style.css?v=3.4" as="style">
     <link rel="stylesheet" href="css/style.css?v=3.4">
+
+    <!-- โหลด Fonts แบบไม่บล็อกการแสดงผลหน้าเว็บ (Non-Render-Blocking) -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700;800&family=Sarabun:wght@400;600&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700;800&family=Sarabun:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700;800&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+    </noscript>
 </head>
 <body style="background:#F1F5F9;">
 
@@ -21,8 +30,8 @@
         <div class="nav-inner">
             <a href="index.html" class="brand-wrapper">
                 <div class="brand-logos-group">
-                    <img src="Photo/logo.jpeg" alt="ตราเทศบาลตำบลพรุใน" class="brand-logo-dual">
-                    <img src="Photo/visahakitLOGO.jpg" alt="ตรากลุ่มวิสาหกิจชุมชนด้านการท่องเที่ยว" class="brand-logo-dual community-logo">
+                    <img src="Photo/logo.jpeg" alt="ตราเทศบาลตำบลพรุใน" width="42" height="42" class="brand-logo-dual" fetchpriority="high" decoding="async">
+                    <img src="Photo/visahakitLOGO.jpg" alt="ตรากลุ่มวิสาหกิจชุมชนด้านการท่องเที่ยว" width="42" height="42" class="brand-logo-dual community-logo" fetchpriority="high" decoding="async">
                 </div>
                 <div class="brand-text">
                     <h1 data-i18n="brandTitle">เปิดโลกทะเล 2570</h1>
@@ -80,7 +89,7 @@
                 <button class="btn btn-sm btn-secondary" onclick="resetDbConfirm()" data-i18n="btnResetDb">
                     รีเซ็ตข้อมูลทดสอบ
                 </button>
-                <button class="btn btn-sm btn-primary" onclick="loadDashboard()" data-i18n="btnRefresh">
+                <button class="btn btn-sm btn-primary" id="btnRefreshDashboard" onclick="loadDashboard(true)" data-i18n="btnRefresh">
                     รีเฟรชข้อมูล
                 </button>
                 <button class="btn btn-sm btn-danger" onclick="logoutAdmin()" data-i18n="btnLogout">
@@ -186,7 +195,7 @@
                         <option value="APPROVED" data-i18n="optApproved">อนุมัติแล้ว</option>
                         <option value="REJECTED" data-i18n="optRejected">ปฏิเสธสลิป</option>
                     </select>
-                    <input type="text" class="form-input-control" id="tableSearch" placeholder="ค้นหาชื่อ, บิบ, เลขบัตร..." oninput="filterRunners()" style="width:230px; padding:0.4rem 0.8rem; font-size:0.88rem;">
+                    <input type="text" class="form-input-control" id="tableSearch" placeholder="ค้นหาชื่อ, บิบ, เลขบัตร..." oninput="debouncedFilterRunners()" style="width:230px; padding:0.4rem 0.8rem; font-size:0.88rem;">
                 </div>
             </div>
 
@@ -219,8 +228,8 @@
                 <div>
                     <div style="display:flex; align-items:center; gap:12px; margin-bottom:1.25rem;">
                         <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
-                            <img src="Photo/logo.jpeg" alt="ตราเทศบาลตำบลพรุใน" style="width:56px; height:56px; border-radius:50%; object-fit:cover; background:#fff; padding:2px; border:2px solid rgba(255,255,255,0.85);">
-                            <img src="Photo/visahakitLOGO.jpg" alt="ตรากลุ่มวิสาหกิจชุมชนด้านการท่องเที่ยว" style="width:56px; height:56px; border-radius:50%; object-fit:cover; background:#fff; padding:2px; border:2px solid rgba(255,255,255,0.85);">
+                            <img src="Photo/logo.jpeg" alt="ตราเทศบาลตำบลพรุใน" width="56" height="56" loading="lazy" decoding="async" style="width:56px; height:56px; border-radius:50%; object-fit:cover; background:#fff; padding:2px; border:2px solid rgba(255,255,255,0.85);">
+                            <img src="Photo/visahakitLOGO.jpg" alt="ตรากลุ่มวิสาหกิจชุมชนด้านการท่องเที่ยว" width="56" height="56" loading="lazy" decoding="async" style="width:56px; height:56px; border-radius:50%; object-fit:cover; background:#fff; padding:2px; border:2px solid rgba(255,255,255,0.85);">
                         </div>
                         <div>
                             <div class="footer-brand-title" data-i18n="footerBrandTitle">เปิดโลกทะเล 2570</div>
@@ -273,8 +282,8 @@
     <div id="adminPinModal" style="display:flex; position:fixed; inset:0; background:rgba(3,20,27,0.94); backdrop-filter:blur(12px); z-index:5000; align-items:center; justify-content:center; padding:1.5rem;">
         <div style="background:#fff; border-radius:var(--radius-lg); max-width:440px; width:100%; padding:2.5rem; text-align:center; box-shadow:0 20px 45px rgba(0,0,0,0.4);">
             <div style="display:flex; justify-content:center; align-items:center; gap:10px; margin-bottom:1rem;">
-                <img src="Photo/logo.jpeg" alt="ตราเทศบาลตำบลพรุใน" style="width:54px; height:54px; border-radius:50%; object-fit:cover; border:2px solid var(--border-subtle);">
-                <img src="Photo/visahakitLOGO.jpg" alt="ตรากลุ่มวิสาหกิจชุมชนด้านการท่องเที่ยว" style="width:54px; height:54px; border-radius:50%; object-fit:cover; border:2px solid var(--border-subtle);">
+                <img src="Photo/logo.jpeg" alt="ตราเทศบาลตำบลพรุใน" width="54" height="54" decoding="async" style="width:54px; height:54px; border-radius:50%; object-fit:cover; border:2px solid var(--border-subtle);">
+                <img src="Photo/visahakitLOGO.jpg" alt="ตรากลุ่มวิสาหกิจชุมชนด้านการท่องเที่ยว" width="54" height="54" decoding="async" style="width:54px; height:54px; border-radius:50%; object-fit:cover; border:2px solid var(--border-subtle);">
             </div>
             <div style="font-size:0.82rem; font-weight:700; color:var(--teal-andaman); letter-spacing:0.06em; text-transform:uppercase;">RESTRICTED ACCESS</div>
             <h3 style="color:var(--navy-marine); font-size:1.4rem; margin:0.4rem 0 0.5rem 0;" data-i18n="pinTitle">เข้าสู่ระบบเจ้าหน้าที่</h3>
@@ -300,18 +309,62 @@
     </div>
 
     <!-- Scripts -->
-    <script src="js/store.js?v=3.6"></script>
+    <script src="js/store.js?v=3.6" defer></script>
     <script>
         const DEFAULT_PIN = 'adminprunai2570';
+        const ADMIN_CACHE_KEY = 'KOHYAO_ADMIN_CACHE_V1';
+        const SLIP_PLACEHOLDER_SVG = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="420" viewBox="0 0 320 420">' +
+            '<rect width="320" height="420" rx="12" fill="#F1F5F9"/>' +
+            '<rect x="24" y="24" width="272" height="372" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-dasharray="6 4"/>' +
+            '<text x="160" y="198" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="16" font-weight="700">ไม่มีรูปสลิปแนบ</text>' +
+            '<text x="160" y="224" text-anchor="middle" fill="#94A3B8" font-family="sans-serif" font-size="12">No Slip Image Available</text>' +
+            '</svg>'
+        );
+
         let cachedRunners = [];
         let cachedStats = null;
         let adminLang = 'th';
+        let isDashboardLoading = false;
+        let searchDebounceTimer = null;
 
-        if (window.KohYaoStore && window.KohYaoStore.CATEGORIES) {
-            window.KohYaoStore.CATEGORIES['5K'].price = 350;
-            window.KohYaoStore.CATEGORIES['5K'].maxQuota = 200;
-            window.KohYaoStore.CATEGORIES['10K'].price = 450;
-            window.KohYaoStore.CATEGORIES['10K'].maxQuota = 200;
+        function syncStoreCategories() {
+            if (window.KohYaoStore && window.KohYaoStore.CATEGORIES) {
+                window.KohYaoStore.CATEGORIES['5K'].price = 350;
+                window.KohYaoStore.CATEGORIES['5K'].maxQuota = 200;
+                window.KohYaoStore.CATEGORIES['10K'].price = 450;
+                window.KohYaoStore.CATEGORIES['10K'].maxQuota = 200;
+            }
+        }
+
+        function saveAdminCache(stats, runners) {
+            try {
+                // เก็บเฉพาะข้อมูลข้อความลงแคชเพื่อไม่ให้เกินขีดจำกัด sessionStorage
+                const lightRunners = runners.map(r => {
+                    const copy = Object.assign({}, r);
+                    if (copy.slipUrl && String(copy.slipUrl).startsWith('data:')) {
+                        delete copy.slipUrl;
+                    }
+                    return copy;
+                });
+                sessionStorage.setItem(ADMIN_CACHE_KEY, JSON.stringify({
+                    stats,
+                    runners: lightRunners,
+                    ts: Date.now()
+                }));
+            } catch (e) {
+                // ข้ามหากพื้นที่แคชเต็ม
+            }
+        }
+
+        function loadAdminCache() {
+            try {
+                const raw = sessionStorage.getItem(ADMIN_CACHE_KEY);
+                if (!raw) return null;
+                return JSON.parse(raw);
+            } catch (e) {
+                return null;
+            }
         }
 
         const ADMIN_I18N = {
@@ -331,6 +384,8 @@
                 btnConfigSheets: 'ตั้งค่า Google Sheets',
                 btnResetDb: 'รีเซ็ตข้อมูลทดสอบ',
                 btnRefresh: 'รีเฟรชข้อมูล',
+                btnRefreshing: 'กำลังอัปเดต...',
+                loadingDataMsg: 'กำลังโหลดข้อมูลจากฐานข้อมูล กรุณารอสักครู่...',
                 btnLogout: 'ล็อกหน้าจอ',
                 kpiTotalLabel: 'ยอดผู้สมัครรวม (โควตา 400)',
                 kpiRatioText: (c5, c10) => `5K: ${c5}/200 คน | 10K: ${c10}/200 คน`,
@@ -454,6 +509,8 @@
                 btnConfigSheets: 'Configure Google Sheets',
                 btnResetDb: 'Reset Test Data',
                 btnRefresh: 'Refresh Data',
+                btnRefreshing: 'Updating...',
+                loadingDataMsg: 'Loading registration data from server, please wait...',
                 btnLogout: 'Lock Screen',
                 kpiTotalLabel: 'Total Registrations (Quota 400)',
                 kpiRatioText: (c5, c10) => `5K: ${c5}/200 | 10K: ${c10}/200`,
@@ -633,7 +690,7 @@
             const isAuth = sessionStorage.getItem('KOHYAO_ADMIN_AUTH');
             if (isAuth === 'true') {
                 document.getElementById('adminPinModal').style.display = 'none';
-                loadDashboard();
+                loadDashboard(false);
             } else {
                 document.getElementById('adminPinModal').style.display = 'flex';
             }
@@ -651,7 +708,7 @@
                 pinInput.value = '';
                 pinInput.type = 'password';
                 document.getElementById('adminPinModal').style.display = 'none';
-                loadDashboard();
+                loadDashboard(false);
             } else {
                 if (errBox) {
                     errBox.textContent = dict.alertWrongPin;
@@ -681,6 +738,7 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
+            syncStoreCategories();
             const params = new URLSearchParams(window.location.search);
             const initialLang = params.get('lang') || localStorage.getItem('KOHYAO_LANG') || localStorage.getItem('KOHYAO_SITE_LANG') || 'th';
             setAdminLang(initialLang);
@@ -692,26 +750,79 @@
             const current = window.KohYaoStore.getGoogleScriptUrl();
             const url = prompt(dict.promptSheetsUrl, current || '');
             if (url !== null) {
+                sessionStorage.removeItem(ADMIN_CACHE_KEY);
                 window.KohYaoStore.setGoogleScriptUrl(url.trim());
                 alert(url.trim() ? dict.alertSheetsConnected : dict.alertSheetsLocal);
-                loadDashboard();
+                loadDashboard(true);
             }
         }
 
-        async function loadDashboard() {
-            if (!window.KohYaoStore) return;
+        function computeFallbackStats(runnersList) {
+            const active = runnersList.filter(r => r.status !== window.KohYaoStore.STATUS.REJECTED);
+            const approved = runnersList.filter(r => r.status === window.KohYaoStore.STATUS.APPROVED);
+            const pending = runnersList.filter(r => r.status === window.KohYaoStore.STATUS.PENDING);
+            return {
+                total: active.length,
+                count5K: active.filter(r => r.category === '5K').length,
+                count10K: active.filter(r => r.category === '10K').length,
+                pendingCount: pending.length,
+                approvedCount: approved.length,
+                totalIncome: approved.reduce((sum, r) => sum + Number(r.amount || 0), 0),
+                pendingIncome: pending.reduce((sum, r) => sum + Number(r.amount || 0), 0)
+            };
+        }
+
+        async function loadDashboard(forceFresh = false) {
+            if (!window.KohYaoStore || isDashboardLoading) return;
+            syncStoreCategories();
+            isDashboardLoading = true;
             const dict = ADMIN_I18N[adminLang];
+            const refreshBtn = document.getElementById('btnRefreshDashboard');
+            const reviewContainer = document.getElementById('reviewContainer');
+            const runnersBody = document.getElementById('runnersTableBody');
+
+            if (refreshBtn) {
+                refreshBtn.disabled = true;
+                refreshBtn.textContent = dict.btnRefreshing;
+            }
+
+            // แสดงข้อมูลจากแคชทันทีระหว่างรอข้อมูลสดจาก Google Sheets (Stale-While-Revalidate)
+            if (!forceFresh && cachedRunners.length === 0) {
+                const cached = loadAdminCache();
+                if (cached && Array.isArray(cached.runners) && cached.runners.length > 0) {
+                    cachedRunners = cached.runners;
+                    cachedStats = cached.stats || computeFallbackStats(cachedRunners);
+                    renderDashboardData(cachedStats, cachedRunners);
+                }
+            }
+
+            if (cachedRunners.length === 0) {
+                if (reviewContainer) {
+                    reviewContainer.innerHTML = `<div class="form-envelope-card" style="text-align:center; padding:2rem; color:var(--ink-muted);">${dict.loadingDataMsg}</div>`;
+                }
+                if (runnersBody) {
+                    runnersBody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:2rem; color:var(--ink-muted);">${dict.loadingDataMsg}</td></tr>`;
+                }
+            }
+
             try {
-                const [stats, runners] = await Promise.all([
-                    window.KohYaoStore.getStats(),
+                const [statsResult, runners] = await Promise.all([
+                    window.KohYaoStore.getStats().catch(() => null),
                     window.KohYaoStore.getAllRegistrations()
                 ]);
-                cachedStats = stats;
-                cachedRunners = runners;
+                cachedRunners = runners || [];
+                cachedStats = statsResult || computeFallbackStats(cachedRunners);
+                saveAdminCache(cachedStats, cachedRunners);
                 renderDashboardData(cachedStats, cachedRunners);
             } catch (err) {
                 console.error('loadDashboard error:', err);
                 alert(dict.alertLoadError + err.message);
+            } finally {
+                isDashboardLoading = false;
+                if (refreshBtn) {
+                    refreshBtn.disabled = false;
+                    refreshBtn.textContent = dict.btnRefresh;
+                }
             }
         }
 
@@ -816,12 +927,12 @@
                     </div>
                 ` : '';
 
-                const slipSrc = escapeHtml(runner.slipUrl || 'Photo/50768_0.jpg');
+                const slipSrc = runner.slipUrl ? escapeHtml(runner.slipUrl) : SLIP_PLACEHOLDER_SVG;
 
                 return `
                     <div class="review-card-item" id="card_${escapeHtml(runner.id)}">
                         <div>
-                            <img src="${slipSrc}" onerror="this.onerror=null; this.src='Photo/50768_0.jpg';" alt="สลิป" class="review-slip-thumb" onclick="zoomImage(this.src)" title="${dict.clickZoomSlip}">
+                            <img src="${slipSrc}" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='${SLIP_PLACEHOLDER_SVG}';" alt="สลิป" class="review-slip-thumb" onclick="zoomImage(this.src)" title="${dict.clickZoomSlip}">
                             <span style="display:block; text-align:center; font-size:0.75rem; color:var(--ink-muted); margin-top:4px;">
                                 ${dict.clickZoomSlip}
                             </span>
@@ -892,6 +1003,11 @@
             }).join('');
         }
 
+        function debouncedFilterRunners() {
+            clearTimeout(searchDebounceTimer);
+            searchDebounceTimer = setTimeout(filterRunners, 150);
+        }
+
         function filterRunners() {
             const status = document.getElementById('statusFilter').value;
             const search = document.getElementById('tableSearch').value.trim().toLowerCase();
@@ -932,7 +1048,7 @@
                 }
 
                 alert(dict.alertApproveSuccess(reg.bibNumber || 'OK', emailNotice));
-                loadDashboard();
+                loadDashboard(true);
             } catch (e) {
                 alert(dict.alertErrorPrefix + e.message);
                 if (btn) {
@@ -965,7 +1081,7 @@
                     }
 
                     alert(dict.alertRejectSuccess(emailNotice));
-                    loadDashboard();
+                    loadDashboard(true);
                 } catch (e) {
                     alert(dict.alertErrorPrefix + e.message);
                     if (btn) {
@@ -1040,8 +1156,9 @@
         function resetDbConfirm() {
             const dict = ADMIN_I18N[adminLang];
             if (confirm(dict.confirmResetDb)) {
+                sessionStorage.removeItem(ADMIN_CACHE_KEY);
                 window.KohYaoStore.resetDatabase();
-                loadDashboard();
+                loadDashboard(true);
                 alert(dict.alertResetDone);
             }
         }
